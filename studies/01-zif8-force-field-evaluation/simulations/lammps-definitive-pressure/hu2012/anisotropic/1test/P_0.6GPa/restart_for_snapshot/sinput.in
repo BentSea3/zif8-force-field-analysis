@@ -1,0 +1,10 @@
+# LAMMPS file to write snapshot of restart
+
+# ----------------- Read Restart File ----------------- #
+
+read_restart       restart.final 
+
+# ------------------ Write XYZ Dump ------------------- #
+
+write_dump         all xyz final_snap_0.6GPa.xyz &
+                   modify element Zn N C C C H H H H

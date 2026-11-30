@@ -1,0 +1,1 @@
+mpirun -np 24 lmp -in sinput.in 

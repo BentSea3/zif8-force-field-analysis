@@ -1,0 +1,43 @@
+T = 258K, P = 0 GPa (LAMMPS)
+
+---------------------------------------------
+AMBER (0.5, 0.8666) box parameters:
+Average Lx = 33.26
+Average Ly = 33.2586
+Average Lz = 33.2573
+
+a = 16.63 A.
+---------------------------------------------
+DREIDING (1.0, 1.0) box parameters:
+Average Lx = 32.8394
+Average Ly = 32.8398
+Average Lz = 32.8436
+
+a = 16.42 A.
+---------------------------------------------
+GROMACS (0.5, 0.5) box parameters:
+Average Lx = 34.0463
+Average Ly = 34.0478
+Average Lz = 34.0479
+
+a = 17.023 A.
+---------------------------------------------
+
+T = 258K, P = 0 GPa (RASPA)
+
+---------------------------------------------
+AMBER (0.5, 0.8666) box parameters:
+Average Box.ax            33.27366 [A^3] +/-            0.00290 [A^3]
+Average Box.by            33.27366 [A^3] +/-            0.00290 [A^3]
+Average Box.cz            33.27366 [A^3]
+
+a = 16.64 A.
+---------------------------------------------
+GROMACS (0.5, 0.5) box parameters:
+Average Box.ax            34.06122 [A^3] +/-            0.00190 [A^3]
+Average Box.by            34.06122 [A^3] +/-            0.00190 [A^3]
+Average Box.cz            34.06122 [A^3] +/-            0.00190 [A^3]
+
+a = 17.03 A.
+
+The one used was most likely the GROMACS one.
