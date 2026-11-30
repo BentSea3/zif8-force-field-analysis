@@ -1,0 +1,1349 @@
+LAMMPS (29 Oct 2020)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading data file ...
+  triclinic box = (0.0000000 0.0000000 0.0000000) to (33.553900 33.357000 33.357000) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 1 by 2 MPI processor grid
+  reading atoms ...
+  2208 atoms
+  reading velocities ...
+  2208 velocities
+  scanning bonds ...
+  3 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  8 = max dihedrals/atom
+  scanning impropers ...
+  1 = max impropers/atom
+  reading bonds ...
+  2496 bonds
+  reading angles ...
+  4608 angles
+  reading dihedrals ...
+  3840 dihedrals
+  reading impropers ...
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.0     
+  special bond factors coul:  0.0      0.0      0.0     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.019 seconds
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.00034772109
+  estimated relative force accuracy = 1.0471517e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 0
+WARNING: Energy due to 3 extra global DOFs will be included in minimizer energies
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.41 | 29.42 | 29.43 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       0            0   -8066.3423  -0.39782762  0.098578141  -0.64587097  -0.64619004 -0.00013960007 -0.00017511684 -0.00012676786      33.5539       33.357       33.357    37335.071 
+       1            0   -8066.3425   0.13090051   0.33951376  0.026638559    0.0265492 -0.00015213711 -0.00019630594 -0.00014075629    33.553902    33.356985    33.356985    37335.039 
+       2            0   -8066.3426 -0.0013198826 -0.0038331252 -7.6236855e-05 -5.0285557e-05 -0.00012026594 -0.00018422083 -0.00010420481    33.553913    33.356983    33.356983    37335.047 
+       3            0   -8066.3426 -0.0013198826 -0.0038331252 -7.6236855e-05 -5.0285557e-05 -0.00012026594 -0.00018422083 -0.00010420481    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.320167 on 6 procs for 3 steps with 2208 atoms
+
+99.3% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34232785592  -8066.34257079016  -8066.34257079016
+  Force two-norm initial, final = 0.50070638 0.016996625
+  Force max component initial, final = 0.35184641 0.0020871104
+  Final line search alpha, max atom move = 3.2260615e-05 6.7331465e-08
+  Iterations, force evaluations = 3 31
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.098999   | 0.11828    | 0.14688    |   4.2 | 36.94
+Bond    | 0.0030807  | 0.003426   | 0.0041916  |   0.6 |  1.07
+Kspace  | 0.14682    | 0.15388    | 0.16119    |   1.1 | 48.06
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0074041  | 0.034879   | 0.046985   |   7.0 | 10.89
+Output  | 5.8552e-05 | 6.6959e-05 | 7.9471e-05 |   0.0 |  0.02
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.009635   |            |       |  3.01
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6711 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165853 max      138742 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+Displacing atoms ...
+System init for write_restart ...
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.552229 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.552229 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.552229 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813647
+  estimated absolute RMS force accuracy = 0.00034770984
+  estimated relative force accuracy = 1.0471179e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3414    31.154939    58.145031    17.518151    17.801634   -0.1053015 -0.088838723   0.17750236    33.552236    33.356983    33.356983     37333.18 
+       4            0   -8066.3418    23.549107    40.417963    15.117901    15.111456 -0.063603102    0.0907272  -0.15687564    33.552236    33.356983    33.356983     37333.18 
+       5            0    -8066.342    11.910429    26.166233    4.7721694    4.7928835 -0.047733637 -0.089121912  0.081171113    33.552236    33.356983    33.356983     37333.18 
+       6            0   -8066.3421    7.3000023    18.013152     1.965454    1.9214011   0.01522968  0.016878647  0.031619777    33.552236    33.356983    33.356983     37333.18 
+       7            0   -8066.3422    5.5277403    14.187474    1.2467109    1.1490365  0.020228469  0.042226691 -0.028910774    33.552236    33.356983    33.356983     37333.18 
+       8            0   -8066.3422    4.9596601    11.548864    1.6646024    1.6655137 -0.020550227  0.055130298  0.041200857    33.552236    33.356983    33.356983     37333.18 
+       9            0   -8066.3423    4.9388224    9.4339735    2.6841871    2.6983066  0.046270958 -0.014751319  -0.03309775    33.552236    33.356983    33.356983     37333.18 
+      10            0   -8066.3423    4.4228872    8.1328284    2.5810623     2.554771  0.016226857  0.018752251  0.035959451    33.552236    33.356983    33.356983     37333.18 
+      11            0   -8066.3423    4.4228872    8.1328284    2.5810623     2.554771  0.016226857  0.018752251  0.035959451    33.552236    33.356983    33.356983     37333.18 
+Loop time of 0.421747 on 6 procs for 8 steps with 2208 atoms
+
+98.1% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34142927325  -8066.34230031822  -8066.34230031822
+  Force two-norm initial, final = 1.1515227 0.11094714
+  Force max component initial, final = 0.053113947 0.0062279797
+  Final line search alpha, max atom move = 9.5367432e-07 5.9394643e-09
+  Iterations, force evaluations = 8 55
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.17175    | 0.19184    | 0.20354    |   3.1 | 45.49
+Bond    | 0.0053826  | 0.0058596  | 0.0063341  |   0.5 |  1.39
+Kspace  | 0.19163    | 0.19884    | 0.20793    |   1.3 | 47.15
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.011508   | 0.022183   | 0.034745   |   6.0 |  5.26
+Output  | 0.00027583 | 0.00029913 | 0.00037993 |   0.0 |  0.07
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002729   |            |       |  0.65
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_restart CPU = 0.004 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.555584 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.555584 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.555584 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.2581358
+  estimated absolute RMS force accuracy = 0.00034773218
+  estimated relative force accuracy = 1.0471851e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0    -8066.344   -30.716934   -57.542843   -17.445705   -17.162255  -0.10532788 -0.088883305   0.17747587    33.555591    33.356983    33.356983    37336.913 
+       4            0   -8066.3444   -23.779855   -40.891934   -15.222574   -15.225057 -0.064172183  0.088224648    -0.152221    33.555591    33.356983    33.356983    37336.913 
+       5            0   -8066.3445   -12.693405   -27.041199   -5.5294315   -5.5095847 -0.047452116 -0.089959068  0.081920822    33.555591    33.356983    33.356983    37336.913 
+       6            0   -8066.3446   -8.1213239   -18.865473   -2.7255953   -2.7729039  0.017138454  0.017694872    0.0316454    33.555591    33.356983    33.356983    37336.913 
+       7            0   -8066.3446   -6.5166823   -15.178896   -2.1360907   -2.2350606  0.021827987  0.042076739 -0.026864863    33.555591    33.356983    33.356983    37336.913 
+       8            0   -8066.3447    -6.084782   -12.631686   -2.8115272   -2.8111331  -0.02069278  0.056877615   0.04046944    33.555591    33.356983    33.356983    37336.913 
+       9            0   -8066.3447   -6.1045324   -10.743279   -3.7918699   -3.7784486  0.046491379 -0.013050747 -0.033798772    33.555591    33.356983    33.356983    37336.913 
+      10            0   -8066.3447   -5.6531812   -9.5388873   -3.6976045   -3.7230517  0.016860773  0.018036728  0.035353233    33.555591    33.356983    33.356983    37336.913 
+      11            0   -8066.3448    -5.512167   -9.0909743   -3.7137013   -3.7318254  0.031175103   0.01918741 -0.015048982    33.555591    33.356983    33.356983    37336.913 
+      12            0   -8066.3448   -5.7750591   -8.9091749   -4.1957246   -4.2202779 -0.015086166  0.011521458 0.0026453868    33.555591    33.356983    33.356983    37336.913 
+      13            0   -8066.3448   -5.7329543   -8.8932576   -4.1519383   -4.1536671 -0.0024270199 0.0082475661 -0.0083450399    33.555591    33.356983    33.356983    37336.913 
+      14            0   -8066.3448   -5.7329543   -8.8932576   -4.1519383   -4.1536671 -0.0024270199 0.0082475661 -0.0083450399    33.555591    33.356983    33.356983    37336.913 
+Loop time of 0.422709 on 6 procs for 11 steps with 2208 atoms
+
+100.0% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34404745054  -8066.34478040201  -8066.34478040201
+  Force two-norm initial, final = 1.1124112 0.060177173
+  Force max component initial, final = 0.04648068 0.0037921243
+  Final line search alpha, max atom move = 3.8146973e-06 1.4465806e-08
+  Iterations, force evaluations = 11 59
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.17988    | 0.20254    | 0.21546    |   3.4 | 47.91
+Bond    | 0.0052608  | 0.0061226  | 0.0066414  |   0.6 |  1.45
+Kspace  | 0.18388    | 0.19382    | 0.21054    |   2.3 | 45.85
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0096955  | 0.017174   | 0.029959   |   5.1 |  4.06
+Output  | 0.00031018 | 0.00037002 | 0.00048717 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002681   |            |       |  0.63
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.004 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.355323 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.355323 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813647
+  estimated absolute RMS force accuracy = 0.0003477123
+  estimated relative force accuracy = 1.0471253e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3421    31.174866    17.805772    58.494844    17.223981  -0.10532196 -0.088864229   0.46509496    33.553913    33.355315    33.356983     37333.18 
+       4            0   -8066.3425    23.500159    15.027871    40.511534    14.961073 -0.063161456  0.092573548  -0.23976067    33.553913    33.355315    33.356983     37333.18 
+       5            0   -8066.3427    11.960787    4.6783215    26.239824    4.9642157 -0.048087364 -0.091625302  -0.18533964    33.553913    33.355315    33.356983     37333.18 
+       6            0   -8066.3429    7.0932766    1.6603295    17.891973    1.7275276  0.015909179  0.016680889 -0.023092386    33.553913    33.355315    33.356983     37333.18 
+       7            0   -8066.3429    5.4060307    1.0769749    14.151461   0.98965582  0.019372498  0.039966554 -3.5287264e-06    33.553913    33.355315    33.356983     37333.18 
+       8            0   -8066.3429    4.9314751    1.6510318    11.391229    1.7521651 -0.020684931  0.056794375 -0.082420838    33.553913    33.355315    33.356983     37333.18 
+       9            0    -8066.343    4.8874828    2.6334143    9.2617851    2.7672489    0.0468944 -0.014470855  -0.14720301    33.553913    33.355315    33.356983     37333.18 
+      10            0    -8066.343    4.3168082    2.4807115    7.9804034    2.4893098  0.016542927  0.018234614 -0.020984365    33.553913    33.355315    33.356983     37333.18 
+      11            0    -8066.343    4.1617101    2.4620793    7.5478134    2.4752376  0.031775099  0.018540632 -0.072505798    33.553913    33.355315    33.356983     37333.18 
+      12            0    -8066.343    4.1617101    2.4620793    7.5478134    2.4752376  0.031775099  0.018540632 -0.072505798    33.553913    33.355315    33.356983     37333.18 
+Loop time of 0.395732 on 6 procs for 9 steps with 2208 atoms
+
+98.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34212398336  -8066.34301026725  -8066.34301026725
+  Force two-norm initial, final = 1.1451729 0.065228188
+  Force max component initial, final = 0.049307583 0.002869735
+  Final line search alpha, max atom move = 1.9073486e-06 5.4735852e-09
+  Iterations, force evaluations = 9 55
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.17407    | 0.19291    | 0.20525    |   3.0 | 48.75
+Bond    | 0.0054347  | 0.0058896  | 0.0063853  |   0.5 |  1.49
+Kspace  | 0.16879    | 0.17805    | 0.19209    |   1.9 | 44.99
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010614   | 0.015701   | 0.025771   |   4.5 |  3.97
+Output  | 0.0003013  | 0.00035187 | 0.00045874 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002821   |            |       |  0.71
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155787.0 ave      165999 max      138692 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934720
+Ave neighs/atom = 423.33333
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.358659 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.358659 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.2581358
+  estimated absolute RMS force accuracy = 0.00034772971
+  estimated relative force accuracy = 1.0471777e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3425   -30.722151   -17.155287    -58.42826   -16.582905  -0.10530954 -0.088863547  -0.10873887    33.553913     33.35865    33.356983    37336.913 
+       4            0   -8066.3428   -23.830798   -15.285583    -41.10938    -15.09743  -0.06443173  0.087299153 -0.080401571    33.553913     33.35865    33.356983    37336.913 
+       5            0    -8066.343   -12.849055   -5.7280107   -27.006618   -5.8125355  -0.04777966 -0.088563635   0.35503396    33.553913     33.35865    33.356983    37336.913 
+       6            0   -8066.3431   -8.1372933   -2.9185376   -18.758134   -2.7352084  0.016370422  0.016142576  0.088111528    33.553913     33.35865    33.356983    37336.913 
+       7            0   -8066.3431   -6.4871289   -2.2886882   -15.027828   -2.1448708  0.021101873   0.04079895 -0.056716828    33.553913     33.35865    33.356983    37336.913 
+       8            0   -8066.3432   -6.0251257   -2.9181118   -12.288964   -2.8683011 -0.020680996  0.056869604   0.16707987    33.553913     33.35865    33.356983    37336.913 
+       9            0   -8066.3432   -6.0035589    -3.869267   -10.331864   -3.8095457  0.047226539  -0.01170108  0.074328764    33.553913     33.35865    33.356983    37336.913 
+      10            0   -8066.3432   -5.5123871    -3.758076   -9.1574926   -3.6215926  0.016719037  0.018029473  0.091260112    33.553913     33.35865    33.356983    37336.913 
+      11            0   -8066.3432   -5.3790396   -3.7722146   -8.7186838   -3.6462204  0.030636857   0.01905832  0.046449491    33.553913     33.35865    33.356983    37336.913 
+      12            0   -8066.3433   -5.6568371    -4.237972    -8.571841   -4.1606983 -0.010631159  0.011647154   0.11892671    33.553913     33.35865    33.356983    37336.913 
+      13            0   -8066.3433   -5.6568371    -4.237972    -8.571841   -4.1606983 -0.010631159  0.011647154   0.11892671    33.553913     33.35865    33.356983    37336.913 
+Loop time of 0.466731 on 6 procs for 10 steps with 2208 atoms
+
+99.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34249768314  -8066.34325496704  -8066.34325496704
+  Force two-norm initial, final = 1.1384980 0.058213973
+  Force max component initial, final = 0.048662856 0.0033076587
+  Final line search alpha, max atom move = 1.9073486e-06 6.3088583e-09
+  Iterations, force evaluations = 10 66
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20436    | 0.22762    | 0.24231    |   3.3 | 48.77
+Bond    | 0.006004   | 0.006861   | 0.007447   |   0.6 |  1.47
+Kspace  | 0.20131    | 0.20998    | 0.22299    |   1.8 | 44.99
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.011337   | 0.018952   | 0.029994   |   5.7 |  4.06
+Output  | 0.00035901 | 0.00038605 | 0.00048344 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002925   |            |       |  0.63
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.355323) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813647
+  estimated absolute RMS force accuracy = 0.0003477123
+  estimated relative force accuracy = 1.0471253e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3421    31.174847    17.805735    16.940532    58.778274  -0.10529334 -0.088879655  -0.11010442    33.553913    33.356983    33.355315     37333.18 
+       4            0   -8066.3425    23.566215    15.051749    14.987524    40.659371  -0.06352968  0.091015191 -0.081209514    33.553913    33.356983    33.355315     37333.18 
+       5            0   -8066.3427    11.938166    4.6732016    4.9382157    26.203081 -0.047967981 -0.090885022   0.35628127    33.553913    33.356983    33.355315     37333.18 
+       6            0   -8066.3428    7.1903042    1.7386349    1.8512336    17.981044  0.015363994  0.017041972  0.085015726    33.553913    33.356983    33.355315     37333.18 
+       7            0   -8066.3429    5.4666613    1.1062218    1.1112289    14.182533  0.019594199  0.040108021 -0.058663642    33.553913    33.356983    33.355315     37333.18 
+       8            0   -8066.3429    4.9263319    1.6398083     1.740297     11.39889 -0.020385065   0.05640108   0.16235555    33.553913    33.356983    33.355315     37333.18 
+       9            0    -8066.343    4.8670385    2.6141531    2.7375506    9.2494119   0.04707105 -0.014950187  0.080841631    33.553913    33.356983    33.355315     37333.18 
+      10            0    -8066.343    4.3240141    2.4743771    2.5094097    7.9882554  0.016710068  0.017481873  0.092531203    33.553913    33.356983    33.355315     37333.18 
+      11            0    -8066.343    4.3240141    2.4743771    2.5094097    7.9882554  0.016710068  0.017481873  0.092531203    33.553913    33.356983    33.355315     37333.18 
+Loop time of 0.391349 on 6 procs for 8 steps with 2208 atoms
+
+99.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34211863782  -8066.34300250071  -8066.34300250071
+  Force two-norm initial, final = 1.1583956 0.11042493
+  Force max component initial, final = 0.05751843 0.006203813
+  Final line search alpha, max atom move = 9.5367432e-07 5.9164171e-09
+  Iterations, force evaluations = 8 55
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.17075    | 0.19054    | 0.20389    |   3.1 | 48.69
+Bond    | 0.0053242  | 0.0058102  | 0.0062987  |   0.5 |  1.48
+Kspace  | 0.167      | 0.17773    | 0.19167    |   2.2 | 45.41
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010134   | 0.014436   | 0.020727   |   3.7 |  3.69
+Output  | 0.00027081 | 0.00029434 | 0.00037209 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002538   |            |       |  0.65
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155787.0 ave      165995 max      138692 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934720
+Ave neighs/atom = 423.33333
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.358659) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.2581358
+  estimated absolute RMS force accuracy = 0.00034772971
+  estimated relative force accuracy = 1.0471777e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3425   -30.722094   -17.155284   -16.866274   -58.144724  -0.10531337 -0.088860965   0.46377671    33.553913    33.356983     33.35865    37336.913 
+       4            0   -8066.3428   -23.773143   -15.269935   -15.081612   -40.967882 -0.064044246  0.088768639  -0.22637265    33.553913    33.356983     33.35865    37336.913 
+       5            0    -8066.343   -12.872641   -5.7340551   -5.8390108   -27.044858 -0.047922206  -0.08920168  -0.19171859    33.553913    33.356983     33.35865    37336.913 
+       6            0   -8066.3431   -8.0370685   -2.8393505   -2.6089822   -18.662873   0.01694133  0.015748546 -0.021056116    33.553913    33.356983     33.35865    37336.913 
+       7            0   -8066.3431   -6.4249762   -2.2599382   -2.0224848   -14.992506   0.02082272  0.040554988 -0.0014121281    33.553913    33.356983     33.35865    37336.913 
+       8            0   -8066.3432   -6.0291653   -2.9284271     -2.87894   -12.280129 -0.020961421   0.05730786 -0.086498607    33.553913    33.356983     33.35865    37336.913 
+       9            0   -8066.3432   -6.0229724   -3.8876887   -3.8395397   -10.341689  0.046936416  -0.01122573  -0.14189818    33.553913    33.356983     33.35865    37336.913 
+      10            0   -8066.3432   -5.5053882   -3.7644626   -3.6016805   -9.1500215  0.016474492  0.018796214 -0.019725618    33.553913    33.356983     33.35865    37336.913 
+      11            0   -8066.3432   -5.5053882   -3.7644626   -3.6016805   -9.1500215  0.016474492  0.018796214 -0.019725618    33.553913    33.356983     33.35865    37336.913 
+Loop time of 0.387082 on 6 procs for 8 steps with 2208 atoms
+
+98.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      -8066.3424886144  -8066.34322340105  -8066.34322340105
+  Force two-norm initial, final = 1.1250407 0.11052578
+  Force max component initial, final = 0.053473349 0.0059914979
+  Final line search alpha, max atom move = 9.5367432e-07 5.7139377e-09
+  Iterations, force evaluations = 8 54
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.16853    | 0.18794    | 0.20054    |   3.1 | 48.55
+Bond    | 0.0051393  | 0.0058194  | 0.0066589  |   0.7 |  1.50
+Kspace  | 0.16512    | 0.17555    | 0.18958    |   2.3 | 45.35
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010263   | 0.014735   | 0.020914   |   3.6 |  3.81
+Output  | 0.00029644 | 0.00032246 | 0.00043481 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002706   |            |       |  0.70
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 -0.0016678491)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3429   0.22400989   0.32379818   0.32146126  0.026770241  -0.10533655 -0.088876252     28.49623    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3431  -0.01537758 -0.029919011 -0.043654015  0.027440286 -0.070323485  0.061804593    19.108624    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3432  -0.38687956  -0.43880183  -0.60894331  -0.11289352 -0.051100962 -0.071377796    13.860852    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3433  -0.59795773  -0.70037857   -0.5986021  -0.49489253  0.017093852  0.013505151    9.3869161    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3433  -0.65290189  -0.71161806  -0.58529555  -0.66179205  0.020433667  0.018999108    7.8950168    33.553913    33.356983    33.356983    37335.047 
+       8            0   -8066.3433  -0.64054565  -0.69066812  -0.71964461  -0.51132423 -0.016203499  0.063097544     6.584474    33.553913    33.356983    33.356983    37335.047 
+       9            0   -8066.3433  -0.58362257  -0.63239967  -0.64995523  -0.46851282  0.026789082 0.0086184374    5.5802099    33.553913    33.356983    33.356983    37335.047 
+      10            0   -8066.3433  -0.58241383  -0.63746412  -0.59093458   -0.5188428  0.021212595  0.018994131    5.3593004    33.553913    33.356983    33.356983    37335.047 
+      11            0   -8066.3433   -0.6055471  -0.65776751  -0.63687217  -0.52200163  0.027173044   0.01467474    4.9307128    33.553913    33.356983    33.356983    37335.047 
+      12            0   -8066.3433   -0.6055471  -0.65776751  -0.63687217  -0.52200163  0.027173044   0.01467474    4.9307128    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.437996 on 6 procs for 9 steps with 2208 atoms
+
+98.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34291694704  -8066.34331437762  -8066.34331437762
+  Force two-norm initial, final = 0.98884368 0.082080184
+  Force max component initial, final = 0.05358102 0.0045067369
+  Final line search alpha, max atom move = 1.9073486e-06 8.5959184e-09
+  Iterations, force evaluations = 9 61
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.1932     | 0.21179    | 0.22405    |   2.8 | 48.35
+Bond    | 0.0057565  | 0.0063846  | 0.0068952  |   0.5 |  1.46
+Kspace  | 0.19021    | 0.19908    | 0.21358    |   1.8 | 45.45
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012607   | 0.017568   | 0.029468   |   4.7 |  4.01
+Output  | 0.00025017 | 0.0003353  | 0.00043841 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002842   |            |       |  0.65
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0016678491)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3429   0.22403071   0.32380445  -0.25844131     0.606729  -0.10528825  -0.08890103   -28.141206    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3431 -0.023692958 -0.042122663 -0.005428398 -0.023527814 -0.069071883  0.067040326    -19.00794    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3432  -0.38323238  -0.43350875  -0.14337617  -0.57281221 -0.051616585 -0.073437255   -13.869727    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3433  -0.59375916  -0.69560041  -0.43862768   -0.6470494  0.016687922  0.014142336   -9.4005424    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3433   -0.6491149  -0.70809624  -0.56691596  -0.67233249  0.019559307   0.01895969   -7.9435856    33.553913    33.356983    33.356983    37335.047 
+       8            0   -8066.3433  -0.63503909  -0.68646048   -0.4867779   -0.7318789 -0.017328213  0.060679689   -6.6947734    33.553913    33.356983    33.356983    37335.047 
+       9            0   -8066.3433  -0.57798915  -0.62499208  -0.47673701  -0.63223835  0.025546887 0.0091687221   -5.6724251    33.553913    33.356983    33.356983    37335.047 
+      10            0   -8066.3433  -0.58135309  -0.63530043  -0.49092525   -0.6178336  0.018243096  0.023061611   -5.4412445    33.553913    33.356983    33.356983    37335.047 
+      11            0   -8066.3433  -0.60856294  -0.66107456  -0.50675617  -0.65785808  0.029947084  0.012235538   -4.9002677    33.553913    33.356983    33.356983    37335.047 
+      12            0   -8066.3433  -0.60856294  -0.66107456  -0.50675617  -0.65785808  0.029947084  0.012235538   -4.9002677    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.435163 on 6 procs for 9 steps with 2208 atoms
+
+100.0% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34293170905  -8066.34333090118  -8066.34333090118
+  Force two-norm initial, final = 0.95265369 0.081433225
+  Force max component initial, final = 0.050003977 0.0045964459
+  Final line search alpha, max atom move = 1.9073486e-06 8.7670248e-09
+  Iterations, force evaluations = 9 61
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.19324    | 0.2124     | 0.22585    |   3.0 | 48.81
+Bond    | 0.0058642  | 0.006573   | 0.0075618  |   0.7 |  1.51
+Kspace  | 0.18552    | 0.19468    | 0.20349    |   1.5 | 44.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.011455   | 0.018183   | 0.029264   |   5.7 |  4.18
+Output  | 0.00033439 | 0.00037025 | 0.00049448 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002952   |            |       |  0.68
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 -0.0016678491 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3426   0.22538883   0.32164887   0.03563519   0.31888242  -0.10439143    28.793255   0.17752765    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3428 -0.021848855 -0.043025029 -0.027283737 0.0047621999 -0.068203674    19.190239  -0.11227961    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3429  -0.37450418  -0.42610339  -0.36443582  -0.33297334 -0.051180461    13.955325  0.064176017    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3429   -0.5927736  -0.69782161  -0.51213575  -0.56836344  0.018288551    9.4136044  0.026655056    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3429  -0.64901378  -0.70918058  -0.57604702  -0.66181373  0.019530802    7.9869928 0.0063912943    33.553913    33.356983    33.356983    37335.047 
+       8            0    -8066.343  -0.63463444  -0.68900402  -0.60038338  -0.61451593 -0.015792292     6.658072  0.023799663    33.553913    33.356983    33.356983    37335.047 
+       9            0    -8066.343  -0.57723481  -0.62647618  -0.55929074   -0.5459375  0.026815595    5.6502752 -0.0070049234    33.553913    33.356983    33.356983    37335.047 
+      10            0    -8066.343  -0.57723481  -0.62647618  -0.55929074   -0.5459375  0.026815595    5.6502752 -0.0070049234    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.379384 on 6 procs for 7 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34255405542  -8066.34297937458  -8066.34297937458
+  Force two-norm initial, final = 0.97223425 0.11185102
+  Force max component initial, final = 0.047132923 0.0065846342
+  Final line search alpha, max atom move = 9.5367432e-07 6.2795966e-09
+  Iterations, force evaluations = 7 53
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.16603    | 0.1853     | 0.19717    |   3.0 | 48.84
+Bond    | 0.004886   | 0.0056221  | 0.0061002  |   0.6 |  1.48
+Kspace  | 0.16217    | 0.16975    | 0.18083    |   1.7 | 44.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0097898  | 0.015986   | 0.025694   |   5.3 |  4.21
+Output  | 0.00017238 | 0.00023408 | 0.00030205 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002489   |            |       |  0.66
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0016678491 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3425   0.22540383   0.32163531  0.035635836   0.31894035  -0.10621764   -28.971056   0.17751023    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3428 -0.016140568 -0.034609466 -0.025858774  0.012046537 -0.070939791   -19.286233  -0.10558856    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3429  -0.38220771  -0.43613824  -0.36883431  -0.34165058 -0.052363605   -13.882092   0.06095739    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3429  -0.59550238  -0.69969259  -0.51671747  -0.57009709  0.015105081   -9.4014645  0.032619106    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3429  -0.64596186  -0.70854601  -0.57105202  -0.65828756  0.018521282   -7.9676263 0.0023465791    33.553913    33.356983    33.356983    37335.047 
+       8            0   -8066.3429  -0.62877245  -0.68124888  -0.59637136  -0.60869711 -0.018333691   -6.6939093  0.024900744    33.553913    33.356983    33.356983    37335.047 
+       9            0    -8066.343   -0.5749825  -0.62456124  -0.55684301  -0.54354327  0.023212308   -5.6737322 -0.0080237419    33.553913    33.356983    33.356983    37335.047 
+      10            0    -8066.343   -0.5791845  -0.63616531  -0.53657976  -0.56480841  0.018084462    -5.439328  0.016528451    33.553913    33.356983    33.356983    37335.047 
+      11            0    -8066.343  -0.60794133  -0.66345889  -0.56937317  -0.59099192  0.029431941   -4.8487752 -0.0099644261    33.553913    33.356983    33.356983    37335.047 
+      12            0    -8066.343  -0.57205661  -0.63173898  -0.52405019  -0.56038064 -0.016905676   -4.4860727 -0.0092453085    33.553913    33.356983    33.356983    37335.047 
+      13            0    -8066.343  -0.57205661  -0.63173898  -0.52405019  -0.56038064 -0.016905676   -4.4860727 -0.0092453085    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.462359 on 6 procs for 10 steps with 2208 atoms
+
+98.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34252948648  -8066.34297338875  -8066.34297338875
+  Force two-norm initial, final = 0.99144899 0.075329382
+  Force max component initial, final = 0.048755823 0.0045056426
+  Final line search alpha, max atom move = 1.9073486e-06 8.5938312e-09
+  Iterations, force evaluations = 10 65
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20596    | 0.22629    | 0.2405     |   3.0 | 48.94
+Bond    | 0.0063381  | 0.0069896  | 0.0079525  |   0.6 |  1.51
+Kspace  | 0.19725    | 0.20825    | 0.22568    |   2.1 | 45.04
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012137   | 0.017365   | 0.030673   |   4.8 |  3.76
+Output  | 0.00030123 | 0.00037585 | 0.00051168 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003087   |            |       |  0.67
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (-0.0016678491 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3426   0.22537612    0.3216525  0.035410358   0.31906549    28.776875 -0.089781884   0.17749679    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3428 -0.018837308 -0.038593678 -0.026649061 0.0087308162    19.172159  0.063909909  -0.10876217    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3429  -0.37581696  -0.42812372  -0.36490194  -0.33442522    13.921151 -0.072568243  0.062429248    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3429  -0.59513722   -0.6996718  -0.51579076   -0.5699491    9.4096117  0.011155905  0.030731286    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3429   -0.6475091  -0.70966477  -0.57320137  -0.65966115     7.989097  0.016633921 0.0038569091    33.553913    33.356983    33.356983    37335.047 
+       8            0   -8066.3429  -0.63060573  -0.68293131  -0.59840022  -0.61048564    6.6679692  0.061317852  0.024591368    33.553913    33.356983    33.356983    37335.047 
+       9            0   -8066.3429  -0.57688346  -0.62635427   -0.5584633  -0.54583279     5.642041 0.0092554993 -0.0090625688    33.553913    33.356983    33.356983    37335.047 
+      10            0    -8066.343  -0.58225975   -0.6395827  -0.53922294  -0.56797362    5.4267406  0.021133471  0.017349933    33.553913    33.356983    33.356983    37335.047 
+      11            0    -8066.343  -0.60809096  -0.66399305  -0.56872252  -0.59155732    4.8794616  0.010868137 -0.0088589486    33.553913    33.356983    33.356983    37335.047 
+      12            0    -8066.343  -0.56571925  -0.62524966  -0.51876781  -0.55314028    4.5753362 -0.00036494183 -0.0076551224    33.553913    33.356983    33.356983    37335.047 
+      13            0    -8066.343  -0.55724578  -0.61548465  -0.53345365  -0.52279904    4.4309215 0.00068297344    -0.010374    33.553913    33.356983    33.356983    37335.047 
+      14            0    -8066.343  -0.59917369  -0.66632468  -0.56951481  -0.56168158    4.3213627 0.0035358992 0.0027240528    33.553913    33.356983    33.356983    37335.047 
+      15            0    -8066.343  -0.70095143  -0.77384218  -0.67189566  -0.65711645     3.759641 0.0066957771 -0.00067974121    33.553913    33.356983    33.356983    37335.047 
+      16            0    -8066.343  -0.69265823  -0.75767597  -0.65298784  -0.66731089    3.2345349   0.01351041 0.0088063726    33.553913    33.356983    33.356983    37335.047 
+      17            0    -8066.343  -0.65367296  -0.71591101  -0.62147228  -0.62363559    3.0672812 0.0038753884 0.0075613853    33.553913    33.356983    33.356983    37335.047 
+      18            0    -8066.343  -0.53120956  -0.59221712  -0.50846458  -0.49294697     2.678895 -0.0030449899 0.00032031285    33.553913    33.356983    33.356983    37335.047 
+      19            0    -8066.343  -0.49525615  -0.57655088  -0.46771617  -0.44150139    2.6045693 0.0065180965  0.010440593    33.553913    33.356983    33.356983    37335.047 
+      20            0    -8066.343  -0.53839077  -0.62897475  -0.49433644  -0.49186112    2.5188855  0.002238516 0.0092979142    33.553913    33.356983    33.356983    37335.047 
+      21            0    -8066.343  -0.53839077  -0.62897475  -0.49433644  -0.49186112    2.5188855  0.002238516 0.0092979142    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.754122 on 6 procs for 18 steps with 2208 atoms
+
+98.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34256382081  -8066.34302194789  -8066.34302194789
+  Force two-norm initial, final = 0.97965468 0.045452637
+  Force max component initial, final = 0.04590417 0.002667199
+  Final line search alpha, max atom move = 3.8146973e-06 1.0174557e-08
+  Iterations, force evaluations = 18 107
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.33516    | 0.36865    | 0.39263    |   3.9 | 48.88
+Bond    | 0.0098833  | 0.011134   | 0.012029   |   0.7 |  1.48
+Kspace  | 0.32161    | 0.33742    | 0.35326    |   2.0 | 44.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.019604   | 0.031241   | 0.05014    |   7.5 |  4.14
+Output  | 0.00057259 | 0.00069485 | 0.00093729 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.004987   |            |       |  0.66
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0000000 0.0000000 0.0000000)
+  3 by 2 by 1 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style harmonic from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  3840 dihedrals
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.003 seconds
+Changing box ...
+  triclinic box = (-6.7448262e-06 8.7064685e-06 8.7123739e-06) to (33.553907 33.356991 33.356991) with tilt (0.0016678491 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25813613
+  estimated absolute RMS force accuracy = 0.000347721
+  estimated relative force accuracy = 1.0471515e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 3
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 29.22 | 29.22 | 29.22 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       3            0   -8066.3425   0.22538278    0.3215593  0.035471526   0.31911753   -28.987466 -0.087955079   0.17751039    33.553913    33.356983    33.356983    37335.047 
+       4            0   -8066.3428 -0.018936336 -0.038688606 -0.026659141 0.0085387391   -19.308098  0.065889718  -0.10887866    33.553913    33.356983    33.356983    37335.047 
+       5            0   -8066.3429  -0.38065127  -0.43391241  -0.36852179  -0.33951961   -13.918815 -0.071011915  0.062451231    33.553913    33.356983    33.356983    37335.047 
+       6            0   -8066.3429  -0.59297177  -0.69753963  -0.51338684  -0.56798884   -9.4073942  0.015796949  0.028896275    33.553913    33.356983    33.356983    37335.047 
+       7            0   -8066.3429  -0.64739461  -0.70820758  -0.57398098  -0.65999528   -7.9665429   0.01808696 0.0045146981    33.553913    33.356983    33.356983    37335.047 
+       8            0    -8066.343  -0.63265401  -0.68704965  -0.59834006  -0.61257231   -6.6863818  0.062163823  0.024040195    33.553913    33.356983    33.356983    37335.047 
+       9            0    -8066.343  -0.63265401  -0.68704965  -0.59834006  -0.61257231   -6.6863818  0.062163823  0.024040195    33.553913    33.356983    33.356983    37335.047 
+Loop time of 0.376818 on 6 procs for 6 steps with 2208 atoms
+
+98.5% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8066.34254086103   -8066.3429599982   -8066.3429599982
+  Force two-norm initial, final = 0.9841182 0.13234355
+  Force max component initial, final = 0.051493259 0.0069967359
+  Final line search alpha, max atom move = 4.7683716e-07 3.3363036e-09
+  Iterations, force evaluations = 6 53
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.16599    | 0.18467    | 0.19515    |   2.9 | 49.01
+Bond    | 0.0047776  | 0.005634   | 0.0064711  |   0.7 |  1.50
+Kspace  | 0.16204    | 0.16819    | 0.17817    |   1.5 | 44.63
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0099111  | 0.015682   | 0.025231   |   5.3 |  4.16
+Output  | 0.00020351 | 0.00022868 | 0.00030752 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002414   |            |       |  0.64
+
+Nlocal:        368.000 ave         392 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+Nghost:        6810.67 ave        7000 max        6713 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       155781.0 ave      165991 max      138688 min
+Histogram: 2 0 0 0 0 0 0 0 2 2
+
+Total # of neighbors = 934688
+Ave neighs/atom = 423.31884
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 17.2516815626809 GPa
+Elastic Constant C22all = 16.3332397446348 GPa
+Elastic Constant C33all = 17.3653590336306 GPa
+Elastic Constant C12all = 6.80551991771313 GPa
+Elastic Constant C13all = 6.55941463298658 GPa
+Elastic Constant C23all = 6.45796208998351 GPa
+Elastic Constant C44all = 9.9612409066772 GPa
+Elastic Constant C55all = 10.2706544877585 GPa
+Elastic Constant C66all = 9.32723703533905 GPa
+Elastic Constant C14all = 0.024121194815888 GPa
+Elastic Constant C15all = 0.00798820169336864 GPa
+Elastic Constant C16all = 0.0388727187115242 GPa
+Elastic Constant C24all = -0.16290451268771 GPa
+Elastic Constant C25all = -0.0143613345694971 GPa
+Elastic Constant C26all = 0.0741749061603916 GPa
+Elastic Constant C34all = 0.12570038710503 GPa
+Elastic Constant C35all = 0.00665137906160593 GPa
+Elastic Constant C36all = 0.0612746574913817 GPa
+Elastic Constant C45all = 0.0023707957875227 GPa
+Elastic Constant C46all = -0.00887420563568917 GPa
+Elastic Constant C56all = -0.0082093702530129 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 10.0662304024792 GPa
+Shear Modulus 1 = 9.85304414325825 GPa
+Shear Modulus 2 = 5.18789728337717 GPa
+Poisson Ratio = 0.280090529860326
+Total wall time: 0:00:06

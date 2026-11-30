@@ -1,0 +1,4024 @@
+LAMMPS (29 Oct 2020)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+# Compute elastic constant tensor for a crystal
+#
+# Written by Aidan Thompson (Sandia, athomps@sandia.gov)
+#
+#  This script uses the following three include files.
+#
+#   init.mod      (must be modified for different crystal structures)
+# 	       	  Define units, deformation parameters and initial
+#		  configuration of the atoms and simulation cell.
+#
+#
+#   potential.mod    (must be modified for different pair styles)
+# 		     Define pair style and other attributes
+#		     not stored in restart file
+#
+#
+#   displace.mod    (displace.mod should not need to be modified)
+# 		    Perform positive and negative box displacements
+# 		    in direction ${dir} and size ${up}.
+# 		    It uses the resultant changes
+#		    in stress to compute one
+# 		    row of the elastic stiffness tensor
+#
+#		    Inputs variables:
+#		    	   dir = the Voigt deformation component
+#		    		    (1,2,3,4,5,6)
+#		    Global constants:
+#       	    	   up = the deformation magnitude (strain units)
+#       		   cfac = conversion from LAMMPS pressure units to
+#               	   output units for elastic constants
+#
+#
+#  To run this on a different system, it should only be necessary to
+#  modify the files init.mod and potential.mod. In order to calculate
+#  the elastic constants correctly, care must be taken to specify
+#  the correct units in init.mod (units, cfac and cunits). It is also
+#  important to verify that the minimization of energy w.r.t atom
+#  positions in the deformed cell is fully converged.
+#  One indication of this is that the elastic constants are insensitive
+#  to the choice of the variable ${up} in init.mod. Another is to check
+#  the final max and two-norm forces reported in the log file. If you know
+#  that minimization is not required, you can set maxiter = 0.0 in
+#  init.mod.
+#
+
+include init.mod
+# NOTE: This script can be modified for different atomic structures,
+# units, etc. See in.elastic for more info.
+#
+
+# Define the finite deformation size. Try several values of this
+# variable to verify that results do not depend on it.
+variable up equal 5.0e-5
+
+# Define the amount of random jiggle for atoms
+# This prevents atoms from staying on saddle points
+variable atomjiggle equal 1.0e-5
+
+# Uncomment one of these blocks, depending on what units
+# you are using in LAMMPS and for output
+
+# metal units, elastic constants in eV/A^3
+#units		metal
+#variable cfac equal 6.2414e-7
+#variable cunits string eV/A^3
+
+# metal units, elastic constants in GPa
+#units		metal
+#variable cfac equal 1.0e-4
+#variable cunits string GPa
+
+# real units, elastic constants in GPa
+units		real
+variable cfac equal 1.01325e-4
+variable cunits string GPa
+
+# Define minimization parameters
+variable etol equal 0.0
+variable ftol equal 1.0e-10
+variable maxiter equal 1000
+variable maxeval equal 10000
+variable dmax equal 1.0e-2
+
+# generate the box and atom positions using a diamond lattice
+	#variable a equal 5.43
+	#boundary	p p p
+	#lattice         diamond $a
+	#region		box prism 0 2.0 0 3.0 0 4.0 0.0 0.0 0.0
+	#create_box	1 box
+	#create_atoms	1 box
+
+atom_style full
+boundary p p p
+read_data data.min.after
+Reading data file ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  reading atoms ...
+  2208 atoms
+  reading velocities ...
+  2208 velocities
+  scanning bonds ...
+  3 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  24 = max dihedrals/atom
+  scanning impropers ...
+  1 = max impropers/atom
+  reading bonds ...
+  2496 bonds
+  reading angles ...
+  4608 angles
+  reading dihedrals ...
+  5760 dihedrals
+  reading impropers ...
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.0     
+  special bond factors coul:  0.0      0.0      0.0     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.025 seconds
+
+# Need to set mass to something, just to satisfy LAMMPS
+	#mass 1 1.0e-20
+
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Compute initial state
+fix 3 all box/relax  aniso 0.0
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       0            0    778.01806    4.0195546    5.4034528    6.2180652   0.43714582   -29.626864   -30.224869    -31.49671    33.961377    33.969404     33.96471     39183.31 
+       1            0    778.01806    4.0195546    5.4034528    6.2180652   0.43714582   -29.626864   -30.224869    -31.49671    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.261736 on 6 procs for 1 steps with 2208 atoms
+
+100.0% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.018056645311   778.018056645311   778.018056645311
+  Force two-norm initial, final = 6.8843785 6.8843785
+  Force max component initial, final = 3.5533033 3.5533033
+  Final line search alpha, max atom move = 2.1471273e-10 7.6293945e-10
+  Iterations, force evaluations = 1 35
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.098716   | 0.11254    | 0.12477    |   3.0 | 43.00
+Bond    | 0.0032762  | 0.0036101  | 0.0039181  |   0.4 |  1.38
+Kspace  | 0.12056    | 0.12489    | 0.12937    |   1.0 | 47.71
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0043892  | 0.014164   | 0.023763   |   6.6 |  5.41
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.006536   |            |       |  2.50
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148472.0 ave      156622 max      132233 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890834
+Ave neighs/atom = 403.45743
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable tmp equal pxx
+variable pxx0 equal ${tmp}
+variable pxx0 equal 5.4034527907453
+variable tmp equal pyy
+variable pyy0 equal ${tmp}
+variable pyy0 equal 6.21806515101922
+variable tmp equal pzz
+variable pzz0 equal ${tmp}
+variable pzz0 equal 0.437145817219093
+variable tmp equal pyz
+variable pyz0 equal ${tmp}
+variable pyz0 equal -31.4967101709486
+variable tmp equal pxz
+variable pxz0 equal ${tmp}
+variable pxz0 equal -30.2248685273521
+variable tmp equal pxy
+variable pxy0 equal ${tmp}
+variable pxy0 equal -29.6268641934838
+
+variable tmp equal lx
+variable lx0 equal ${tmp}
+variable lx0 equal 33.9613765465695
+variable tmp equal ly
+variable ly0 equal ${tmp}
+variable ly0 equal 33.969403942221
+variable tmp equal lz
+variable lz0 equal ${tmp}
+variable lz0 equal 33.9647099107965
+
+# These formulas define the derivatives w.r.t. strain components
+# Constants uses $, variables use v_
+variable d1 equal -(v_pxx1-${pxx0})/(v_delta/v_len0)*${cfac}
+variable d1 equal -(v_pxx1-5.4034527907453)/(v_delta/v_len0)*${cfac}
+variable d1 equal -(v_pxx1-5.4034527907453)/(v_delta/v_len0)*0.000101325
+variable d2 equal -(v_pyy1-${pyy0})/(v_delta/v_len0)*${cfac}
+variable d2 equal -(v_pyy1-6.21806515101922)/(v_delta/v_len0)*${cfac}
+variable d2 equal -(v_pyy1-6.21806515101922)/(v_delta/v_len0)*0.000101325
+variable d3 equal -(v_pzz1-${pzz0})/(v_delta/v_len0)*${cfac}
+variable d3 equal -(v_pzz1-0.437145817219093)/(v_delta/v_len0)*${cfac}
+variable d3 equal -(v_pzz1-0.437145817219093)/(v_delta/v_len0)*0.000101325
+variable d4 equal -(v_pyz1-${pyz0})/(v_delta/v_len0)*${cfac}
+variable d4 equal -(v_pyz1--31.4967101709486)/(v_delta/v_len0)*${cfac}
+variable d4 equal -(v_pyz1--31.4967101709486)/(v_delta/v_len0)*0.000101325
+variable d5 equal -(v_pxz1-${pxz0})/(v_delta/v_len0)*${cfac}
+variable d5 equal -(v_pxz1--30.2248685273521)/(v_delta/v_len0)*${cfac}
+variable d5 equal -(v_pxz1--30.2248685273521)/(v_delta/v_len0)*0.000101325
+variable d6 equal -(v_pxy1-${pxy0})/(v_delta/v_len0)*${cfac}
+variable d6 equal -(v_pxy1--29.6268641934838)/(v_delta/v_len0)*${cfac}
+variable d6 equal -(v_pxy1--29.6268641934838)/(v_delta/v_len0)*0.000101325
+
+displace_atoms all random ${atomjiggle} ${atomjiggle} ${atomjiggle} 87287 units box
+displace_atoms all random 1e-05 ${atomjiggle} ${atomjiggle} 87287 units box
+displace_atoms all random 1e-05 1e-05 ${atomjiggle} 87287 units box
+displace_atoms all random 1e-05 1e-05 1e-05 87287 units box
+Displacing atoms ...
+
+# Write restart
+unfix 3
+write_restart restart.equil
+System init for write_restart ...
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+
+# uxx Perturbation
+
+variable dir equal 1
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+variable len0 equal ${lx0}
+variable len0 equal 33.9613765465695
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.9613765465695
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box
+change_box all x delta 0 -0.00169806882732847 xy delta ${deltaxy} xz delta ${deltaxz} remap units box
+change_box all x delta 0 -0.00169806882732847 xy delta -0 xz delta ${deltaxz} remap units box
+change_box all x delta 0 -0.00169806882732847 xy delta -0 xz delta -0 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.969990 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.969990 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.969990 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558321
+  estimated absolute RMS force accuracy = 0.00034591079
+  estimated relative force accuracy = 1.0417001e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01901     31.55562    54.702847     23.01572    16.948291   -30.285937   -29.763882   -31.600228    33.959678    33.969404     33.96471    39181.351 
+       2            0    778.01211    9.7031406    33.008762   -2.8792221   -1.0201182   -30.475891   -29.577218    -30.81496    33.959678    33.969404     33.96471    39181.351 
+       3            0    778.00985    -15.61143  -0.38927244   -22.068041   -24.376976   -30.452107   -29.921775   -30.744803    33.959678    33.969404     33.96471    39181.351 
+       4            0    778.00898    -39.26205   -23.244248   -49.499637   -45.042265    -30.08722    -29.95408    -31.19132    33.959678    33.969404     33.96471    39181.351 
+       5            0    778.00799   -56.691301   -50.390558   -59.652789   -60.030555   -30.010741   -30.419348   -31.491678    33.959678    33.969404     33.96471    39181.351 
+       6            0    778.00697   -60.965249   -60.699245   -61.985777   -60.210724   -30.459844   -30.533802   -30.984112    33.959678    33.969404     33.96471    39181.351 
+       7            0    778.00668   -59.613339   -56.096607   -62.844802   -59.898609   -30.074514   -30.607116   -31.401452    33.959678    33.969404     33.96471    39181.351 
+       8            0    778.00647   -58.677979   -54.962316   -61.362974   -59.708647   -30.215641   -30.616491    -31.36425    33.959678    33.969404     33.96471    39181.351 
+       9            0    778.00647   -58.676453   -54.254797   -61.906804   -59.867758   -30.357713   -30.571501   -31.247161    33.959678    33.969404     33.96471    39181.351 
+      10            0    778.00618   -62.823989   -55.774137   -67.276035   -65.421794   -30.411358   -30.779249   -31.230934    33.959678    33.969404     33.96471    39181.351 
+      11            0    778.00601   -64.540518   -54.586178   -70.444775   -68.590602   -30.334764   -30.721629   -31.499567    33.959678    33.969404     33.96471    39181.351 
+      12            0    778.00581   -65.232396   -51.541476   -72.931803    -71.22391   -30.546174   -30.459119     -31.5407    33.959678    33.969404     33.96471    39181.351 
+      13            0    778.00532   -65.423569   -50.351184   -73.307126   -72.612397    -30.78263   -30.679989   -31.252134    33.959678    33.969404     33.96471    39181.351 
+      14            0    778.00492   -58.748269   -44.659354   -66.806469   -64.778984   -30.676516   -30.929202   -31.349609    33.959678    33.969404     33.96471    39181.351 
+      15            0    778.00492   -58.748269   -44.659354   -66.806469   -64.778984   -30.676516   -30.929202   -31.349609    33.959678    33.969404     33.96471    39181.351 
+Loop time of 0.516635 on 6 procs for 14 steps with 2208 atoms
+
+99.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019007897855   778.004920904795   778.004920904795
+  Force two-norm initial, final = 5.2360627 0.78584743
+  Force max component initial, final = 0.2007435 0.038604312
+  Final line search alpha, max atom move = 1.3022435e-08 5.0272214e-10
+  Iterations, force evaluations = 14 75
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20858    | 0.23426    | 0.25467    |   3.7 | 45.34
+Bond    | 0.0069211  | 0.0075079  | 0.0079024  |   0.5 |  1.45
+Kspace  | 0.23648    | 0.25236    | 0.26661    |   2.0 | 48.85
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.009926   | 0.020183   | 0.036429   |   6.9 |  3.91
+Output  | 0.00023287 | 0.00025206 | 0.00032238 |   0.0 |  0.05
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002066   |            |       |  0.40
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148479.0 ave      156629 max      132241 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890875
+Ave neighs/atom = 403.47600
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -44.659353773589
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -66.8064691595068
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -64.7789839694069
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.6765156698567
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -30.9292020793603
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.349609492611
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -101.452277502624
+variable C2neg equal ${d2}
+variable C2neg equal -147.984218780281
+variable C3neg equal ${d3}
+variable C3neg equal -132.160487012598
+variable C4neg equal ${d4}
+variable C4neg equal 0.29809952465115
+variable C5neg equal ${d5}
+variable C5neg equal -1.42733194314462
+variable C6neg equal ${d6}
+variable C6neg equal -2.12711871686968
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.9613765465695
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box
+change_box all x delta 0 0.00169806882732847 xy delta ${deltaxy} xz delta ${deltaxz} remap units box
+change_box all x delta 0 0.00169806882732847 xy delta 0 xz delta ${deltaxz} remap units box
+change_box all x delta 0 0.00169806882732847 xy delta 0 xz delta 0 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.973386 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.973386 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.973386 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558253
+  estimated absolute RMS force accuracy = 0.00034592738
+  estimated relative force accuracy = 1.04175e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01879   -23.025825   -43.934255   -9.5387685   -15.604452      -29.379   -31.063906   -31.528626    33.963075    33.969404     33.96471    39185.269 
+       2            0    778.01302   -31.826333    -39.25933   -28.624013   -27.595656   -29.575272   -30.677925   -31.017432    33.963075    33.969404     33.96471    39185.269 
+       3            0    778.01171   -42.087296    -52.09669    -36.17988   -37.985318   -29.625295   -30.757937   -31.012323    33.963075    33.969404     33.96471    39185.269 
+       4            0    778.01145   -53.305281   -56.264651   -52.731973   -50.919221    -29.79613   -30.624918   -31.096355    33.963075    33.969404     33.96471    39185.269 
+       5            0    778.01122   -63.784741   -65.455711   -63.378155   -62.520357   -29.972631   -30.741712   -31.285001    33.963075    33.969404     33.96471    39185.269 
+       6            0    778.01064   -63.346882    -59.27012   -66.392496   -64.378029   -30.381405   -30.774415   -31.116026    33.963075    33.969404     33.96471    39185.269 
+       7            0    778.01055   -64.944489   -60.358371   -68.505051   -65.970045   -30.318011    -30.79337   -31.233248    33.963075    33.969404     33.96471    39185.269 
+       8            0    778.01043   -68.750187   -66.467613   -70.993505   -68.789444   -30.268534   -30.827732   -31.314495    33.963075    33.969404     33.96471    39185.269 
+       9            0    778.00998   -74.182025   -74.622701   -74.849505   -73.073869   -30.220331   -30.893726   -31.276421    33.963075    33.969404     33.96471    39185.269 
+      10            0    778.00996   -78.663261   -80.889103   -77.764089   -77.336591    -30.61392   -30.903028   -30.963072    33.963075    33.969404     33.96471    39185.269 
+      11            0    778.00971   -79.115902   -79.329633   -80.119123   -77.898951   -30.568075   -30.705541   -31.397147    33.963075    33.969404     33.96471    39185.269 
+      12            0    778.00968   -76.510262   -73.630883   -80.118486   -75.781417   -30.547843   -30.458071   -31.939613    33.963075    33.969404     33.96471    39185.269 
+      13            0    778.00948   -74.670251   -70.596681   -78.036868   -75.377205   -30.563959   -30.865749   -31.606115    33.963075    33.969404     33.96471    39185.269 
+      14            0    778.00942   -76.214948    -71.22447   -80.417751   -77.002621   -31.092072   -31.017925   -31.415322    33.963075    33.969404     33.96471    39185.269 
+      15            0    778.00939   -76.706288   -72.383894   -80.472317   -77.262653   -30.855096    -31.27999   -31.684875    33.963075    33.969404     33.96471    39185.269 
+      16            0    778.00935   -75.399969   -71.253562   -79.032152   -75.914192   -30.937558   -31.041017   -31.628402    33.963075    33.969404     33.96471    39185.269 
+      17            0    778.00905    -74.59378   -70.519144   -78.208255    -75.05394   -30.789426   -31.015369   -31.580095    33.963075    33.969404     33.96471    39185.269 
+      18            0    778.00905    -74.59378   -70.519144   -78.208255    -75.05394   -30.789426   -31.015369   -31.580095    33.963075    33.969404     33.96471    39185.269 
+Loop time of 0.500204 on 6 procs for 17 steps with 2208 atoms
+
+99.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.018791899276   778.009053164173   778.009053164173
+  Force two-norm initial, final = 5.0522769 0.15270566
+  Force max component initial, final = 0.21954961 0.0076342955
+  Final line search alpha, max atom move = 3.4301445e-07 2.6186736e-09
+  Iterations, force evaluations = 17 75
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20908    | 0.23427    | 0.24783    |   3.4 | 46.83
+Bond    | 0.0069422  | 0.0076032  | 0.0083704  |   0.6 |  1.52
+Kspace  | 0.22991    | 0.23647    | 0.24663    |   1.3 | 47.27
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0099513  | 0.019563   | 0.035152   |   7.7 |  3.91
+Output  | 0.00027864 | 0.00029124 | 0.00033211 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002008   |            |       |  0.40
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148468.0 ave      156620 max      132231 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890811
+Ave neighs/atom = 403.44701
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.009053164173
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -74.5937796823253
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -70.5191436067938
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -78.2082554008154
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -75.0539400393668
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.7894262310629
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.0153691497193
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.5800949542979
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 153.857141599613
+variable C2pos equal ${d2}
+variable C2pos equal 171.089938598293
+variable C3pos equal ${d3}
+variable C3pos equal 152.982685488372
+variable C4pos equal ${d4}
+variable C4pos equal 0.168979263457355
+variable C5pos equal ${d5}
+variable C5pos equal 1.60194951122714
+variable C6pos equal ${d6}
+variable C6pos equal 2.35593196915405
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C11 equal 0.5*(${C1neg}+${C1pos})
+variable C11 equal 0.5*(-101.452277502624+${C1pos})
+variable C11 equal 0.5*(-101.452277502624+153.857141599613)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C21 equal 0.5*(${C2neg}+${C2pos})
+variable C21 equal 0.5*(-147.984218780281+${C2pos})
+variable C21 equal 0.5*(-147.984218780281+171.089938598293)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C31 equal 0.5*(${C3neg}+${C3pos})
+variable C31 equal 0.5*(-132.160487012598+${C3pos})
+variable C31 equal 0.5*(-132.160487012598+152.982685488372)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C41 equal 0.5*(${C4neg}+${C4pos})
+variable C41 equal 0.5*(0.29809952465115+${C4pos})
+variable C41 equal 0.5*(0.29809952465115+0.168979263457355)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C51 equal 0.5*(${C5neg}+${C5pos})
+variable C51 equal 0.5*(-1.42733194314462+${C5pos})
+variable C51 equal 0.5*(-1.42733194314462+1.60194951122714)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C61 equal 0.5*(${C6neg}+${C6pos})
+variable C61 equal 0.5*(-2.12711871686968+${C6pos})
+variable C61 equal 0.5*(-2.12711871686968+2.35593196915405)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# uyy Perturbation
+
+variable dir equal 2
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+variable len0 equal ${ly0}
+variable len0 equal 33.969403942221
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.969403942221
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box
+change_box all y delta 0 -0.00169847019711105 yz delta ${deltayz} remap units box
+change_box all y delta 0 -0.00169847019711105 yz delta -0 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.974004 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.974004 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558321
+  estimated absolute RMS force accuracy = 0.0003459107
+  estimated relative force accuracy = 1.0416998e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01862    31.563346    21.662492     56.08282    16.944725   -29.179036   -30.456513   -32.000631    33.961377    33.967705     33.96471    39181.351 
+       2            0    778.01152    10.532681    11.539415    20.401792   -0.3431625    -29.48971   -30.051678   -31.333293    33.961377    33.967705     33.96471    39181.351 
+       3            0    778.00918   -15.509327   -19.172245   -3.1130275    -24.24271   -29.615967    -30.20099   -31.256134    33.961377    33.967705     33.96471    39181.351 
+       4            0    778.00846   -35.858235   -32.681217    -32.73062   -42.162869   -29.681169   -30.285583   -31.278993    33.961377    33.967705     33.96471    39181.351 
+       5            0    778.00733   -57.847243   -56.471177   -56.058154   -61.012399    -29.80105   -30.647627   -31.419248    33.961377    33.967705     33.96471    39181.351 
+       6            0    778.00629   -61.323794   -59.142357   -64.505489   -60.323535   -30.310679   -30.600403   -31.068795    33.961377    33.967705     33.96471    39181.351 
+       7            0    778.00611   -60.533719   -56.493648   -64.398592   -60.708916   -30.063182   -30.753764   -31.291718    33.961377    33.967705     33.96471    39181.351 
+       8            0    778.00596   -59.427164   -56.393668   -61.313082   -60.574743   -30.063327   -30.803311   -31.347033    33.961377    33.967705     33.96471    39181.351 
+       9            0    778.00592   -58.749611   -56.325293   -60.096853   -59.826687   -30.246033   -30.695461   -31.228275    33.961377    33.967705     33.96471    39181.351 
+      10            0    778.00569   -62.521774   -61.808308    -59.35725   -66.399764    -30.74511   -30.754199    -31.04426    33.961377    33.967705     33.96471    39181.351 
+      11            0    778.00538   -63.957396   -61.719814   -58.917042   -71.235334   -30.501385   -30.855215   -31.498277    33.961377    33.967705     33.96471    39181.351 
+      12            0    778.00488    -66.51458   -64.243342   -58.593173   -76.707226   -30.379574   -30.823383   -31.847534    33.961377    33.967705     33.96471    39181.351 
+      13            0     778.0046   -70.723654   -70.415272   -62.382307   -79.373382   -30.669565   -30.824901   -31.632413    33.961377    33.967705     33.96471    39181.351 
+      14            0    778.00429   -68.992075   -64.696713   -70.779148   -71.500366    -31.24889    -31.11774   -31.287704    33.961377    33.967705     33.96471    39181.351 
+      15            0    778.00419   -67.767525   -63.712454   -70.758671    -68.83145   -30.879777   -31.259763     -31.6696    33.961377    33.967705     33.96471    39181.351 
+      16            0    778.00416   -65.912266   -61.711747   -69.556632   -66.468419   -30.852588   -31.073906   -31.649262    33.961377    33.967705     33.96471    39181.351 
+      17            0    778.00415   -65.082143   -60.773966   -69.009777   -65.462685   -30.741476   -31.073482    -31.55987    33.961377    33.967705     33.96471    39181.351 
+      18            0    778.00414   -65.322875   -61.023676   -68.980592   -65.964357   -30.833341   -31.261573   -31.456484    33.961377    33.967705     33.96471    39181.351 
+      19            0    778.00414   -65.322875   -61.023676   -68.980592   -65.964357   -30.833341   -31.261573   -31.456484    33.961377    33.967705     33.96471    39181.351 
+Loop time of 0.500744 on 6 procs for 18 steps with 2208 atoms
+
+99.1% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.018623674387   778.004142825569   778.004142825569
+  Force two-norm initial, final = 5.4020591 0.1793266
+  Force max component initial, final = 0.20704891 0.011415991
+  Final line search alpha, max atom move = 2.5845937e-07 2.9505697e-09
+  Iterations, force evaluations = 18 77
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.21431    | 0.24052    | 0.25551    |   3.7 | 48.03
+Bond    | 0.0070944  | 0.0077151  | 0.0080799  |   0.5 |  1.54
+Kspace  | 0.22356    | 0.23382    | 0.24908    |   2.1 | 46.70
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0090288  | 0.016245   | 0.030765   |   6.9 |  3.24
+Output  | 0.00029965 | 0.00032159 | 0.00037867 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002122   |            |       |  0.42
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148478.0 ave      156629 max      132236 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890867
+Ave neighs/atom = 403.47237
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -61.0236756158913
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -68.980592178234
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -65.9643573262273
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.8333409337065
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.261572827198
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.45648448222
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -134.614575716049
+variable C2neg equal ${d2}
+variable C2neg equal -152.390079077732
+variable C3neg equal ${d3}
+variable C3neg equal -134.562646120194
+variable C4neg equal ${d4}
+variable C4neg equal 0.0815173582085095
+variable C5neg equal ${d5}
+variable C5neg equal -2.10088126363771
+variable C6neg equal ${d6}
+variable C6neg equal -2.4449251140613
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.969403942221
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box
+change_box all y delta 0 0.00169847019711105 yz delta ${deltayz} remap units box
+change_box all y delta 0 0.00169847019711105 yz delta 0 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.977400 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.977400 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558253
+  estimated absolute RMS force accuracy = 0.00034592746
+  estimated relative force accuracy = 1.0417503e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01931   -23.030511   -10.890878   -42.600882   -15.599774    -30.48537   -30.371812   -31.127082    33.961377    33.971102     33.96471    39185.269 
+       2            0    778.01395   -32.148927   -16.412745   -52.001843   -28.032194   -30.565029   -30.189604   -30.513024    33.961377    33.971102     33.96471    39185.269 
+       3            0    778.01265   -42.184627   -32.536917    -56.00008   -38.016884   -30.485399   -30.446017   -30.506514    33.961377    33.971102     33.96471    39185.269 
+       4            0    778.01227   -55.498355   -43.944777   -68.936201   -53.614088   -30.315853   -30.273958   -30.928388    33.961377    33.971102     33.96471    39185.269 
+       5            0    778.01208   -62.930902   -58.761447   -68.720055   -61.311204   -30.227631    -30.57133    -31.27196    33.961377    33.971102     33.96471    39185.269 
+       6            0    778.01149   -62.983271   -61.968375   -63.089408   -63.892029   -30.471573   -30.693875   -31.076203    33.961377    33.971102     33.96471    39185.269 
+       7            0    778.01134   -64.363124   -62.359204   -65.505209   -65.224958   -30.329728   -30.696142    -31.29431    33.961377    33.971102     33.96471    39185.269 
+       8            0    778.01119   -68.729141   -65.172994   -72.638971   -68.375459   -30.360126   -30.677699   -31.367686    33.961377    33.971102     33.96471    39185.269 
+       9            0    778.01085    -73.55329   -67.095512   -80.832058     -72.7323   -30.478637   -30.672256   -31.236355    33.961377    33.971102     33.96471    39185.269 
+      10            0    778.01078   -77.753264   -72.201915   -84.285219   -76.772658   -30.698205   -30.829334    -30.98248    33.961377    33.971102     33.96471    39185.269 
+      11            0    778.01073    -77.74251   -70.465927   -85.647417   -77.114187   -30.371539   -30.669329   -31.632455    33.961377    33.971102     33.96471    39185.269 
+      12            0    778.01047   -76.390796   -69.098042   -84.071713   -76.002632   -30.332982   -30.557561   -31.904213    33.961377    33.971102     33.96471    39185.269 
+      13            0    778.01023   -75.639617   -71.633273   -79.378838    -75.90674   -30.456803   -31.079334   -31.494748    33.961377    33.971102     33.96471    39185.269 
+      14            0       778.01   -77.225473   -71.644064   -82.015049   -78.017307   -30.817789   -31.252256   -31.415859    33.961377    33.971102     33.96471    39185.269 
+      15            0    778.00997   -77.147978   -72.874694   -81.115329   -77.453911   -30.804978   -31.335762   -31.706823    33.961377    33.971102     33.96471    39185.269 
+      16            0    778.00995   -76.058143   -71.391436   -80.214209   -76.568782   -30.922079   -30.947024   -31.769146    33.961377    33.971102     33.96471    39185.269 
+      17            0    778.00972   -75.100443   -70.773673   -79.038881   -75.488776   -30.706444   -31.043825   -31.715994    33.961377    33.971102     33.96471    39185.269 
+      18            0    778.00971   -74.347179   -69.615184   -78.696512    -74.72984   -30.672272   -31.173427   -31.625905    33.961377    33.971102     33.96471    39185.269 
+      19            0    778.00969   -74.901884   -69.908213   -79.580286   -75.217152   -30.840528   -30.956189   -31.766894    33.961377    33.971102     33.96471    39185.269 
+      20            0    778.00966   -75.537438   -70.665503   -80.039312   -75.907499   -30.942013   -31.145617   -31.664454    33.961377    33.971102     33.96471    39185.269 
+      21            0    778.00965   -75.793394   -71.351522   -79.741837   -76.286824   -30.924003   -31.241134   -31.484633    33.961377    33.971102     33.96471    39185.269 
+      22            0    778.00965   -75.793394   -71.351522   -79.741837   -76.286824   -30.924003   -31.241134   -31.484633    33.961377    33.971102     33.96471    39185.269 
+Loop time of 0.53838 on 6 procs for 21 steps with 2208 atoms
+
+98.0% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019312504203   778.009649841594   778.009649841594
+  Force two-norm initial, final = 4.8745802 0.2204261
+  Force max component initial, final = 0.20769922 0.012720681
+  Final line search alpha, max atom move = 1.3862084e-07 1.7633516e-09
+  Iterations, force evaluations = 21 83
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.23151    | 0.25909    | 0.27515    |   3.8 | 48.12
+Bond    | 0.0076451  | 0.0082864  | 0.0086187  |   0.5 |  1.54
+Kspace  | 0.24027    | 0.24972    | 0.26314    |   1.8 | 46.38
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010299   | 0.018647   | 0.033486   |   7.7 |  3.46
+Output  | 0.00035618 | 0.00037165 | 0.00042315 |   0.0 |  0.07
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002267   |            |       |  0.42
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148466.0 ave      156618 max      132231 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890799
+Ave neighs/atom = 403.44158
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.009649841594
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -75.7933940863077
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -71.3515217513337
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -79.7418367253902
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -76.2868237821994
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.9240030734072
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.2411337482192
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.4846333873241
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 155.543955909523
+variable C2pos equal ${d2}
+variable C2pos equal 174.197741152544
+variable C3pos equal ${d3}
+variable C3pos equal 155.481124393222
+variable C4pos equal ${d4}
+variable C4pos equal -0.0244736020150509
+variable C5pos equal ${d5}
+variable C5pos equal 2.05946147008718
+variable C6pos equal ${d6}
+variable C6pos equal 2.62865194016477
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C12 equal 0.5*(${C1neg}+${C1pos})
+variable C12 equal 0.5*(-134.614575716049+${C1pos})
+variable C12 equal 0.5*(-134.614575716049+155.543955909523)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C22 equal 0.5*(${C2neg}+${C2pos})
+variable C22 equal 0.5*(-152.390079077732+${C2pos})
+variable C22 equal 0.5*(-152.390079077732+174.197741152544)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C32 equal 0.5*(${C3neg}+${C3pos})
+variable C32 equal 0.5*(-134.562646120194+${C3pos})
+variable C32 equal 0.5*(-134.562646120194+155.481124393222)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C42 equal 0.5*(${C4neg}+${C4pos})
+variable C42 equal 0.5*(0.0815173582085095+${C4pos})
+variable C42 equal 0.5*(0.0815173582085095+-0.0244736020150509)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C52 equal 0.5*(${C5neg}+${C5pos})
+variable C52 equal 0.5*(-2.10088126363771+${C5pos})
+variable C52 equal 0.5*(-2.10088126363771+2.05946147008718)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C62 equal 0.5*(${C6neg}+${C6pos})
+variable C62 equal 0.5*(-2.4449251140613+${C6pos})
+variable C62 equal 0.5*(-2.4449251140613+2.62865194016477)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# uzz Perturbation
+
+variable dir equal 3
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+variable len0 equal ${lz0}
+variable len0 equal 33.9647099107965
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.9647099107965
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+change_box all z delta 0 ${delta} remap units box
+change_box all z delta 0 -0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.971657) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558321
+  estimated absolute RMS force accuracy = 0.00034591075
+  estimated relative force accuracy = 1.0417e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01886    31.562812    21.665207    23.014994    50.008234   -29.873109   -30.853258   -30.923399    33.961377    33.969404    33.963012    39181.351 
+       2            0    778.01191     10.21806     11.39027   -2.2739079    21.537819   -29.968085   -30.536491   -30.375639    33.961377    33.969404    33.963012    39181.351 
+       3            0    778.00963   -15.425577   -19.216516   -22.039946   -5.0202676   -29.919681   -30.733997   -30.445929    33.961377    33.969404    33.963012    39181.351 
+       4            0    778.00892   -36.909067   -32.989712   -46.511259    -31.22623   -30.006124   -30.385328   -30.850644    33.961377    33.969404    33.963012    39181.351 
+       5            0    778.00794   -57.515721   -56.788985   -61.497103   -54.261075   -30.069215   -30.561217   -31.250622    33.961377    33.969404    33.963012    39181.351 
+       6            0    778.00706   -61.795947   -59.487642   -62.451107   -63.449092   -30.363448   -30.724361    -30.90639    33.961377    33.969404    33.963012    39181.351 
+       7            0    778.00687   -60.687952   -56.629366   -63.739309   -61.695181   -30.197727   -30.627905   -31.284465    33.961377    33.969404    33.963012    39181.351 
+       8            0    778.00673   -59.440563   -56.693501   -62.642371   -58.985816   -30.256828   -30.656093   -31.289031    33.961377    33.969404    33.963012    39181.351 
+       9            0    778.00668   -58.891508   -56.326506    -61.94423   -58.403787   -30.364812   -30.751351   -31.063457    33.961377    33.969404    33.963012    39181.351 
+      10            0    778.00626   -62.805295   -61.913667   -67.927279   -58.574939   -30.683049   -30.929107   -30.985808    33.961377    33.969404    33.963012    39181.351 
+      11            0     778.0059   -63.854031   -61.942989   -73.782682   -55.836421   -30.616901   -30.624845   -31.671496    33.961377    33.969404    33.963012    39181.351 
+      12            0    778.00542    -65.93426   -64.426434   -78.428175   -54.948171   -30.733088   -30.457347   -31.876459    33.961377    33.969404    33.963012    39181.351 
+      13            0     778.0048   -70.118177   -69.908722   -80.601177   -59.844632   -30.631289   -31.133909   -31.437369    33.961377    33.969404    33.963012    39181.351 
+      14            0    778.00452   -68.883918   -64.335406    -75.46916   -66.847187   -30.969479   -31.141612   -31.535655    33.961377    33.969404    33.963012    39181.351 
+      15            0    778.00452   -68.883918   -64.335406    -75.46916   -66.847187   -30.969479   -31.141612   -31.535655    33.961377    33.969404    33.963012    39181.351 
+Loop time of 0.482949 on 6 procs for 14 steps with 2208 atoms
+
+98.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+       778.01886214844   778.004515417679   778.004515417679
+  Force two-norm initial, final = 5.3171437 0.62130306
+  Force max component initial, final = 0.21190167 0.034865298
+  Final line search alpha, max atom move = 1.6466803e-08 5.7411999e-10
+  Iterations, force evaluations = 14 73
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20324    | 0.22834    | 0.24158    |   3.5 | 47.28
+Bond    | 0.0067606  | 0.0073345  | 0.0076384  |   0.4 |  1.52
+Kspace  | 0.2165     | 0.22646    | 0.24273    |   2.0 | 46.89
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0077238  | 0.018427   | 0.033281   |   6.6 |  3.82
+Output  | 0.00023006 | 0.00024303 | 0.00029317 |   0.0 |  0.05
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002142   |            |       |  0.44
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6452.33 ave        6700 max        6324 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148478.0 ave      156630 max      132239 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890868
+Ave neighs/atom = 403.47283
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -64.335405937475
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -75.4691602389175
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -66.8471870741119
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.9694790918996
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.1416122785982
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.5356553870231
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -141.325797212738
+variable C2neg equal ${d2}
+variable C2neg equal -165.539162252706
+variable C3neg equal ${d3}
+variable C3neg equal -136.351700604282
+variable C4neg equal ${d4}
+variable C4neg equal -0.0789224803749715
+variable C5neg equal ${d5}
+variable C5neg equal -1.85778121190021
+variable C6neg equal ${d6}
+variable C6neg equal -2.72080909163961
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.9647099107965
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+change_box all z delta 0 ${delta} remap units box
+change_box all z delta 0 0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.975053) with tilt (0.0000000 0.0000000 0.0000000)
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558253
+  estimated absolute RMS force accuracy = 0.00034592742
+  estimated relative force accuracy = 1.0417501e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.38 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01913   -23.029392   -10.887141   -9.5300764   -48.670958   -29.797687   -29.976198   -32.207656    33.961377    33.969404    33.966408    39185.269 
+       2            0    778.01337   -32.017205   -16.328043   -29.026393   -50.697179   -30.083232   -29.707816   -31.480189    33.961377    33.969404    33.966408    39185.269 
+       3            0    778.01201   -42.221061   -32.492993   -36.146395   -58.023794   -30.158339   -29.922495   -31.338448    33.961377    33.969404    33.966408    39185.269 
+       4            0    778.01171   -54.542509   -43.395434   -54.806757   -65.425334   -30.026755   -30.104372   -31.397183    33.961377    33.969404    33.966408    39185.269 
+       5            0    778.01133   -63.321245   -58.105797   -62.244741   -69.613196   -29.980889   -30.508021   -31.530634    33.961377    33.969404    33.966408    39185.269 
+       6            0    778.01075   -62.572981   -61.621536   -65.367495   -60.729911   -30.406973   -30.641263   -31.189009    33.961377    33.969404    33.966408    39185.269 
+       7            0    778.01064   -64.096563   -61.974191   -67.375006    -62.94049   -30.236479   -30.740266   -31.333885    33.961377    33.969404    33.966408    39185.269 
+       8            0    778.01055   -68.321937   -64.695308   -69.993047   -70.277455   -30.174929   -30.769714   -31.456179    33.961377    33.969404    33.966408    39185.269 
+       9            0    778.01034   -73.307711    -67.15768   -74.455707   -78.309746   -30.272033    -30.66018   -31.467365    33.961377    33.969404    33.966408    39185.269 
+      10            0    778.01026   -77.410849   -72.186092   -77.660575   -82.385879   -30.676869   -30.705949    -31.12617    33.961377    33.969404    33.966408    39185.269 
+      11            0    778.01002   -77.446799    -70.29904   -79.259686   -82.781672   -30.350152   -30.894114     -31.4259    33.961377    33.969404    33.966408    39185.269 
+      12            0    778.00998   -75.973151   -68.301646   -78.602101   -81.015706   -30.214885   -30.986777   -31.616529    33.961377    33.969404    33.966408    39185.269 
+      13            0    778.00939   -75.805726   -71.667595   -78.564643   -77.184939   -30.667561    -30.92389   -31.410773    33.961377    33.969404    33.966408    39185.269 
+      14            0    778.00917   -77.184529   -71.973755   -81.597673   -77.982161   -31.089965   -31.263755   -31.155394    33.961377    33.969404    33.966408    39185.269 
+      15            0    778.00904   -77.179909   -72.662758   -80.507583   -78.369387   -30.832293   -31.310487   -31.667102    33.961377    33.969404    33.966408    39185.269 
+      16            0    778.00904   -77.179909   -72.662758   -80.507583   -78.369387   -30.832293   -31.310487   -31.667102    33.961377    33.969404    33.966408    39185.269 
+Loop time of 0.476067 on 6 procs for 15 steps with 2208 atoms
+
+99.7% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019129691586   778.009038729786   778.009038729786
+  Force two-norm initial, final = 4.9669947 0.22232157
+  Force max component initial, final = 0.21230442 0.012798598
+  Final line search alpha, max atom move = 1.7301170e-07 2.2143073e-09
+  Iterations, force evaluations = 15 73
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20499    | 0.22889    | 0.24271    |   3.5 | 48.08
+Bond    | 0.0067977  | 0.0073381  | 0.007646   |   0.4 |  1.54
+Kspace  | 0.2129     | 0.223      | 0.24181    |   2.2 | 46.84
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0080462  | 0.014592   | 0.029473   |   6.4 |  3.07
+Output  | 0.00024183 | 0.00025575 | 0.00030901 |   0.0 |  0.05
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001991   |            |       |  0.42
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6444.33 ave        6692 max        6316 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148467.0 ave      156615 max      132230 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890804
+Ave neighs/atom = 403.44384
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.009038729786
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -77.1799093535993
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -72.6627581950831
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -80.5075831936234
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -78.3693866720915
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.8322927562942
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.3104872541826
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.6671016381225
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 158.201176562781
+variable C2pos equal ${d2}
+variable C2pos equal 175.749526370418
+variable C3pos equal ${d3}
+variable C3pos equal 159.701438089587
+variable C4pos equal ${d4}
+variable C4pos equal 0.345298308227907
+variable C5pos equal ${d5}
+variable C5pos equal 2.200006349922
+variable C6pos equal ${d6}
+variable C6pos equal 2.44280098253527
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C13 equal 0.5*(${C1neg}+${C1pos})
+variable C13 equal 0.5*(-141.325797212738+${C1pos})
+variable C13 equal 0.5*(-141.325797212738+158.201176562781)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C23 equal 0.5*(${C2neg}+${C2pos})
+variable C23 equal 0.5*(-165.539162252706+${C2pos})
+variable C23 equal 0.5*(-165.539162252706+175.749526370418)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C33 equal 0.5*(${C3neg}+${C3pos})
+variable C33 equal 0.5*(-136.351700604282+${C3pos})
+variable C33 equal 0.5*(-136.351700604282+159.701438089587)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C43 equal 0.5*(${C4neg}+${C4pos})
+variable C43 equal 0.5*(-0.0789224803749715+${C4pos})
+variable C43 equal 0.5*(-0.0789224803749715+0.345298308227907)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C53 equal 0.5*(${C5neg}+${C5pos})
+variable C53 equal 0.5*(-1.85778121190021+${C5pos})
+variable C53 equal 0.5*(-1.85778121190021+2.200006349922)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C63 equal 0.5*(${C6neg}+${C6pos})
+variable C63 equal 0.5*(-2.72080909163961+${C6pos})
+variable C63 equal 0.5*(-2.72080909163961+2.44280098253527)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# uyz Perturbation
+
+variable dir equal 4
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+variable len0 equal ${lz0}
+variable len0 equal 33.9647099107965
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.9647099107965
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+change_box all yz delta ${delta} remap units box
+change_box all yz delta -0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 -0.0016982355)
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01799    4.3252365    5.3536602     6.307357    1.3146922   -29.840579   -30.415862   -5.1371357    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01183   -10.577699   -2.2938618   -15.888273   -13.550963   -29.975337   -30.071722   -13.221375    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.01016   -28.202113   -25.285721   -29.052389    -30.26823   -29.968487   -30.256213   -16.159958    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.00965   -45.327731    -38.06243   -50.647118   -47.273645   -29.940117   -30.214038   -21.687687    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.00878   -60.718418   -58.172848   -62.343304   -61.639102    -29.97136   -30.543572   -26.001275    33.961377    33.969404     33.96471     39183.31 
+       6            0     778.0079   -63.718705   -62.192295   -65.507576   -63.456245   -30.359122   -30.632993   -32.788707    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00775   -64.001533   -61.079959   -66.785482   -64.139159   -30.183337   -30.674011    -32.15932    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00768   -63.785982   -60.728812   -66.393064   -64.236071   -30.228435   -30.748466   -28.593811    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.00761    -63.40322   -59.802216    -66.26113   -64.146314   -30.343828   -30.722167   -27.106821    33.961377    33.969404     33.96471     39183.31 
+      10            0     778.0072   -68.697428   -65.380609   -70.845167   -69.866508   -30.727554   -30.831175   -24.813697    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.00705   -71.036641   -65.048268   -75.016922   -73.044731    -30.57475   -30.875912     -23.3327    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.00673   -74.464501   -67.363744   -79.134361   -76.895398   -30.603142   -30.866997   -22.710699    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00648   -79.868086   -74.640623   -83.299143   -81.664491   -30.789738   -31.078306    -23.61151    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00618   -74.428171   -68.989338   -78.762116    -75.53306   -31.021046   -31.153096   -31.032722    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00594   -72.053361    -67.69165   -75.679643   -72.788791   -30.809527   -31.265407   -31.747705    33.961377    33.969404     33.96471     39183.31 
+      16            0     778.0059   -70.332882   -66.000896   -74.058062   -70.939688   -30.914224   -31.049612   -32.666969    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.00587   -69.635009   -65.432577   -73.248337   -70.224112   -30.770754   -31.116351   -32.742095    33.961377    33.969404     33.96471     39183.31 
+      18            0     778.0058   -69.623217   -65.201888   -73.349919   -70.317843   -30.764321   -31.235878   -31.818143    33.961377    33.969404     33.96471     39183.31 
+      19            0    778.00578   -70.769946   -66.405057   -74.493069   -71.411712   -30.919614   -31.103305   -31.423861    33.961377    33.969404     33.96471     39183.31 
+      20            0    778.00578   -70.769946   -66.405057   -74.493069   -71.411712   -30.919614   -31.103305   -31.423861    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.516857 on 6 procs for 19 steps with 2208 atoms
+
+98.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.017989110158   778.005777705046   778.005777705046
+  Force two-norm initial, final = 5.1139739 0.13868909
+  Force max component initial, final = 0.20046863 0.0074845002
+  Final line search alpha, max atom move = 4.0522089e-07 3.0328758e-09
+  Iterations, force evaluations = 19 79
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.22033    | 0.24681    | 0.2618     |   3.7 | 47.75
+Bond    | 0.0073024  | 0.0079233  | 0.008243   |   0.5 |  1.53
+Kspace  | 0.23066    | 0.23995    | 0.25227    |   1.7 | 46.42
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0083442  | 0.019426   | 0.03474    |   7.6 |  3.76
+Output  | 0.00031625 | 0.00033346 | 0.00040296 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002419   |            |       |  0.47
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148472.0 ave      156625 max      132232 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890835
+Ave neighs/atom = 403.45788
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -66.4050569294036
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -74.4930693062002
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -71.4117120112263
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.9196137784041
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.1033052335941
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.4238612242106
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -145.519944947881
+variable C2neg equal ${d2}
+variable C2neg equal -163.561113977555
+variable C3neg equal ${d3}
+variable C3neg equal -145.601710389344
+variable C4neg equal ${d4}
+variable C4neg equal 0.147628390564554
+variable C5neg equal ${d5}
+variable C5neg equal -1.78015198519941
+variable C6neg equal ${d6}
+variable C6neg equal -2.61975703384098
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.9647099107965
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+change_box all yz delta ${delta} remap units box
+change_box all yz delta 0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0016982355)
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01944    4.2076238    5.4223359    7.1722445  0.028291067   -29.831572   -30.412868   -57.992109    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01326   -10.689158   -2.4212752   -15.039203   -14.606995   -30.081691   -30.176153   -48.637606    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.01155   -28.239538   -25.448288   -28.207195   -31.063132   -30.121852    -30.40282   -45.623275    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.01098   -45.212903   -37.938205   -50.030817   -47.669688   -30.062412   -30.332898   -40.608769    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.01042   -60.599253   -57.837708   -62.126488   -61.833562   -30.036505    -30.60157   -36.821706    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.00948   -63.875371   -62.322837   -65.568131   -63.735145   -30.453807   -30.725608   -29.379692    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00936   -64.036559   -61.008448   -66.853099    -64.24813   -30.269359    -30.75182   -30.400874    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00936   -64.036559   -61.008448   -66.853099    -64.24813   -30.269359    -30.75182   -30.400874    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.39019 on 6 procs for 7 steps with 2208 atoms
+
+99.3% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019440405326   778.009357248561   778.009357248561
+  Force two-norm initial, final = 5.1291742 0.43111059
+  Force max component initial, final = 0.21121895 0.022516274
+  Final line search alpha, max atom move = 4.6026847e-08 1.0363531e-09
+  Iterations, force evaluations = 7 59
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.16551    | 0.18518    | 0.19686    |   3.2 | 47.46
+Bond    | 0.0054763  | 0.0059303  | 0.0061703  |   0.4 |  1.52
+Kspace  | 0.17358    | 0.18192    | 0.19092    |   1.5 | 46.62
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0073016  | 0.015441   | 0.026907   |   6.5 |  3.96
+Output  | 0.00010748 | 0.000116   | 0.0001458  |   0.0 |  0.03
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001605   |            |       |  0.41
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148473.0 ave      156622 max      132233 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890837
+Ave neighs/atom = 403.45879
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.009357248561
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -64.0365588451139
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -61.0084479175861
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -66.8530990324959
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -64.2481295852596
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.2693593499756
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -30.7518199146029
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -30.4008740930431
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 134.583716785433
+variable C2pos equal ${d2}
+variable C2pos equal 148.078714217893
+variable C3pos equal ${d3}
+variable C3pos equal 131.084710603123
+variable C4pos equal ${d4}
+variable C4pos equal -2.22071181187549
+variable C5pos equal ${d5}
+variable C5pos equal 1.06786698626374
+variable C6pos equal ${d6}
+variable C6pos equal 1.30201643463062
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C14 equal 0.5*(${C1neg}+${C1pos})
+variable C14 equal 0.5*(-145.519944947881+${C1pos})
+variable C14 equal 0.5*(-145.519944947881+134.583716785433)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C24 equal 0.5*(${C2neg}+${C2pos})
+variable C24 equal 0.5*(-163.561113977555+${C2pos})
+variable C24 equal 0.5*(-163.561113977555+148.078714217893)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C34 equal 0.5*(${C3neg}+${C3pos})
+variable C34 equal 0.5*(-145.601710389344+${C3pos})
+variable C34 equal 0.5*(-145.601710389344+131.084710603123)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C44 equal 0.5*(${C4neg}+${C4pos})
+variable C44 equal 0.5*(0.147628390564554+${C4pos})
+variable C44 equal 0.5*(0.147628390564554+-2.22071181187549)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C54 equal 0.5*(${C5neg}+${C5pos})
+variable C54 equal 0.5*(-1.78015198519941+${C5pos})
+variable C54 equal 0.5*(-1.78015198519941+1.06786698626374)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C64 equal 0.5*(${C6neg}+${C6pos})
+variable C64 equal 0.5*(-2.61975703384098+${C6pos})
+variable C64 equal 0.5*(-2.61975703384098+1.30201643463062)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# uxz Perturbation
+
+variable dir equal 5
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+variable len0 equal ${lz0}
+variable len0 equal 33.9647099107965
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.9647099107965
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+change_box all xz delta ${delta} remap units box
+change_box all xz delta -0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 -0.0016982355 0.0000000)
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01782    4.3244119     6.040234    6.7010876   0.23191395     -29.8342    -3.989082   -31.566042    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01153   -10.588445   -1.8276154   -15.420092   -14.517628   -29.973387   -12.422606   -30.874321    33.961377    33.969404     33.96471     39183.31 
+       3            0     778.0099   -28.187743    -24.96069   -28.518438   -31.084102   -29.967939   -15.602323   -30.809513    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.00923    -45.32011   -37.757024   -50.477598   -47.725709   -29.940379   -20.840951   -31.051346    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.00873   -60.638233   -57.861111    -62.28897   -61.764619    -29.97257   -25.159252   -31.355048    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.00793   -63.741489   -62.141837   -65.477228   -63.605402   -30.360366   -32.382294   -31.013534    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00783   -63.968165   -60.937422   -66.837893   -64.129181   -30.185674   -31.568158   -31.247279    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00776   -63.714536   -60.540385   -66.406593   -64.196629    -30.23236    -27.96064   -31.389328    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.00755   -63.379706   -59.604506   -66.211128   -64.323484   -30.344555   -26.545665   -31.263986    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.00741   -68.676409   -65.248445   -70.754655   -70.026126   -30.698818   -24.670686    -31.03328    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.00702   -71.089376   -65.056909   -75.255144   -72.956075   -30.575851   -22.633587   -31.675639    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.00665   -74.388963   -67.515145   -79.145573   -76.506171   -30.647179   -21.815867    -31.95888    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00638   -79.914112   -74.758436   -83.105658   -81.878242   -30.779672   -23.128238   -31.597488    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00606    -74.19626   -68.721847   -78.752985   -75.113948   -30.995382   -30.901982   -31.343025    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00595   -71.942358   -67.559974   -75.611207   -72.655894   -30.801585   -31.263052   -31.689231    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.00593   -70.272244   -65.954563   -74.053379   -70.808791   -30.937575   -31.990109   -31.729098    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.00593   -70.272244   -65.954563   -74.053379   -70.808791   -30.937575   -31.990109   -31.729098    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.493861 on 6 procs for 16 steps with 2208 atoms
+
+98.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.017815451082   778.005934868048   778.005934868048
+  Force two-norm initial, final = 5.1180984 0.18060742
+  Force max component initial, final = 0.21869704 0.0082106624
+  Final line search alpha, max atom move = 2.0851589e-07 1.7120536e-09
+  Iterations, force evaluations = 16 75
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.21017    | 0.23587    | 0.24977    |   3.5 | 47.76
+Bond    | 0.0069369  | 0.0075218  | 0.0078219  |   0.5 |  1.52
+Kspace  | 0.22215    | 0.2299     | 0.24172    |   1.6 | 46.55
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0082422  | 0.018183   | 0.032315   |   7.4 |  3.68
+Output  | 0.00026026 | 0.00027319 | 0.00031968 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002111   |            |       |  0.43
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148474.0 ave      156627 max      132234 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890844
+Ave neighs/atom = 403.46196
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -65.9545628154516
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -74.0533789006758
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -70.8087909508526
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.9375751589934
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.9901087711217
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.7290981520603
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -144.607018625958
+variable C2neg equal ${d2}
+variable C2neg equal -162.670081370759
+variable C3neg equal ${d3}
+variable C3neg equal -144.379890860497
+variable C4neg equal ${d4}
+variable C4neg equal -0.470934243722858
+variable C5neg equal ${d5}
+variable C5neg equal -3.57725935399908
+variable C6neg equal ${d6}
+variable C6neg equal -2.6561557716052
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.9647099107965
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+change_box all xz delta ${delta} remap units box
+change_box all xz delta 0.00169823549553983 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0016982355 0.0000000)
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01962    4.2079779    4.7328922    6.7815653    1.1094762   -29.837307   -56.838902   -31.563664    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01329   -10.683933    -2.892814   -15.513773   -13.645211   -30.083013   -47.837977   -30.979504    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.01161   -28.261313   -25.780741   -28.749859    -30.25334   -30.122467   -45.060291   -30.956441    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.01115   -45.210563   -38.239535   -50.189942   -47.202211   -30.061816   -39.781182   -31.165598    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.01036   -60.656307   -58.124962   -62.162062   -61.681897   -30.034999   -35.997772   -31.413519    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.00947   -63.855574   -62.377127   -65.601686   -63.587907   -30.453392   -28.975932   -31.108145    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00934   -64.073304   -61.152528   -66.807915   -64.259468   -30.266906    -29.82851   -31.322709    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00934   -64.073304   -61.152528   -66.807915   -64.259468   -30.266906    -29.82851   -31.322709    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.386697 on 6 procs for 7 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019616028478   778.009336972662   778.009336972662
+  Force two-norm initial, final = 5.1250235 0.43148813
+  Force max component initial, final = 0.21212038 0.022730918
+  Final line search alpha, max atom move = 4.7011649e-08 1.0686179e-09
+  Iterations, force evaluations = 7 59
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.16551    | 0.1855     | 0.19761    |   3.1 | 47.97
+Bond    | 0.0054788  | 0.0059264  | 0.0061637  |   0.4 |  1.53
+Kspace  | 0.17181    | 0.17998    | 0.18942    |   1.5 | 46.54
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0069566  | 0.013546   | 0.024395   |   6.5 |  3.50
+Output  | 0.00010525 | 0.0001114  | 0.00013658 |   0.0 |  0.03
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.001626   |            |       |  0.42
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148473.0 ave      156624 max      132233 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890836
+Ave neighs/atom = 403.45833
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.009336972662
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -64.0733038222667
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -61.1525278507891
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -66.8079152202777
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -64.2594683957332
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.266906108673
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -29.8285095944633
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.3227087314819
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 134.875694770069
+variable C2pos equal ${d2}
+variable C2pos equal 147.987149222433
+variable C3pos equal ${d3}
+variable C3pos equal 131.107688702547
+variable C4pos equal ${d4}
+variable C4pos equal -0.352613917079266
+variable C5pos equal ${d5}
+variable C5pos equal -0.803221377499155
+variable C6pos equal ${d6}
+variable C6pos equal 1.2970449411309
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C15 equal 0.5*(${C1neg}+${C1pos})
+variable C15 equal 0.5*(-144.607018625958+${C1pos})
+variable C15 equal 0.5*(-144.607018625958+134.875694770069)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C25 equal 0.5*(${C2neg}+${C2pos})
+variable C25 equal 0.5*(-162.670081370759+${C2pos})
+variable C25 equal 0.5*(-162.670081370759+147.987149222433)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C35 equal 0.5*(${C3neg}+${C3pos})
+variable C35 equal 0.5*(-144.379890860497+${C3pos})
+variable C35 equal 0.5*(-144.379890860497+131.107688702547)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C45 equal 0.5*(${C4neg}+${C4pos})
+variable C45 equal 0.5*(-0.470934243722858+${C4pos})
+variable C45 equal 0.5*(-0.470934243722858+-0.352613917079266)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C55 equal 0.5*(${C5neg}+${C5pos})
+variable C55 equal 0.5*(-3.57725935399908+${C5pos})
+variable C55 equal 0.5*(-3.57725935399908+-0.803221377499155)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C65 equal 0.5*(${C6neg}+${C6pos})
+variable C65 equal 0.5*(-2.6561557716052+${C6pos})
+variable C65 equal 0.5*(-2.6561557716052+1.2970449411309)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# uxy Perturbation
+
+variable dir equal 6
+include displace.mod
+# NOTE: This script should not need to be
+# modified. See in.elastic for more info.
+#
+# Find which reference length to use
+
+if "${dir} == 1" then    "variable len0 equal ${lx0}"
+if "${dir} == 2" then    "variable len0 equal ${ly0}"
+if "${dir} == 3" then    "variable len0 equal ${lz0}"
+if "${dir} == 4" then    "variable len0 equal ${lz0}"
+if "${dir} == 5" then    "variable len0 equal ${lz0}"
+if "${dir} == 6" then    "variable len0 equal ${ly0}"
+variable len0 equal ${ly0}
+variable len0 equal 33.969403942221
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Negative deformation
+
+variable delta equal -${up}*${len0}
+variable delta equal -5e-05*${len0}
+variable delta equal -5e-05*33.969403942221
+variable deltaxy equal -${up}*xy
+variable deltaxy equal -5e-05*xy
+variable deltaxz equal -${up}*xz
+variable deltaxz equal -5e-05*xz
+variable deltayz equal -${up}*yz
+variable deltayz equal -5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+change_box all xy delta ${delta} remap units box
+change_box all xy delta -0.00169847019711105 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (-0.0016984702 0.0000000 0.0000000)
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01749    4.3200492    4.9340354    7.3910099   0.63510241   -3.4059535   -30.412976   -31.570463    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01124   -10.579466   -2.7982021   -14.925565   -14.014632    -12.31569   -30.068627   -30.875142    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.00953   -28.169852   -25.777591   -28.192259   -30.539706   -15.309874   -30.252269   -30.808078    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.00896   -45.193215   -38.162066   -49.980731   -47.436848   -20.517659   -30.213749   -31.048935    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.00848   -60.605355   -58.004052   -62.033737   -61.778275   -24.585502   -30.541937   -31.354605    33.961377    33.969404     33.96471     39183.31 
+       6            0     778.0076   -63.816697    -62.33078    -65.50752    -63.61179   -32.107297   -30.632635   -31.016426    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00746   -63.993196   -61.002155   -66.753502   -64.223931   -31.116219   -30.673114   -31.243958    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00729   -63.717619   -60.634225   -66.219898   -64.298733    -27.50771   -30.746384   -31.384993    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.00722   -63.405148   -59.825375   -66.072076   -64.317993   -26.164946   -30.720593   -31.266358    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.00678   -68.671432   -65.381702   -70.756806   -69.875788   -24.445569   -30.828763   -31.039571    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.00658   -71.005564   -64.847677   -75.093478   -73.075538   -22.235227   -30.876212   -31.674431    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.00624   -74.363981   -67.298689   -78.951139   -76.842115   -21.497324   -30.868184   -31.961797    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00591   -79.991021   -74.905212   -83.338534   -81.729315   -22.734564   -31.081194    -31.62096    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00565    -74.23512   -68.799973   -78.780953   -75.124432   -30.654465   -31.151835   -31.313902    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00565    -74.23512   -68.799973   -78.780953   -75.124432   -30.654465   -31.151835   -31.313902    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.486874 on 6 procs for 14 steps with 2208 atoms
+
+99.2% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+       778.01749296675   778.005645061436   778.005645061436
+  Force two-norm initial, final = 5.1238579 0.65087627
+  Force max component initial, final = 0.21514328 0.034941489
+  Final line search alpha, max atom move = 1.6336345e-08 5.7081621e-10
+  Iterations, force evaluations = 14 73
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20336    | 0.2293     | 0.24317    |   3.7 | 47.10
+Bond    | 0.0067606  | 0.007329   | 0.0076344  |   0.5 |  1.51
+Kspace  | 0.21858    | 0.22814    | 0.24069    |   1.7 | 46.86
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010312   | 0.019663   | 0.033856   |   7.1 |  4.04
+Output  | 0.00023443 | 0.00024604 | 0.00029361 |   0.0 |  0.05
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002192   |            |       |  0.45
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148473.0 ave      156623 max      132232 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890837
+Ave neighs/atom = 403.45879
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -68.7999731235793
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -78.7809534546784
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -75.1244322866374
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -30.6544647030361
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.1518351906276
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.3139018978439
+
+# Compute elastic constant from pressure tensor
+
+variable C1neg equal ${d1}
+variable C1neg equal -150.373242615379
+variable C2neg equal ${d2}
+variable C2neg equal -172.250511204446
+variable C3neg equal ${d3}
+variable C3neg equal -153.125538027465
+variable C4neg equal ${d4}
+variable C4neg equal 0.370460965446677
+variable C5neg equal ${d5}
+variable C5neg equal -1.8784979431278
+variable C6neg equal ${d6}
+variable C6neg equal -2.08243243260774
+
+# Reset box and simulation parameters
+
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+box tilt large
+read_restart restart.equil
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+include potential.mod
+# NOTE: This script can be modified for different pair styles
+# See in.elastic for more info.
+
+# Choose potential
+	#pair_style	sw
+	#pair_coeff * * Si.sw Si
+
+# The model here:
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0787   2.462   # is Zn1-Zn1
+pair_coeff   2   2   0.0438   3.261   # is N1-N1
+pair_coeff   3   3   0.0667   3.431   # is C1-C1
+pair_coeff   4   4   0.0667   3.431   # is C2-C2
+pair_coeff   5   5   0.0667   3.431   # is C3-C3
+pair_coeff   6   6   0.0279   2.571   # is H2-H2
+pair_coeff   7   7   0.0279   2.571   # is H3A-H3A
+pair_coeff   8   8   0.0279   2.571   # is H3B-H3B
+pair_coeff   9   9   0.0279   2.571   # is H3C-H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   317.0   1.492   # is C1-C3
+bond_coeff   2   488.0   1.339   # is C1-N1
+bond_coeff   3   410.0   1.371   # is C2-N1
+bond_coeff   4   367.0   0.929   # is C2-H2
+bond_coeff   5   518.0   1.346   # is C2-C2
+bond_coeff   6    86.0   1.987   # is Zn1-N1
+bond_coeff   7   340.0   0.959   # is C3-H3A
+bond_coeff   8   340.0   0.959   # is C3-H3B
+bond_coeff   9   340.0   0.959   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   70.0   112.17   # is N1-C1-N1
+angle_coeff   2   70.0   123.89   # is N1-C1-C3
+angle_coeff   3   70.0   108.67   # is C2-C2-N1
+angle_coeff   4   50.0   125.67   # is C2-C2-H2
+angle_coeff   5   50.0   125.66   # is N1-C2-H2
+angle_coeff   6   70.0   105.24   # is C1-N1-C2
+angle_coeff   7   50.0   127.50   # is C1-N1-Zn1
+angle_coeff   8   35.0   128.00   # is C2-N1-Zn1
+angle_coeff   9   10.5   109.47   # is N1-Zn1-N1
+angle_coeff   10  50.0   109.44   # is C1-C3-H3A
+angle_coeff   11  50.0   109.44   # is C1-C3-H3B
+angle_coeff   12  50.0   109.44   # is C1-C3-H3C
+angle_coeff   13  35.0   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.0   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.0   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   0.100   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   2   4.800   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   3   4.800   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   4   4.000   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   5   4.000   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   6   4.000   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   7   0.100   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   8   4.150   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   9   0.100   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   10  4.800   2   180   0.0   # is N1-C1-N1-C2
+dihedral_coeff   11  0.174   3     0   0.0   # is N1-Zn1-N1-C1
+dihedral_coeff   12  0.174   3     0   0.0   # is N1-Zn1-N1-C2
+
+# improper interaction information:
+improper_style   cvff
+improper_coeff   1   1.1   -1   2   # is N1-C1-C3-N1
+improper_coeff   2   1.1   -1   2   # is C2-C2-H2-N1
+
+# additional necessary info
+kspace_style       ewald 1e-6
+special_bonds      lj/coul 0.0 0.0 0.5
+pair_modify        tail yes mix arithmetic
+
+# Setup neighbor style
+neighbor 1.0 nsq
+neigh_modify once no every 1 delay 0 check yes
+
+# Setup minimization style
+min_style	     cg
+min_modify	     dmax ${dmax} line quadratic
+min_modify	     dmax 0.01 line quadratic
+
+# Setup output
+thermo		1
+thermo_style custom step temp pe press pxx pyy pzz pxy pxz pyz lx ly lz vol
+thermo_modify norm no
+
+# Positive deformation
+
+variable delta equal ${up}*${len0}
+variable delta equal 5e-05*${len0}
+variable delta equal 5e-05*33.969403942221
+variable deltaxy equal ${up}*xy
+variable deltaxy equal 5e-05*xy
+variable deltaxz equal ${up}*xz
+variable deltaxz equal 5e-05*xz
+variable deltayz equal ${up}*yz
+variable deltayz equal 5e-05*yz
+if "${dir} == 1" then    "change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box"
+if "${dir} == 2" then    "change_box all y delta 0 ${delta} yz delta ${deltayz} remap units box"
+if "${dir} == 3" then    "change_box all z delta 0 ${delta} remap units box"
+if "${dir} == 4" then    "change_box all yz delta ${delta} remap units box"
+if "${dir} == 5" then    "change_box all xz delta ${delta} remap units box"
+if "${dir} == 6" then    "change_box all xy delta ${delta} remap units box"
+change_box all xy delta ${delta} remap units box
+change_box all xy delta 0.00169847019711105 remap units box
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0016984702 0.0000000 0.0000000)
+
+# Relax atoms positions
+
+minimize ${etol} ${ftol} ${maxiter} ${maxeval}
+minimize 0 ${ftol} ${maxiter} ${maxeval}
+minimize 0 1e-10 ${maxiter} ${maxeval}
+minimize 0 1e-10 1000 ${maxeval}
+minimize 0 1e-10 1000 10000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.01952    4.2080193    5.8334446    6.0838254     0.706788    -56.25887   -30.415934   -31.558105    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.01329   -10.692182   -1.9250683   -16.007855   -14.143622   -47.734397   -30.179012   -30.977776    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.01158   -28.277932   -24.966572   -29.074995   -30.792229   -44.773669   -30.407176   -30.957755    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.01105   -45.352123   -37.845901   -50.707251   -47.503215   -39.450425   -30.332806   -31.167941    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.01031   -60.712749   -58.008873    -62.43941   -61.689964   -35.419804   -30.603354   -31.415695    33.961377    33.969404     33.96471     39183.31 
+       6            0     778.0095   -63.789915   -62.196007   -65.580985   -63.592755   -28.700373   -30.727978   -31.109137    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.00932   -64.051966   -61.092992   -66.894272   -64.168636   -29.368106   -30.753216   -31.328171    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.00924   -63.808184   -60.693103   -66.503466   -64.227983   -32.970566   -30.703641   -31.348428    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.00915   -63.423742   -59.705262   -66.327121   -64.238844   -34.468543    -30.69382   -31.235285    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.00899   -68.660127   -65.247511   -70.794142    -69.93873   -36.800408    -30.78318   -30.965662    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.00871    -71.03969   -65.121979   -75.071877   -72.925215   -38.542504   -30.581949   -31.374024    33.961377    33.969404     33.96471     39183.31 
+      12            0     778.0084   -74.213157   -67.283923   -78.961464   -76.394084   -39.399738   -30.417197   -31.568441    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00825   -79.625693   -74.381899   -82.933765   -81.561415   -38.454915   -30.756489   -31.262158    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00792   -74.445206   -68.984031   -78.832847    -75.51874   -31.399389   -31.201661   -31.364262    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00782   -72.127605   -67.768621   -75.741696   -72.872498   -30.850136   -31.267983   -31.688987    33.961377    33.969404     33.96471     39183.31 
+      16            0     778.0078   -70.339579    -66.02473   -74.117545   -70.876462    -29.88989   -30.951715   -31.636603    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.00777   -69.727436   -65.563159   -73.344185   -70.274964   -29.693872   -31.035865   -31.594404    33.961377    33.969404     33.96471     39183.31 
+      18            0    778.00777   -69.727436   -65.563159   -73.344185   -70.274964   -29.693872   -31.035865   -31.594404    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.489648 on 6 procs for 17 steps with 2208 atoms
+
+98.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.019523069843   778.007771890514   778.007771890514
+  Force two-norm initial, final = 5.1192738 0.1786376
+  Force max component initial, final = 0.19491628 0.0084313966
+  Final line search alpha, max atom move = 3.1571417e-07 2.6619114e-09
+  Iterations, force evaluations = 17 75
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20927    | 0.23546    | 0.25073    |   3.8 | 48.09
+Bond    | 0.0069131  | 0.0075221  | 0.0078397  |   0.5 |  1.54
+Kspace  | 0.21813    | 0.22774    | 0.24095    |   2.0 | 46.51
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.007618   | 0.016523   | 0.030682   |   7.6 |  3.37
+Output  | 0.00028423 | 0.00029504 | 0.00034332 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002106   |            |       |  0.43
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148473.0 ave      156626 max      132233 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890838
+Ave neighs/atom = 403.45924
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# Obtain new stress tensor
+
+variable tmp equal pe
+variable e1 equal ${tmp}
+variable e1 equal 778.007771890514
+variable tmp equal press
+variable p1 equal ${tmp}
+variable p1 equal -69.727436016878
+variable tmp equal pxx
+variable pxx1 equal ${tmp}
+variable pxx1 equal -65.5631587732029
+variable tmp equal pyy
+variable pyy1 equal ${tmp}
+variable pyy1 equal -73.3441853095335
+variable tmp equal pzz
+variable pzz1 equal ${tmp}
+variable pzz1 equal -70.2749639678975
+variable tmp equal pxy
+variable pxy1 equal ${tmp}
+variable pxy1 equal -29.6938717048419
+variable tmp equal pxz
+variable pxz1 equal ${tmp}
+variable pxz1 equal -31.0358650921186
+variable tmp equal pyz
+variable pyz1 equal ${tmp}
+variable pyz1 equal -31.5944038717947
+
+# Compute elastic constant from pressure tensor
+
+variable C1pos equal ${d1}
+variable C1pos equal 143.813838334341
+variable C2pos equal ${d2}
+variable C2pos equal 161.23290055831
+variable C3pos equal ${d3}
+variable C3pos equal 143.298090479539
+variable C4pos equal ${d4}
+variable C4pos equal 0.197976284764623
+variable C5pos equal ${d5}
+variable C5pos equal 1.64348453849931
+variable C6pos equal ${d6}
+variable C6pos equal 0.135790721767188
+
+# Combine positive and negative
+
+variable C1${dir} equal 0.5*(${C1neg}+${C1pos})
+variable C16 equal 0.5*(${C1neg}+${C1pos})
+variable C16 equal 0.5*(-150.373242615379+${C1pos})
+variable C16 equal 0.5*(-150.373242615379+143.813838334341)
+variable C2${dir} equal 0.5*(${C2neg}+${C2pos})
+variable C26 equal 0.5*(${C2neg}+${C2pos})
+variable C26 equal 0.5*(-172.250511204446+${C2pos})
+variable C26 equal 0.5*(-172.250511204446+161.23290055831)
+variable C3${dir} equal 0.5*(${C3neg}+${C3pos})
+variable C36 equal 0.5*(${C3neg}+${C3pos})
+variable C36 equal 0.5*(-153.125538027465+${C3pos})
+variable C36 equal 0.5*(-153.125538027465+143.298090479539)
+variable C4${dir} equal 0.5*(${C4neg}+${C4pos})
+variable C46 equal 0.5*(${C4neg}+${C4pos})
+variable C46 equal 0.5*(0.370460965446677+${C4pos})
+variable C46 equal 0.5*(0.370460965446677+0.197976284764623)
+variable C5${dir} equal 0.5*(${C5neg}+${C5pos})
+variable C56 equal 0.5*(${C5neg}+${C5pos})
+variable C56 equal 0.5*(-1.8784979431278+${C5pos})
+variable C56 equal 0.5*(-1.8784979431278+1.64348453849931)
+variable C6${dir} equal 0.5*(${C6neg}+${C6pos})
+variable C66 equal 0.5*(${C6neg}+${C6pos})
+variable C66 equal 0.5*(-2.08243243260774+${C6pos})
+variable C66 equal 0.5*(-2.08243243260774+0.135790721767188)
+
+# Delete dir to make sure it is not reused
+
+variable dir delete
+
+# Output final values
+
+variable C11all equal ${C11}
+variable C11all equal 26.2024320484945
+variable C22all equal ${C22}
+variable C22all equal 10.903831037406
+variable C33all equal ${C33}
+variable C33all equal 11.6748687426525
+
+variable C12all equal 0.5*(${C12}+${C21})
+variable C12all equal 0.5*(10.464690096737+${C21})
+variable C12all equal 0.5*(10.464690096737+11.552859909006)
+variable C13all equal 0.5*(${C13}+${C31})
+variable C13all equal 0.5*(8.4376896750215+${C31})
+variable C13all equal 0.5*(8.4376896750215+10.411099237887)
+variable C23all equal 0.5*(${C23}+${C32})
+variable C23all equal 0.5*(5.105182058856+${C32})
+variable C23all equal 0.5*(5.105182058856+10.459239136514)
+
+variable C44all equal ${C44}
+variable C44all equal -1.03654171065547
+variable C55all equal ${C55}
+variable C55all equal -2.19024036574912
+variable C66all equal ${C66}
+variable C66all equal -0.973320855420276
+
+variable C14all equal 0.5*(${C14}+${C41})
+variable C14all equal 0.5*(-5.46811408122399+${C41})
+variable C14all equal 0.5*(-5.46811408122399+0.233539394054253)
+variable C15all equal 0.5*(${C15}+${C51})
+variable C15all equal 0.5*(-4.8656619279445+${C51})
+variable C15all equal 0.5*(-4.8656619279445+0.08730878404126)
+variable C16all equal 0.5*(${C16}+${C61})
+variable C16all equal 0.5*(-3.27970214051901+${C61})
+variable C16all equal 0.5*(-3.27970214051901+0.114406626142185)
+
+variable C24all equal 0.5*(${C24}+${C42})
+variable C24all equal 0.5*(-7.741199879831+${C42})
+variable C24all equal 0.5*(-7.741199879831+0.0285218780967293)
+variable C25all equal 0.5*(${C25}+${C52})
+variable C25all equal 0.5*(-7.34146607416299+${C52})
+variable C25all equal 0.5*(-7.34146607416299+-0.020709896775265)
+variable C26all equal 0.5*(${C26}+${C62})
+variable C26all equal 0.5*(-5.508805323068+${C62})
+variable C26all equal 0.5*(-5.508805323068+0.0918634130517351)
+
+variable C34all equal 0.5*(${C34}+${C43})
+variable C34all equal 0.5*(-7.2584998931105+${C43})
+variable C34all equal 0.5*(-7.2584998931105+0.133187913926468)
+variable C35all equal 0.5*(${C35}+${C53})
+variable C35all equal 0.5*(-6.636101078975+${C53})
+variable C35all equal 0.5*(-6.636101078975+0.171112569010895)
+variable C36all equal 0.5*(${C36}+${C63})
+variable C36all equal 0.5*(-4.913723773963+${C63})
+variable C36all equal 0.5*(-4.913723773963+-0.13900405455217)
+
+variable C45all equal 0.5*(${C45}+${C54})
+variable C45all equal 0.5*(-0.411774080401062+${C54})
+variable C45all equal 0.5*(-0.411774080401062+-0.356142499467835)
+variable C46all equal 0.5*(${C46}+${C64})
+variable C46all equal 0.5*(0.28421862510565+${C64})
+variable C46all equal 0.5*(0.28421862510565+-0.65887029960518)
+variable C56all equal 0.5*(${C56}+${C65})
+variable C56all equal 0.5*(-0.117506702314245+${C65})
+variable C56all equal 0.5*(-0.117506702314245+-0.67955541523715)
+
+# Average moduli for cubic crystals
+
+variable C11cubic equal (${C11all}+${C22all}+${C33all})/3.0
+variable C11cubic equal (26.2024320484945+${C22all}+${C33all})/3.0
+variable C11cubic equal (26.2024320484945+10.903831037406+${C33all})/3.0
+variable C11cubic equal (26.2024320484945+10.903831037406+11.6748687426525)/3.0
+variable C12cubic equal (${C12all}+${C13all}+${C23all})/3.0
+variable C12cubic equal (11.0087750028715+${C13all}+${C23all})/3.0
+variable C12cubic equal (11.0087750028715+9.42439445645425+${C23all})/3.0
+variable C12cubic equal (11.0087750028715+9.42439445645425+7.782210597685)/3.0
+variable C44cubic equal (${C44all}+${C55all}+${C66all})/3.0
+variable C44cubic equal (-1.03654171065547+${C55all}+${C66all})/3.0
+variable C44cubic equal (-1.03654171065547+-2.19024036574912+${C66all})/3.0
+variable C44cubic equal (-1.03654171065547+-2.19024036574912+-0.973320855420276)/3.0
+
+variable bulkmodulus equal (${C11cubic}+2*${C12cubic})/3.0
+variable bulkmodulus equal (16.2603772761843+2*${C12cubic})/3.0
+variable bulkmodulus equal (16.2603772761843+2*9.40512668567025)/3.0
+variable shearmodulus1 equal ${C44cubic}
+variable shearmodulus1 equal -1.40003431060829
+variable shearmodulus2 equal (${C11cubic}-${C12cubic})/2.0
+variable shearmodulus2 equal (16.2603772761843-${C12cubic})/2.0
+variable shearmodulus2 equal (16.2603772761843-9.40512668567025)/2.0
+variable poissonratio equal 1.0/(1.0+${C11cubic}/${C12cubic})
+variable poissonratio equal 1.0/(1.0+16.2603772761843/${C12cubic})
+variable poissonratio equal 1.0/(1.0+16.2603772761843/9.40512668567025)
+
+# For Stillinger-Weber silicon, the analytical results
+# are known to be (E. R. Cowley, 1988):
+#               C11 = 151.4 GPa
+#               C12 = 76.4 GPa
+#               C44 = 56.4 GPa
+
+print "========================================="
+=========================================
+print "Components of the Elastic Constant Tensor"
+Components of the Elastic Constant Tensor
+print "========================================="
+=========================================
+
+print "Elastic Constant C11all = ${C11all} ${cunits}"
+Elastic Constant C11all = 26.2024320484945 GPa
+print "Elastic Constant C22all = ${C22all} ${cunits}"
+Elastic Constant C22all = 10.903831037406 GPa
+print "Elastic Constant C33all = ${C33all} ${cunits}"
+Elastic Constant C33all = 11.6748687426525 GPa
+
+print "Elastic Constant C12all = ${C12all} ${cunits}"
+Elastic Constant C12all = 11.0087750028715 GPa
+print "Elastic Constant C13all = ${C13all} ${cunits}"
+Elastic Constant C13all = 9.42439445645425 GPa
+print "Elastic Constant C23all = ${C23all} ${cunits}"
+Elastic Constant C23all = 7.782210597685 GPa
+
+print "Elastic Constant C44all = ${C44all} ${cunits}"
+Elastic Constant C44all = -1.03654171065547 GPa
+print "Elastic Constant C55all = ${C55all} ${cunits}"
+Elastic Constant C55all = -2.19024036574912 GPa
+print "Elastic Constant C66all = ${C66all} ${cunits}"
+Elastic Constant C66all = -0.973320855420276 GPa
+
+print "Elastic Constant C14all = ${C14all} ${cunits}"
+Elastic Constant C14all = -2.61728734358487 GPa
+print "Elastic Constant C15all = ${C15all} ${cunits}"
+Elastic Constant C15all = -2.38917657195162 GPa
+print "Elastic Constant C16all = ${C16all} ${cunits}"
+Elastic Constant C16all = -1.58264775718841 GPa
+
+print "Elastic Constant C24all = ${C24all} ${cunits}"
+Elastic Constant C24all = -3.85633900086714 GPa
+print "Elastic Constant C25all = ${C25all} ${cunits}"
+Elastic Constant C25all = -3.68108798546913 GPa
+print "Elastic Constant C26all = ${C26all} ${cunits}"
+Elastic Constant C26all = -2.70847095500813 GPa
+
+print "Elastic Constant C34all = ${C34all} ${cunits}"
+Elastic Constant C34all = -3.56265598959202 GPa
+print "Elastic Constant C35all = ${C35all} ${cunits}"
+Elastic Constant C35all = -3.23249425498205 GPa
+print "Elastic Constant C36all = ${C36all} ${cunits}"
+Elastic Constant C36all = -2.52636391425759 GPa
+
+print "Elastic Constant C45all = ${C45all} ${cunits}"
+Elastic Constant C45all = -0.383958289934448 GPa
+print "Elastic Constant C46all = ${C46all} ${cunits}"
+Elastic Constant C46all = -0.187325837249765 GPa
+print "Elastic Constant C56all = ${C56all} ${cunits}"
+Elastic Constant C56all = -0.398531058775697 GPa
+
+print "========================================="
+=========================================
+print "Average properties for a cubic crystal"
+Average properties for a cubic crystal
+print "========================================="
+=========================================
+
+print "Bulk Modulus = ${bulkmodulus} ${cunits}"
+Bulk Modulus = 11.6902102158416 GPa
+print "Shear Modulus 1 = ${shearmodulus1} ${cunits}"
+Shear Modulus 1 = -1.40003431060829 GPa
+print "Shear Modulus 2 = ${shearmodulus2} ${cunits}"
+Shear Modulus 2 = 3.42762529525702 GPa
+print "Poisson Ratio = ${poissonratio}"
+Poisson Ratio = 0.366450107492479
+Total wall time: 0:00:06

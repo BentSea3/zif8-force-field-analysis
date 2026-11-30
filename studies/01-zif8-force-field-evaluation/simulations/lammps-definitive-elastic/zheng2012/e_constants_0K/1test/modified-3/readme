@@ -1,0 +1,3 @@
+Changes with respect to modified-2_minimized_topology
+
+init.mod: variable up from 1e-6 to 1e-4

@@ -1,0 +1,35 @@
+Just minimization:
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -7973.0429    39074.909    50.302672            0    33.913385    33.952504     33.93556           90           90           90   -1295.6542    8788.8785   -15511.026     2496    30.455471     4608    7.2747246     3840    6.5919598      960   0.43669302
+       1   -7973.0429    39074.909    50.302672            0    33.913385    33.952504     33.93556           90           90           90   -1295.6542    8788.8785   -15511.026     2496    30.455471     4608    7.2747246     3840    6.5919598      960   0.43669302
+
+
+Minimization after aniso NPT(T = 296.9K):
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -6068.8364    37504.701    2388.6349    296.87128    33.401157    33.533662    33.484454           90           90           90   -1322.6907    8695.4201   -15521.924     2496    59.937404     4608    53.327373     3840    13.517336      960    0.5648115
+       1   -6068.8364    37504.701    2388.6349    296.87128    33.401157    33.533662    33.484454           90           90           90   -1322.6907    8695.4201   -15521.924     2496    59.937404     4608    53.327373     3840    13.517336      960    0.5648115
+
+Minimization after aniso NPT(T = 0.47K, ewald precision = 1e-5):
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -8061.6881     37329.74   -93.116361   0.47351677    33.353158    33.541716    33.368196           90           90           90   -1358.4772    2909.1277   -9742.9177     2496     67.29646     4608     51.03842     3840    8.9752375      960   0.15380667
+       1   -8061.6881     37329.74   -93.116361   0.47351677    33.353158    33.541716    33.368196           90           90           90   -1358.4772    2909.1277   -9742.9177     2496     67.29646     4608     51.03842     3840    8.9752375      960   0.15380667
+
+Minimization after aniso NPT(T = 0.47K, ewald precision = 1e-10):
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -8062.2815    37329.925    9.8549102   0.47351677     33.35564    33.543672    33.363933           90           90           90   -1358.1114    8691.7029   -15524.038     2496    65.614017     4608    50.646171     3840    8.6646925      960   0.12519217
+       1   -8062.2815    37329.925    9.8549102   0.47351677     33.35564    33.543672    33.363933           90           90           90   -1358.1114    8691.7029   -15524.038     2496    65.614017     4608    50.646171     3840    8.6646925      960   0.12519217
+
+RASPA minimization:
+
+Iteration: 86 Energy: -4059029.9207518278 Volume:   37335.4027053521 RMS gradient: 2.5014e-11  Max gradient: 1.07888e-07 Number of negative eigenvalues: 0 Number of zero eigenvalues: 3
+      Box:      33.3570254477      -0.0000000000       0.0000000000     Strain derivative:      -0.0000000889      -0.0000000056       0.0000000172
+                 0.0000000000      33.5541473620      -0.0000000000                             -0.0000000056      -0.0000000069      -0.0000000397
+                 0.0000000000       0.0000000000      33.3570254477                              0.0000000171      -0.0000000397      -0.0000001079
+      Lengths:      33.3570254477      33.5541473620      33.3570254477, Angles:      90.0000000000      90.0000000000      90.0000000000
+
+SUCCES: RMS Gradient tolerance 1e-06 reached (2.5014e-11)
+        Max Gradient tolerance 1e-06 reached (1.07888e-07)

@@ -1,0 +1,11 @@
+This one (ewald precision = 1e-10):
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -8062.2815    37329.925    9.8549102   0.47351677     33.35564    33.543672    33.363933           90           90           90   -1358.1114    8691.7029   -15524.038     2496    65.614017     4608    50.646171     3840    8.6646925      960   0.12519217
+       1   -8062.2815    37329.925    9.8549102   0.47351677     33.35564    33.543672    33.363933           90           90           90   -1358.1114    8691.7029   -15524.038     2496    65.614017     4608    50.646171     3840    8.6646925      960   0.12519217
+
+Previous folder (ewald precision = 1e-5):
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       0   -8061.6881     37329.74   -93.116361   0.47351677    33.353158    33.541716    33.368196           90           90           90   -1358.4772    2909.1277   -9742.9177     2496     67.29646     4608     51.03842     3840    8.9752375      960   0.15380667
+       1   -8061.6881     37329.74   -93.116361   0.47351677    33.353158    33.541716    33.368196           90           90           90   -1358.4772    2909.1277   -9742.9177     2496     67.29646     4608     51.03842     3840    8.9752375      960   0.15380667

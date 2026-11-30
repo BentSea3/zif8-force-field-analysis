@@ -1,0 +1,8 @@
+Checking what happens if the script doesnt minimize them shits
+
+cambio:
+en init.mod
+
+maxiter equal 0 instead of 1000
+
+NOPE! minimizations are required after deformations

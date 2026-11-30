@@ -1,0 +1,52 @@
+The minimization runs but the results are way off. The results are as follows:
+
+Elastic Constant C11all = -147.115794701996 GPa
+Elastic Constant C22all = 1692.88770956147 GPa
+Elastic Constant C33all = -2718.458720444 GPa
+Elastic Constant C12all = 862.936885975495 GPa
+Elastic Constant C13all = -2010.52542751552 GPa
+Elastic Constant C23all = -316.067346635245 GPa
+Elastic Constant C44all = 53.7570879914401 GPa
+Elastic Constant C55all = 314.898855968 GPa
+Elastic Constant C66all = 13.054550586429 GPa
+Elastic Constant C14all = -1606.26187341837 GPa
+Elastic Constant C15all = -732.36638655475 GPa
+Elastic Constant C16all = 1284.1691894025 GPa
+Elastic Constant C24all = -1183.51144548515 GPa
+Elastic Constant C25all = -405.869711854624 GPa
+Elastic Constant C26all = 939.585656230337 GPa
+Elastic Constant C34all = -1590.77849550549 GPa
+Elastic Constant C35all = -166.411599490227 GPa
+Elastic Constant C36all = 1406.93325183368 GPa
+Elastic Constant C45all = 254.853043190277 GPa
+Elastic Constant C46all = 208.560934812294 GPa
+Elastic Constant C56all = -198.736290564569 GPa
+
+Note: the number of max iterations is reached in every minimization.
+
+Changes made: Modified the number of max evaluations and max force evals
+during minimization to 1000 and 10000, respectively, in the 'init.mod' script.
+
+New results:
+
+Elastic Constant C11all = -234.262213394482 GPa
+Elastic Constant C22all = 308.597902555019 GPa
+Elastic Constant C33all = 24.61666104701 GPa
+Elastic Constant C12all = 52.6078848025065 GPa
+Elastic Constant C13all = -206.297342255508 GPa
+Elastic Constant C23all = 168.62013966075 GPa
+Elastic Constant C44all = -146.792206501125 GPa
+Elastic Constant C55all = -144.9155187509 GPa
+Elastic Constant C66all = 425.109505466283 GPa
+Elastic Constant C14all = 91.9876249468891 GPa
+Elastic Constant C15all = 368.366690010478 GPa
+Elastic Constant C16all = 105.672934938217 GPa
+Elastic Constant C24all = 122.110300661399 GPa
+Elastic Constant C25all = -949.37418837376 GPa
+Elastic Constant C26all = -225.842222856831 GPa
+Elastic Constant C34all = 63.468570919823 GPa
+Elastic Constant C35all = 125.387992771303 GPa
+Elastic Constant C36all = -239.200691353965 GPa
+Elastic Constant C45all = -300.704926594225 GPa
+Elastic Constant C46all = 242.056856471477 GPa
+Elastic Constant C56all = 52.003367486321 GPa

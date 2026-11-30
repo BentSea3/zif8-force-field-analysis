@@ -1,0 +1,66 @@
+Last iterations:
+
+------------------------------------------------------------------------------------------------------------------------------------------
+Only CG with fix box/relax
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+       0            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+       1            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+Loop time of 0.200324 on 10 procs for 1 steps with 2208 atoms
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final =
+     -7958.11120399407  -7958.11120399407  -7958.11120399407
+  Force two-norm initial, final = 79.760830 79.760830
+  Force max component initial, final = 40.304348 40.304348
+  Final line search alpha, max atom move = 1.1830911e-12 4.7683716e-11
+  Iterations, force evaluations = 1 43
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+Only CG with fix box/relax and min_modify line quadratic
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+       0            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+       1            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+Loop time of 0.201672 on 10 procs for 1 steps with 2208 atoms
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final =
+     -7958.11120399407  -7958.11120399407  -7958.11120399407
+  Force two-norm initial, final = 79.760830 79.760830
+  Force max component initial, final = 40.304348 40.304348
+  Final line search alpha, max atom move = 1.1830911e-12 4.7683716e-11
+  Iterations, force evaluations = 1 43
+
+------------------------------------------------------------------------------------------------------------------------------------------
+CG with fix box/relax then hftn
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+19            0   -8005.5434   -4075.5377   -4048.8006   -4098.8687   -4078.9438    7.9205408    7.2898259    7.8991134    33.990891     34.02167     34.00952    39329.523   -8005.5434
+
+Minimization stats:
+  Stopping criterion = trust region too small
+  Energy initial, next-to-last, final =
+     -8005.54340426101  -8005.54340426101  -8005.54340426101
+  Force two-norm initial, final = 0.028016807 0.028016807
+  Force max component initial, final = 0.0028322537 0.0028322537
+  Final line search alpha, max atom move = 0.0000000 0.0000000
+  Iterations, force evaluations = 18 185
+
+------------------------------------------------------------------------------------------------------------------------------------------
+Only hftn
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+      20            0   -8010.6934   -3907.6275   -3910.9331   -3908.4941   -3903.4554    6.4238937    7.9487483    7.8877773       33.982       33.982       33.982    39241.609   -8010.6934
+
+Minimization stats:
+  Stopping criterion = trust region too small
+  Energy initial, next-to-last, final =
+     -8010.69340330634  -8010.69340330634  -8010.69340330634
+  Force two-norm initial, final = 0.19380426 0.19380426
+  Force max component initial, final = 0.018933978 0.018933978
+  Final line search alpha, max atom move = 0.0000000 0.0000000
+  Iterations, force evaluations = 19 354

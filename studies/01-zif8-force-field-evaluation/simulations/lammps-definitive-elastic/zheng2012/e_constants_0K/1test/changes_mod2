@@ -1,0 +1,29 @@
+List of changes made to the scripts provided by the sandia team.
+
+Changes to 'init.mod':
+1. Commented 'metal' units block.
+2. Uncommented 'real' units block.
+3. Commented the box/atom creation block
+
+	variable a equal 5.43
+
+	boundary        p p p
+
+	lattice         diamond $a
+	region          box prism 0 2.0 0 3.0 0 4.0 0.0 0.0 0.0
+	create_box      1 box
+	create_atoms    1 box
+
+4. Included a command to read the topology of the system from file instead.
+	read_data data.zheng2012.supercell.onlytopology
+
+5. Commented the 'masses' definition as it is included in the data file
+
+Changes to 'potential.mod':
+1. Commented the default potential.
+2. Included the potential for my system (removed it from the data file).
+3. Changed name of the data file to 'data.zheng2012.supercell.onlytopology' to
+   reflect that it no longer includes the interaction parameters.
+
+Changes to data file:
+1. Removed interaction parameters.

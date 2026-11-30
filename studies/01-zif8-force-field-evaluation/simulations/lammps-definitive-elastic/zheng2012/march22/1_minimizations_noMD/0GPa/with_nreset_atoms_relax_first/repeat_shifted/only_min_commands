@@ -1,0 +1,101 @@
+# ------------------ Energy Minimization -------------- #
+
+thermo_style       custom step temp pe press pxx pyy pzz &
+                   pxy pxz pyz lx ly lz vol etotal
+
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          sd
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1
+
+reset_timestep     0
+thermo             1
+min_style          hftn
+#min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+
+reset_timestep     0
+thermo             1
+fix                1 all box/relax aniso 0.0 nreset 1
+min_style          cg
+min_modify         line quadratic
+minimize           0.0 0.0 1000000 10000000
+unfix              1

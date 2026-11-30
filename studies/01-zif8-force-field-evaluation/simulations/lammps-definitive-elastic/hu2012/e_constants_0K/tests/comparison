@@ -1,0 +1,197 @@
+Using up = 7e-2
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 6.93598768240593 GPa
+Elastic Constant C22all = 6.94443722477923 GPa
+Elastic Constant C33all = 6.93433221747057 GPa
+Elastic Constant C12all = 5.84755580673671 GPa
+Elastic Constant C13all = 5.87530333302368 GPa
+Elastic Constant C23all = 5.84583687388773 GPa
+Elastic Constant C44all = 0.662731089437668 GPa
+Elastic Constant C55all = 0.675382561493715 GPa
+Elastic Constant C66all = 0.662640705863916 GPa
+Elastic Constant C14all = -0.0162754731389273 GPa
+Elastic Constant C15all = -0.0238121897120897 GPa
+Elastic Constant C16all = 0.00438412962408024 GPa
+Elastic Constant C24all = -0.0197595187068413 GPa
+Elastic Constant C25all = -0.00464156248005075 GPa
+Elastic Constant C26all = -0.00848818223187355 GPa
+Elastic Constant C34all = -0.00774833938849075 GPa
+Elastic Constant C35all = -0.0356721358966245 GPa
+Elastic Constant C36all = -0.0117607605091528 GPa
+Elastic Constant C45all = 0.00244023032975855 GPa
+Elastic Constant C46all = -0.0135861639261911 GPa
+Elastic Constant C56all = 0.00954772141525909 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 6.21690546132799 GPa
+Shear Modulus 1 = 0.666918118931766 GPa
+Shear Modulus 2 = 0.541010185167935 GPa
+Poisson Ratio = 0.457715358499516
+
+Using up = 1e-2
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 7.45490589418251 GPa
+Elastic Constant C22all = 7.97259266141292 GPa
+Elastic Constant C33all = 7.6341798529155 GPa
+Elastic Constant C12all = 7.2161454224782 GPa
+Elastic Constant C13all = 7.20289912090989 GPa
+Elastic Constant C23all = 7.20712963417373 GPa
+Elastic Constant C44all = 0.58439004226551 GPa
+Elastic Constant C55all = 0.579673729375673 GPa
+Elastic Constant C66all = 0.595665449487758 GPa
+Elastic Constant C14all = -0.0676974554056513 GPa
+Elastic Constant C15all = -0.054076355799732 GPa
+Elastic Constant C16all = 0.0581040761473765 GPa
+Elastic Constant C24all = -0.029318688601146 GPa
+Elastic Constant C25all = -0.0229877813191611 GPa
+Elastic Constant C26all = 0.0055508379042245 GPa
+Elastic Constant C34all = -0.0208928844015127 GPa
+Elastic Constant C35all = -0.049641934221648 GPa
+Elastic Constant C36all = -0.0280688850917091 GPa
+Elastic Constant C45all = 0.045427924033251 GPa
+Elastic Constant C46all = -0.0022712664906236 GPa
+Elastic Constant C56all = -0.0558676937590051 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 7.3682251959594 GPa
+Shear Modulus 1 = 0.58657640704298 GPa
+Shear Modulus 2 = 0.239250705158185 GPa
+Poisson Ratio = 0.483938540924693
+
+Using up = 1e-1
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 7.14433419940712 GPa
+Elastic Constant C22all = 7.04308546208943 GPa
+Elastic Constant C33all = 7.01995671448369 GPa
+Elastic Constant C12all = 5.69460257066086 GPa
+Elastic Constant C13all = 5.7079733285723 GPa
+Elastic Constant C23all = 5.68235952986275 GPa
+Elastic Constant C44all = 0.731207007755409 GPa
+Elastic Constant C55all = 0.74881843816723 GPa
+Elastic Constant C66all = 0.75180626046334 GPa
+Elastic Constant C14all = -0.00908557440212262 GPa
+Elastic Constant C15all = 0.0121236674227888 GPa
+Elastic Constant C16all = 0.00948761747633261 GPa
+Elastic Constant C24all = 0.00350212336252153 GPa
+Elastic Constant C25all = 0.00064297854098027 GPa
+Elastic Constant C26all = 0.00233674174099411 GPa
+Elastic Constant C34all = -0.00613617874497305 GPa
+Elastic Constant C35all = -0.00013884748244665 GPa
+Elastic Constant C36all = 0.00323957778800267 GPa
+Elastic Constant C45all = -0.0147522959177863 GPa
+Elastic Constant C46all = -0.00439958294568305 GPa
+Elastic Constant C56all = 0.00396798187435232 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 6.15302747046356 GPa
+Shear Modulus 1 = 0.74394390212866 GPa
+Shear Modulus 2 = 0.68707349114739 GPa
+Poisson Ratio = 0.446171427728505
+
+Using up = 1e-3
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 9.30223318252485 GPa
+Elastic Constant C22all = 7.93902145200052 GPa
+Elastic Constant C33all = 7.6767128402043 GPa
+Elastic Constant C12all = 6.65762608598412 GPa
+Elastic Constant C13all = 6.82007050325573 GPa
+Elastic Constant C23all = 7.38835779319517 GPa
+Elastic Constant C44all = 0.824296397465142 GPa
+Elastic Constant C55all = 0.02758214348178 GPa
+Elastic Constant C66all = 0.538845385409024 GPa
+Elastic Constant C14all = 1.08486877864956 GPa
+Elastic Constant C15all = 0.145018743919327 GPa
+Elastic Constant C16all = 0.63442493317658 GPa
+Elastic Constant C24all = -0.0928051830898425 GPa
+Elastic Constant C25all = -0.710020253300032 GPa
+Elastic Constant C26all = 0.319010340789367 GPa
+Elastic Constant C34all = 0.225829030963585 GPa
+Elastic Constant C35all = 0.6785853456699 GPa
+Elastic Constant C36all = -0.27170106810258 GPa
+Elastic Constant C45all = 0.224957070987915 GPa
+Elastic Constant C46all = 0.532503639946572 GPa
+Elastic Constant C56all = 0.598073711480717 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 7.40556402662219 GPa
+Shear Modulus 1 = 0.463574642118649 GPa
+Shear Modulus 2 = 0.675318848715775 GPa
+Poisson Ratio = 0.455749703412517
+
+Using up = 1e-4
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = -1.13310493764749 GPa
+Elastic Constant C22all = 6.17164116766699 GPa
+Elastic Constant C33all = -6.205296994176 GPa
+Elastic Constant C12all = 9.476747984287 GPa
+Elastic Constant C13all = 16.2687412603048 GPa
+Elastic Constant C23all = 0.51248539239725 GPa
+Elastic Constant C44all = 1.2936279700389 GPa
+Elastic Constant C55all = -2.6272438356765 GPa
+Elastic Constant C66all = -8.42498559098064 GPa
+Elastic Constant C14all = -2.04371582080454 GPa
+Elastic Constant C15all = -9.60708902695028 GPa
+Elastic Constant C16all = 5.68226619095103 GPa
+Elastic Constant C24all = -3.4609645235916 GPa
+Elastic Constant C25all = -5.18951952152235 GPa
+Elastic Constant C26all = 5.11441709843186 GPa
+Elastic Constant C34all = 1.0827889026608 GPa
+Elastic Constant C35all = 5.01404102919311 GPa
+Elastic Constant C36all = 1.6597583802409 GPa
+Elastic Constant C45all = -0.52290296060585 GPa
+Elastic Constant C46all = 1.72684897720459 GPa
+Elastic Constant C56all = 1.45387833690376 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 5.70546538998018 GPa
+Shear Modulus 1 = -3.25286715220608 GPa
+Shear Modulus 2 = -4.57078923352426 GPa
+Poisson Ratio = 1.04650076995357
+
+Using up = 5e-4:
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 8.34853111113755 GPa
+Elastic Constant C22all = 6.94151925512845 GPa
+Elastic Constant C33all = 7.26140002738435 GPa
+Elastic Constant C12all = 7.42529823341443 GPa
+Elastic Constant C13all = 6.85054704495973 GPa
+Elastic Constant C23all = 7.31485056094458 GPa
+Elastic Constant C44all = 1.90916736839401 GPa
+Elastic Constant C55all = 0.0258930669526993 GPa
+Elastic Constant C66all = 0.24405992264002 GPa
+Elastic Constant C14all = -0.06168687412323 GPa
+Elastic Constant C15all = -2.52000375650548 GPa
+Elastic Constant C16all = -0.308179089863869 GPa
+Elastic Constant C24all = 1.02481166897415 GPa
+Elastic Constant C25all = -0.81466302689815 GPa
+Elastic Constant C26all = -0.30140996595874 GPa
+Elastic Constant C34all = 1.22157972324115 GPa
+Elastic Constant C35all = -0.57568981517125 GPa
+Elastic Constant C36all = 1.85957033611224 GPa
+Elastic Constant C45all = 1.14172726070814 GPa
+Elastic Constant C46all = 0.831921516651095 GPa
+Elastic Constant C56all = 0.156995768423805 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 7.30364911914309 GPa
+Shear Modulus 1 = 0.726373452662243 GPa
+Shear Modulus 2 = 0.160125759055265 GPa
+Poisson Ratio = 0.489117491600193

@@ -1,0 +1,22 @@
+Comparison P = 0GPa both tri and aniso, with and without previous ~0K NPT MD.
+
+--------------------------------------------------------------------------------------------------------------------
+CG aniso, no NPT MD.
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       1   -7973.0429    39074.909    50.302672            0    33.913385    33.952504     33.93556           90           90           90   -1295.6542    8788.8785   -15511.026     2496    30.455471     4608    7.2747246     3840    6.5919598      960   0.43669302
+--------------------------------------------------------------------------------------------------------------------
+CG aniso, after NPT MD.
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       1   -8062.2815    37329.925    9.8549102   0.47351677     33.35564    33.543672    33.363933           90           90           90   -1358.1114    8691.7029   -15524.038     2496    65.614017     4608    50.646171     3840    8.6646925      960   0.12519217
+--------------------------------------------------------------------------------------------------------------------
+CG tri, no NPT MD
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       1    -7977.301    39001.149    31.262995            0    33.893178    33.931988    33.912204    90.016987    89.944387    90.001548   -1297.9443    8786.4897   -15511.772     2496    31.609944     4608    7.4495183     3840    6.4460294      960    0.4202919
+--------------------------------------------------------------------------------------------------------------------
+CG tri, after NPT MD.
+
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro
+       1   -8062.5291     37322.96   -24.394734   0.47942289    33.361918    33.354938    33.540148    89.989875     90.00632    89.977434   -1358.8574    2909.0689    -9742.992     2496    66.268771     4608    51.536807     3840    9.1511414      960   0.14070544

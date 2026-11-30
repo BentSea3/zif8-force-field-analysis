@@ -1,0 +1,7 @@
+Encountered errors:
+
+1.
+ERROR: No bonds allowed with this atom style (src/read_data.cpp:1182)
+Last command: read_data data.zheng2012.supercell.onlytopology
+
+Including atom_style and boundary in 'init.mod'

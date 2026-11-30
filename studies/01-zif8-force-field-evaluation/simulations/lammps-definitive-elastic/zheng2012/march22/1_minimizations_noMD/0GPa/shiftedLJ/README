@@ -1,0 +1,33 @@
+Differences
+
+Truncated LJ:
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+       0            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+       1            0   -7958.1112   -56.167027   -68.650916   -29.582208   -70.267958   -1.4249508    123.33579   -37.503274    33.990891     34.02167     34.00952    39329.523   -7958.1112
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final =
+     -7958.11120399407  -7958.11120399407  -7958.11120399407
+  Force two-norm initial, final = 79.760830 79.760830
+  Force max component initial, final = 40.304348 40.304348
+  Final line search alpha, max atom move = 1.1830911e-12 4.7683716e-11
+  Iterations, force evaluations = 1 43
+
+----------------------------------------------------
+
+Shifted LJ:
+
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume TotEng
+       0            0   -7955.8526   -37.836442   -33.212141    -45.87964   -34.417545   -1.4089193    130.77882    -39.72424    33.755887    33.818102     33.79012    38573.451   -7955.8526
+       1            0   -7955.8526   -37.836442   -33.212141    -45.87964   -34.417545   -1.4089193    130.77882    -39.72424    33.755887    33.818102     33.79012    38573.451   -7955.8526
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final =
+     -7955.85257569184  -7955.85257569184  -7955.85257569184
+  Force two-norm initial, final = 46.089889 46.089889
+  Force max component initial, final = 25.809785 25.809785
+  Final line search alpha, max atom move = 3.6950108e-12 9.5367432e-11
+  Iterations, force evaluations = 1 41

@@ -1,0 +1,299 @@
+LAMMPS (29 Oct 2020)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+# LAMMPS file for ZIF-8 flexible FF: Zheng2012
+
+# ------------------ Global settings ------------------ #
+
+units              real
+boundary           p p p
+atom_style         full
+
+# ----------------- Topology from data ---------------- #
+
+read_data          data.final
+Reading data file ...
+  triclinic box = (0.55477448 0.5638324 0.47410436) to (33.427226 33.418168 33.507896) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 1 by 2 MPI processor grid
+  reading atoms ...
+  2208 atoms
+  reading velocities ...
+  2208 velocities
+  scanning bonds ...
+  3 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  8 = max dihedrals/atom
+  scanning impropers ...
+  1 = max impropers/atom
+  reading bonds ...
+  2496 bonds
+  reading angles ...
+  4608 angles
+  reading dihedrals ...
+  3840 dihedrals
+  reading impropers ...
+  960 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.0     
+  special bond factors coul:  0.0      0.0      0.0     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.018 seconds
+
+# ------------------ Model settings ------------------- #
+
+# pair interaction information:
+pair_style   lj/cut/coul/long 14.0 12.0
+pair_coeff   1   1   0.0125   1.960   # is Zn1
+pair_coeff   2   2   0.1700   3.250   # is N1
+pair_coeff   3   3   0.0860   3.400   # is C1
+pair_coeff   4   4   0.0860   3.400   # is C2
+pair_coeff   5   5   0.1094   3.400   # is C3
+pair_coeff   6   6   0.0150   2.511   # is H2
+pair_coeff   7   7   0.0157   2.471   # is H3A
+pair_coeff   8   8   0.0157   2.471   # is H3B
+pair_coeff   9   9   0.0157   2.471   # is H3C
+
+# bond interaction information:
+bond_style   harmonic
+bond_coeff   1   346.543   1.490   # is C1-C3
+bond_coeff   2   488.000   1.335   # is C1-N1
+bond_coeff   3   440.210   1.370   # is C2-N1
+bond_coeff   4   367.000   1.080   # is C2-H2
+bond_coeff   5   540.249   1.350   # is C2-C2
+bond_coeff   6   078.500   2.011   # is Zn1-N1
+bond_coeff   7   340.000   1.090   # is C3-H3A
+bond_coeff   8   340.000   1.090   # is C3-H3B
+bond_coeff   9   340.000   1.090   # is C3-H3C
+
+# angle interaction information:
+angle_style   harmonic
+angle_coeff   1   75.484   112.16   # is N1-C1-N1
+angle_coeff   2   66.015   123.92   # is N1-C1-C3
+angle_coeff   3   73.750   108.65   # is C2-C2-N1
+angle_coeff   4   49.451   125.67   # is C2-C2-H2
+angle_coeff   5   49.954   125.68   # is N1-C2-H2
+angle_coeff   6   71.254   105.27   # is C1-N1-C2
+angle_coeff   7   48.680   128.33   # is C1-N1-Zn1
+angle_coeff   8   32.477   126.40   # is C2-N1-Zn1
+angle_coeff   9   35.240   109.48   # is N1-Zn1-N1
+angle_coeff   10  48.088   109.32   # is C1-C3-H3A
+angle_coeff   11  48.088   109.32   # is C1-C3-H3B
+angle_coeff   12  48.088   109.32   # is C1-C3-H3C
+angle_coeff   13  35.000   109.50   # is H3A-C3-H3B
+angle_coeff   14  35.000   109.50   # is H3A-C3-H3C
+angle_coeff   15  35.000   109.50   # is H3B-C3-H3C
+
+# dihedral interaction information:
+dihedral_style   charmm
+dihedral_coeff   1   2.325   2   180   0.0   # is Zn1-N1-C2-H2
+dihedral_coeff   2   2.325   2   180   0.0   # is Zn1-N1-C2-C2
+dihedral_coeff   3   2.325   2   180   0.0   # is C1-N1-C2-H2
+dihedral_coeff   4   2.325   2   180   0.0   # is C1-N1-C2-C2
+dihedral_coeff   5   5.150   2   180   0.0   # is N1-C2-C2-H2
+dihedral_coeff   6   5.150   2   180   0.0   # is N1-C2-C2-N1
+dihedral_coeff   7   5.150   2   180   0.0   # is H2-C2-C2-H2
+dihedral_coeff   8   5.000   2   180   0.0   # is C3-C1-N1-Zn1
+dihedral_coeff   9   5.000   2   180   0.0   # is C3-C1-N1-C2
+dihedral_coeff   10  5.000   2   180   0.0   # is N1-C1-N1-Zn1
+dihedral_coeff   11  5.000   2   180   0.0   # is N1-C1-N1-C2
+
+# improper interaction information:
+improper_style   harmonic
+improper_coeff   1   2.0   180.0   # is C1-N1-C3-N1
+improper_coeff   2   2.0   180.0   # is C2-N1-H2-C2
+improper_coeff   3   2.0   180.0   # is N1-Zn1-C2-C1
+
+# additional necessary info
+kspace_style       ewald 1e-10
+special_bonds      amber
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.8333333333333334
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+pair_modify        tail yes mix arithmetic
+
+# ------------------ Simulation settings -------------- #
+
+neighbor           2.0 bin
+neigh_modify       every 1 delay 0 check yes
+#timestep           1.0
+
+# ------------------ Energy Minimization -------------- #
+
+thermo_style       custom step etotal vol press temp cella cellb cellc cellalpha cellbeta cellgamma evdwl ecoul elong bonds ebond angles eangle dihedrals edihed impropers eimp
+thermo             10
+fix                1 all box/relax aniso 3947.69
+min_style          cg
+minimize           0.0 0.0 1000000 10000000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+WARNING: For better accuracy use 'pair_modify table 0' (src/kspace.cpp:351)
+  G vector (1/distance) = 0.36159747
+  estimated absolute RMS force accuracy = 4.393238e-06
+  estimated relative force accuracy = 1.3230106e-08
+  KSpace vectors: actual max1d max3d = 10295 17 21437
+                  kxmax kymax kzmax  = 17 17 17
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 16
+  ghost atom cutoff = 16
+  binsize = 8, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton/tri
+      stencil: half/bin/3d/newton/tri
+      bin: standard
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 46.05 | 46.05 | 46.05 Mbytes
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro 
+       0   -8013.2239    35676.578    4007.1374   0.47546272    32.872451    32.854335    33.033791           90           90           90   -1393.5916    8618.2927   -15540.876     2496    174.75257     4608    110.99387     3840    13.939637      960   0.13690594 
+      10   -8013.5719    35677.172    3997.1615   0.47546272    32.871731    32.853385     33.03602           90           90           90   -1393.5931    8618.5057   -15540.854     2496    174.08566     4608    111.12666     3840    13.897374      960   0.13199093 
+      20   -8014.3062    35681.438    3916.1157   0.47546272    32.873588    32.855319     33.03616           90           90           90   -1393.5232    8619.1381   -15540.789     2496    172.47051     4608    111.34842     3840    13.800677      960   0.12080005 
+      30   -8014.6679    35685.114    3843.9294   0.47546272    32.874495    32.855974    33.037992           90           90           90    -1393.451    8619.4758   -15540.753     2496    171.69653     4608    111.35946     3840    13.760309      960   0.11614605 
+      40   -8015.1952     35685.63    3803.9808   0.47546272    32.879462    32.855832    33.033623           90           90           90   -1393.3511    8619.8499   -15540.716     2496    170.86796     4608     111.3069     3840    13.618726      960   0.10060344 
+      50   -8015.0026    35680.646     3886.784   0.47546272    32.871721    32.854734    33.037891           90           90           90   -1393.4164    8619.5545   -15540.748     2496    171.53773     4608    111.24484     3840    13.598616      960  0.098645907 
+      60   -8014.8673     35673.77    3981.6862   0.47546272     32.87113    32.852696    33.034167           90           90           90   -1393.4386     8619.126   -15540.789     2496    172.45096     4608    111.03049     3840    13.531811      960  0.092836717 
+      70   -8015.1302    35670.797    3976.8257   0.47546272     32.86949    32.847922    33.037863           90           90           90   -1393.3032    8618.8579   -15540.795     2496    172.94238     4608    110.53334     3840    13.420632      960   0.08528925 
+      80   -8015.2393     35671.66    3990.5748   0.47546272    32.870185    32.849485    33.036392           90           90           90    -1393.337    8618.8294   -15540.791     2496    172.86266     4608    110.56967     3840    13.414598      960     0.084771 
+      90   -8015.4678    35674.753    3951.9531   0.47546272    32.870666    32.852015    33.036229           90           90           90   -1393.3081    8619.1593   -15540.777     2496    172.47624     4608    110.36399     3840    13.405652      960  0.083907611 
+     100   -8015.5864    35675.905    3941.0559   0.47546272    32.870689    32.852457    33.036828           90           90           90   -1393.3101    8619.2024   -15540.764     2496    172.18266     4608    110.49065     3840    13.401112      960  0.083415851 
+     110   -8015.4832     35673.77    3988.2354   0.47546272     32.87061    32.851234    33.036159           90           90           90   -1393.3559     8618.945   -15540.776     2496    172.51168     4608    110.58145     3840    13.399669      960  0.083257441 
+     120   -8015.6741    35675.955    3955.4853   0.47546272    32.868992    32.852559    33.038476           90           90           90    -1393.334    8619.0953   -15540.762     2496    172.20373     4608    110.51937     3840    13.392565      960  0.082827999 
+     130   -8016.1596    35680.586    3931.9976   0.47546272    32.871307    32.855289    33.037693           90           90           90   -1393.3164    8618.9189   -15540.722     2496    171.96938     4608    110.38647     3840    13.394165      960  0.081608828 
+     140   -8016.0215    35676.929    3985.1451   0.47546272    32.869349    32.852256    33.039325           90           90           90   -1393.3993    8619.0405   -15540.742     2496    172.02617     4608    110.44265     3840     13.40092      960  0.081898707 
+     150   -8016.3303    35681.718    3898.1367   0.47546272    32.868562    32.855853    33.040934           90           90           90   -1393.3504    8619.2877   -15540.704     2496    171.38321     4608    110.42492     3840    13.417225      960  0.082782996 
+     160   -8016.0534    35676.104    4000.4946   0.47546272    32.867275    32.853216    33.039679           90           90           90   -1393.4769     8618.859    -15540.74     2496    172.26982     4608    110.37844     3840    13.444206      960   0.08462288 
+     170   -8016.2972    35678.833    3949.3942   0.47546272    32.868856    32.852195    33.041646           90           90           90   -1393.4531    8619.0589   -15540.717     2496    171.69552     4608    110.48143     3840    13.427503      960  0.081319266 
+     172   -8016.2668    35678.253    3959.3965   0.47546272    32.867437    32.853775    33.040945           90           90           90   -1393.4635    8619.0431   -15540.719     2496    171.73552     4608    110.49763     3840    13.430045      960  0.081230826 
+Loop time of 36.1302 on 2 procs for 172 steps with 2208 atoms
+
+99.9% CPU use with 2 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8016.35179082304  -8019.29823560243  -8019.29823560243
+  Force two-norm initial, final = 73.117395 7.3621417
+  Force max component initial, final = 40.665493 4.4163686
+  Final line search alpha, max atom move = 1.5628085e-10 6.9019383e-10
+  Iterations, force evaluations = 172 303
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.3612     | 4.0094     | 4.6576     |  32.4 | 11.10
+Bond    | 0.089223   | 0.10528    | 0.12134    |   4.9 |  0.29
+Kspace  | 24.081     | 27.528     | 30.975     |  65.7 | 76.19
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.040518   | 4.1512     | 8.2618     | 201.8 | 11.49
+Output  | 0.00047372 | 0.00061526 | 0.00075681 |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.3361     |            |       |  0.93
+
+Nlocal:        1104.00 ave        1106 max        1102 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Nghost:        11824.0 ave       11826 max       11822 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Neighs:       593330.0 ave      594408 max      592252 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+
+Total # of neighbors = 1186660
+Ave neighs/atom = 537.43659
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+unfix              1
+
+reset_timestep     0
+thermo             10
+fix                1 all box/relax aniso 3947.69
+min_style          cg
+minimize           0.0 0.0 1000000 10000000
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+WARNING: For better accuracy use 'pair_modify table 0' (src/kspace.cpp:351)
+  G vector (1/distance) = 0.36159725
+  estimated absolute RMS force accuracy = 4.3931349e-06
+  estimated relative force accuracy = 1.3229795e-08
+  KSpace vectors: actual max1d max3d = 10299 17 21437
+                  kxmax kymax kzmax  = 17 17 17
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 46.05 | 46.05 | 46.05 Mbytes
+Step TotEng Volume Press Temp Cella Cellb Cellc CellAlpha CellBeta CellGamma E_vdwl E_coul E_long Bonds E_bond Angles E_angle Diheds E_dihed Impros E_impro 
+       0   -8016.2668    35678.253    3959.3965   0.47546272    32.867437    32.853775    33.040945           90           90           90   -1393.4635    8619.0339   -15540.709     2496    171.73552     4608    110.49763     3840    13.430045      960  0.081230826 
+       1   -8016.2668    35678.253    3959.3965   0.47546272    32.867437    32.853775    33.040945           90           90           90   -1393.4635    8619.0339   -15540.709     2496    171.73552     4608    110.49763     3840    13.430045      960  0.081230826 
+Loop time of 4.29019 on 2 procs for 1 steps with 2208 atoms
+
+99.9% CPU use with 2 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -8019.39467104352  -8019.39467104352  -8019.39467104352
+  Force two-norm initial, final = 7.3621338 7.3621338
+  Force max component initial, final = 4.4162933 4.4162933
+  Final line search alpha, max atom move = 1.7275561e-10 7.6293945e-10
+  Iterations, force evaluations = 1 35
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.39252    | 0.47326    | 0.554      |  11.7 | 11.03
+Bond    | 0.010421   | 0.012452   | 0.014483   |   1.8 |  0.29
+Kspace  | 2.8372     | 3.2583     | 3.6794     |  23.3 | 75.95
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0043097  | 0.50811    | 1.0119     |  70.7 | 11.84
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.03803    |            |       |  0.89
+
+Nlocal:        1104.00 ave        1105 max        1103 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Nghost:        11824.0 ave       11825 max       11823 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+Neighs:       593313.0 ave      593894 max      592732 min
+Histogram: 1 0 0 0 0 0 0 0 0 1
+
+Total # of neighbors = 1186626
+Ave neighs/atom = 537.42120
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+unfix              1
+
+# ------------------- Write Outputs  ------------------ #
+
+write_restart      restart.min
+System init for write_restart ...
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+WARNING: For better accuracy use 'pair_modify table 0' (src/kspace.cpp:351)
+  G vector (1/distance) = 0.36159725
+  estimated absolute RMS force accuracy = 4.3931349e-06
+  estimated relative force accuracy = 1.3229795e-08
+  KSpace vectors: actual max1d max3d = 10299 17 21437
+                  kxmax kymax kzmax  = 17 17 17
+write_data         data.min nocoeff nofix
+System init for write_data ...
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+WARNING: For better accuracy use 'pair_modify table 0' (src/kspace.cpp:351)
+  G vector (1/distance) = 0.36159725
+  estimated absolute RMS force accuracy = 4.3931349e-06
+  estimated relative force accuracy = 1.3229795e-08
+  KSpace vectors: actual max1d max3d = 10299 17 21437
+                  kxmax kymax kzmax  = 17 17 17
+write_dump         all atom dump.min
+Total wall time: 0:00:40

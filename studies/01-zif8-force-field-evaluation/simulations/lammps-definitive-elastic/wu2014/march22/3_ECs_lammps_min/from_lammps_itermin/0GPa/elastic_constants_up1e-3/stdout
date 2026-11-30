@@ -1,0 +1,1579 @@
+LAMMPS (29 Oct 2020)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading data file ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  reading atoms ...
+  2208 atoms
+  reading velocities ...
+  2208 velocities
+  scanning bonds ...
+  3 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  24 = max dihedrals/atom
+  scanning impropers ...
+  1 = max impropers/atom
+  reading bonds ...
+  2496 bonds
+  reading angles ...
+  4608 angles
+  reading dihedrals ...
+  5760 dihedrals
+  reading impropers ...
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.0     
+  special bond factors coul:  0.0      0.0      0.0     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.019 seconds
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 0
+WARNING: Energy due to 3 extra global DOFs will be included in minimizer energies
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       0            0    778.01806    4.0195546    5.4034528    6.2180652   0.43714582   -29.626864   -30.224869    -31.49671    33.961377    33.969404     33.96471     39183.31 
+       1            0    778.01806    4.0195546    5.4034528    6.2180652   0.43714582   -29.626864   -30.224869    -31.49671    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.306321 on 6 procs for 1 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.018056645311   778.018056645311   778.018056645311
+  Force two-norm initial, final = 6.8843785 6.8843785
+  Force max component initial, final = 3.5533033 3.5533033
+  Final line search alpha, max atom move = 2.1471273e-10 7.6293945e-10
+  Iterations, force evaluations = 1 35
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.10049    | 0.11475    | 0.1349     |   3.1 | 37.46
+Bond    | 0.00332    | 0.0036986  | 0.004379   |   0.5 |  1.21
+Kspace  | 0.14756    | 0.15169    | 0.15938    |   1.0 | 49.52
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010416   | 0.028129   | 0.035017   |   4.9 |  9.18
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.008059   |            |       |  2.63
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148472.0 ave      156622 max      132233 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890834
+Ave neighs/atom = 403.45743
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+Displacing atoms ...
+System init for write_restart ...
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.937727 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.937727 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.937727 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558967
+  estimated absolute RMS force accuracy = 0.00034575627
+  estimated relative force accuracy = 1.0412347e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.29679    550.23813    991.41677    332.64331    326.65429   -38.865195   -17.435972   -32.309518    33.927415    33.969404     33.96471    39144.127 
+       2            0    778.18027    369.37325    622.79166     240.3915    244.93657   -38.748275    -20.28359   -28.557064    33.927415    33.969404     33.96471    39144.127 
+       3            0    778.10671     176.4881    399.63305    66.214669    63.616575   -37.945462    -23.04718   -27.402813    33.927415    33.969404     33.96471    39144.127 
+       4            0    778.06988    110.38395    273.27737    28.070292    29.804179   -31.777768   -24.935466   -31.831694    33.927415    33.969404     33.96471    39144.127 
+       5            0    778.04153    75.064942    181.18688    21.090278    22.917672   -31.349196   -25.554133    -32.16571    33.927415    33.969404     33.96471    39144.127 
+       6            0    778.02961    63.165827    133.05467    27.768226    28.674584    -33.42222   -25.998409   -30.054821    33.927415    33.969404     33.96471    39144.127 
+       7            0    778.01665    57.141473    98.000347    35.886047    37.538027   -31.937857   -27.742036   -30.157108    33.927415    33.969404     33.96471    39144.127 
+       8            0    778.01359    48.585263    93.350993    25.378942    27.025854   -30.906902   -27.847403   -31.285993    33.927415    33.969404     33.96471    39144.127 
+       9            0     778.0118    42.109885    88.263695    18.007465    20.058496   -31.040335   -27.399358   -31.981235    33.927415    33.969404     33.96471    39144.127 
+      10            0    778.00977     38.19774    84.767372    14.018994    15.806855   -31.181987   -28.388826    -31.45696    33.927415    33.969404     33.96471    39144.127 
+      11            0    778.00868    29.018708    80.253191    2.4091887    4.3937442   -30.115925   -29.200672   -31.922363    33.927415    33.969404     33.96471    39144.127 
+      12            0    778.00753    21.060152    79.287511   -8.9904628   -7.1165912   -30.323819    -29.05649   -32.044707    33.927415    33.969404     33.96471    39144.127 
+      13            0    778.00637     19.10075    77.495335   -11.059673   -9.1334124    -31.77294   -28.566348   -31.305542    33.927415    33.969404     33.96471    39144.127 
+      14            0    778.00085    25.656274    58.779832    7.8289955    10.359996   -29.526428   -32.482884   -31.117502    33.927415    33.969404     33.96471    39144.127 
+      15            0    777.99975    26.281679    55.141436    10.578578    13.125024   -30.969592   -30.181854   -31.860875    33.927415    33.969404     33.96471    39144.127 
+      16            0    777.99824    28.760895    49.224837     17.14116    19.916689   -29.687279   -29.263313   -33.697722    33.927415    33.969404     33.96471    39144.127 
+      17            0    777.99669    24.296022    45.807371    12.160554    14.920143    -29.66306   -31.431086   -31.269647    33.927415    33.969404     33.96471    39144.127 
+      18            0     777.9964    20.713065    42.804188    8.1770663     11.15794   -30.002883   -31.217221   -31.914448    33.927415    33.969404     33.96471    39144.127 
+      19            0    777.99626    19.349585    44.027973    5.6210213      8.39976   -30.401065   -30.392679   -32.560248    33.927415    33.969404     33.96471    39144.127 
+      20            0    777.99592    21.776008    41.603894    10.360266    13.363864   -31.403177   -30.464538   -31.586915    33.927415    33.969404     33.96471    39144.127 
+      21            0    777.99578    23.141498    42.994693    11.854971    14.574831   -31.478015   -30.513904   -31.295749    33.927415    33.969404     33.96471    39144.127 
+      22            0    777.99568    24.131472     40.29644    14.539642    17.558334   -31.072021   -30.567512    -31.46868    33.927415    33.969404     33.96471    39144.127 
+      23            0    777.99497    22.072011    41.747442    10.809593    13.658999   -31.412016   -30.966661   -31.046221    33.927415    33.969404     33.96471    39144.127 
+      24            0    777.99474    20.024381     38.70294    9.1659557    12.204248   -31.140148    -31.09133   -31.454859    33.927415    33.969404     33.96471    39144.127 
+      25            0    777.99437    18.610161      40.2847    6.3682148    9.1775695   -31.441317   -30.131708   -31.762084    33.927415    33.969404     33.96471    39144.127 
+      26            0    777.99414    18.679001    40.273644    6.4283347    9.3350249   -31.045184   -30.921414   -31.768799    33.927415    33.969404     33.96471    39144.127 
+      27            0    777.99379    15.198579    38.349803    2.1685788    5.0773561   -31.449848   -30.757396   -31.940238    33.927415    33.969404     33.96471    39144.127 
+      28            0    777.99365    14.476227    38.146185    1.2166331    4.0658621   -31.191491     -31.0361   -31.980048    33.927415    33.969404     33.96471    39144.127 
+      29            0    777.99365    14.476227    38.146185    1.2166331    4.0658621   -31.191491     -31.0361   -31.980048    33.927415    33.969404     33.96471    39144.127 
+Loop time of 0.668239 on 6 procs for 28 steps with 2208 atoms
+
+98.3% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.296786243974    777.99364523414    777.99364523414
+  Force two-norm initial, final = 18.803182 0.31964624
+  Force max component initial, final = 0.72881774 0.015064651
+  Final line search alpha, max atom move = 8.9165482e-08 1.3432469e-09
+  Iterations, force evaluations = 28 99
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.27264    | 0.30436    | 0.3213     |   3.9 | 45.55
+Bond    | 0.0089872  | 0.009861   | 0.010842   |   0.7 |  1.48
+Kspace  | 0.30981    | 0.32218    | 0.34008    |   1.9 | 48.21
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.013318   | 0.027824   | 0.049067   |   7.5 |  4.16
+Output  | 0.00047302 | 0.000513   | 0.00062818 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003498   |            |       |  0.52
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6462.67 ave        6708 max        6336 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148654.0 ave      156816 max      132399 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 891923
+Ave neighs/atom = 403.95063
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (34.005650 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (34.005650 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (34.005650 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25557608
+  estimated absolute RMS force accuracy = 0.00034608822
+  estimated relative force accuracy = 1.0422344e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.30602   -541.27353   -981.14221   -318.30283   -324.37555   -20.838264   -43.452305   -30.824796    33.995338    33.969404     33.96471    39222.493 
+       2            0    778.22008   -426.97288   -695.13228   -294.19861   -291.58775    -21.38716   -40.435645   -32.424926    33.995338    33.969404     33.96471    39222.493 
+       3            0    778.16094   -250.26848   -463.83013   -142.33892   -144.63638   -22.262385   -37.701835   -34.204121    33.995338    33.969404     33.96471    39222.493 
+       4            0    778.13015   -192.28203   -338.71253   -119.53474   -118.59882   -27.599518   -35.670631   -31.396248    33.995338    33.969404     33.96471    39222.493 
+       5            0    778.11538    -183.8406   -291.90324   -130.59636   -129.02221    -28.09448   -35.628918   -30.859388    33.995338    33.969404     33.96471    39222.493 
+       6            0    778.10598   -179.53015   -259.63044   -139.90721    -139.0528   -26.788157   -35.627246   -31.998132    33.995338    33.969404     33.96471    39222.493 
+       7            0    778.09893   -180.25515   -236.62908   -152.77226   -151.36413   -27.937529    -34.51718   -31.811111    33.995338    33.969404     33.96471    39222.493 
+       8            0    778.09559   -172.80029   -220.58962   -149.80408   -148.00717   -29.423803   -33.834535   -30.999011    33.995338    33.969404     33.96471    39222.493 
+       9            0    778.09427   -167.11299   -210.05502   -146.56691   -144.71705   -29.405477   -33.844742   -30.893019    33.995338    33.969404     33.96471    39222.493 
+      10            0    778.09274   -165.58707   -203.77061   -147.36315   -145.62745    -29.31462   -33.108891   -31.250755    33.995338    33.969404     33.96471    39222.493 
+      11            0    778.09199   -159.23857   -202.45529   -138.63856   -136.62186   -30.286809    -32.62984   -30.617777    33.995338    33.969404     33.96471    39222.493 
+      12            0     778.0915    -153.4622   -200.01736   -131.21279   -129.15644   -30.420133   -32.576523    -30.45151    33.995338    33.969404     33.96471    39222.493 
+      13            0     778.0909   -150.87587   -195.97287   -129.29269   -127.36204   -29.470277    -32.75431   -31.145382    33.995338    33.969404     33.96471    39222.493 
+      14            0     778.0881   -158.20566   -184.50659   -146.39734   -143.71306    -31.38654   -30.519854   -31.277092    33.995338    33.969404     33.96471    39222.493 
+      15            0    778.08759   -160.96196   -186.72746   -149.25672    -146.9017   -30.062903   -32.233416   -31.131514    33.995338    33.969404     33.96471    39222.493 
+      16            0    778.08668   -166.16988   -184.77627   -158.17788   -155.55549   -31.341271    -32.47224   -29.731965    33.995338    33.969404     33.96471    39222.493 
+      17            0    778.08551   -163.73872   -182.67123   -155.66527   -152.87965   -31.178476   -30.963725    -31.68117    33.995338    33.969404     33.96471    39222.493 
+      18            0     778.0851    -160.6087   -182.37016   -151.07061   -148.38534   -31.058535   -31.436116   -31.212137    33.995338    33.969404     33.96471    39222.493 
+      19            0    778.08492   -158.29009   -178.52824   -149.56263   -146.77941    -30.79202   -32.073468   -30.624283    33.995338    33.969404     33.96471    39222.493 
+      20            0    778.08471     -159.599   -177.54531   -151.99826   -149.25342   -30.202626   -31.784738   -31.477887    33.995338    33.969404     33.96471    39222.493 
+      21            0    778.08457   -162.66076    -177.6659   -156.57145   -153.74494   -30.115854   -31.767079   -31.773348    33.995338    33.969404     33.96471    39222.493 
+      22            0    778.08433   -164.01421   -177.86056   -158.50812   -155.67396   -30.248827   -31.873371   -31.582245    33.995338    33.969404     33.96471    39222.493 
+      23            0    778.08383   -162.53215   -175.54216   -157.47834   -154.57594   -30.231639   -31.479835   -31.952363    33.995338    33.969404     33.96471    39222.493 
+      24            0    778.08383   -162.53215   -175.54216   -157.47834   -154.57594   -30.231639   -31.479835   -31.952363    33.995338    33.969404     33.96471    39222.493 
+Loop time of 0.589405 on 6 procs for 23 steps with 2208 atoms
+
+99.8% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.306016581419   778.083832625806   778.083832625806
+  Force two-norm initial, final = 17.773651 0.4415202
+  Force max component initial, final = 0.59700184 0.022052485
+  Final line search alpha, max atom move = 5.4617483e-08 1.2044512e-09
+  Iterations, force evaluations = 23 89
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.24467    | 0.27462    | 0.29066    |   3.9 | 46.59
+Bond    | 0.0080992  | 0.0087753  | 0.0091341  |   0.5 |  1.49
+Kspace  | 0.26153    | 0.27812    | 0.31969    |   3.9 | 47.19
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012127   | 0.024209   | 0.047009   |   7.5 |  4.11
+Output  | 0.00040279 | 0.00042974 | 0.0005063  |   0.0 |  0.07
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003251   |            |       |  0.55
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148353.0 ave      156485 max      132142 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890119
+Ave neighs/atom = 403.13361
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.941733 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.941733 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558967
+  estimated absolute RMS force accuracy = 0.00034575464
+  estimated relative force accuracy = 1.0412298e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.29699    550.43017    331.29292    993.41655    326.58104   -16.691917   -31.283228   -40.332549    33.961377    33.935435     33.96471    39144.127 
+       2            0    778.18098     387.1353    266.51123    641.99771    252.89697   -19.782919   -28.222478    -39.15931    33.961377    33.935435     33.96471    39144.127 
+       3            0    778.10184     173.7179    68.138948    388.64448    64.370259   -22.544048   -26.843284   -38.377501    33.961377    33.935435     33.96471    39144.127 
+       4            0    778.06628    112.72642    37.103414    270.93594    30.139921   -24.388474   -30.966686   -33.073611    33.961377    33.935435     33.96471    39144.127 
+       5            0    778.03771    77.063729    30.099642    177.26437    23.827173   -25.107963   -31.660993   -32.228988    33.961377    33.935435     33.96471    39144.127 
+       6            0    778.02565    61.624164    31.295604    125.56112    28.015773   -25.633615   -29.425786   -34.145115    33.961377    33.935435     33.96471    39144.127 
+       7            0    778.01246    55.486677    39.624282    90.693147    36.142604    -27.17366   -29.487982   -32.983195    33.961377    33.935435     33.96471    39144.127 
+       8            0     778.0092    48.586316    31.604009    86.280467    27.874472   -27.399073   -30.691619   -31.857745    33.961377    33.935435     33.96471    39144.127 
+       9            0     778.0072    41.742296    23.691613    82.281277    19.253996   -27.009059   -31.512518   -31.857397    33.961377    33.935435     33.96471    39144.127 
+      10            0    778.00522     37.69091    19.740489    77.680452     15.65179   -28.042087   -30.911881   -31.995573    33.961377    33.935435     33.96471    39144.127 
+      11            0    778.00432    28.893058    8.7090053    73.798929    4.1712389   -28.829972   -31.331914   -31.073976    33.961377    33.935435     33.96471    39144.127 
+      12            0    778.00308    20.417067   -3.2732905    72.548898   -8.0244051   -28.779844   -31.573256   -31.073482    33.961377    33.935435     33.96471    39144.127 
+      13            0    778.00183    18.646326   -5.1237424    70.828601   -9.7658795   -28.110004   -30.713087   -32.735295    33.961377    33.935435     33.96471    39144.127 
+      14            0    777.99498    25.611722    15.649519    50.371343    10.814304   -32.244476   -30.727395   -30.139008    33.961377    33.935435     33.96471    39144.127 
+      15            0    777.99371    26.265997    17.818025    47.845295    13.134672   -29.824538   -31.267413   -31.838283    33.961377    33.935435     33.96471    39144.127 
+      16            0     777.9925    29.011258    24.999156    41.702319      20.3323   -28.921735   -33.109081   -30.583446    33.961377    33.935435     33.96471    39144.127 
+      17            0    777.99096    24.354332    19.892097    38.026433    15.144466   -31.121641   -30.753441    -30.48908    33.961377    33.935435     33.96471    39144.127 
+      18            0    777.99035    20.765529    15.824694     35.66409    10.807805     -30.8741   -31.297391    -30.95937    33.961377    33.935435     33.96471    39144.127 
+      19            0    777.99017    19.473457    13.410854    36.505059    8.5044561   -30.065432    -32.03449   -31.295038    33.961377    33.935435     33.96471    39144.127 
+      20            0    777.98972    22.031429    18.572953     34.02195    13.499383   -30.072468   -30.994737   -32.305691    33.961377    33.935435     33.96471    39144.127 
+      21            0    777.98952    23.445156    19.749015    35.545795    15.040658   -30.197227   -30.645714   -32.357947    33.961377    33.935435     33.96471    39144.127 
+      22            0    777.98927    24.342719    22.567419    32.871625    17.589114    -30.17916   -30.900753   -31.980976    33.961377    33.935435     33.96471    39144.127 
+      23            0    777.98848    21.597844    18.066164    33.502015    13.225354    -30.62091   -30.502411   -32.268807    33.961377    33.935435     33.96471    39144.127 
+      24            0    777.98805    20.978239    18.127701    31.753256    13.053759   -30.875431   -30.862122   -31.931356    33.961377    33.935435     33.96471    39144.127 
+      25            0    777.98758     19.24653    14.777645    33.084983    9.8769626   -29.788528   -31.208339   -32.334157    33.961377    33.935435     33.96471    39144.127 
+      26            0    777.98742    17.228595    12.472667    31.694314    7.5188057   -30.685984   -31.158264   -31.853522    33.961377    33.935435     33.96471    39144.127 
+      27            0    777.98729    14.866847    9.6731667    30.275893    4.6514811   -30.489316   -31.418457   -32.253053    33.961377    33.935435     33.96471    39144.127 
+      28            0    777.98711    14.997258    9.5822858    30.803316    4.6061721    -30.67015   -31.449491   -32.058849    33.961377    33.935435     33.96471    39144.127 
+      29            0    777.98686    16.483794    12.269274    29.930205    7.2519039   -30.969653   -30.897624     -31.3337    33.961377    33.935435     33.96471    39144.127 
+      30            0    777.98652    17.093509    12.917642     30.34247    8.0204148   -31.238009   -30.472944   -31.470289    33.961377    33.935435     33.96471    39144.127 
+      31            0    777.98638    17.054428    13.385786    29.402255    8.3752432   -31.107646   -30.674328   -31.906861    33.961377    33.935435     33.96471    39144.127 
+      32            0    777.98638    17.054428    13.385786    29.402255    8.3752432   -31.107646   -30.674328   -31.906861    33.961377    33.935435     33.96471    39144.127 
+Loop time of 0.669058 on 6 procs for 31 steps with 2208 atoms
+
+98.9% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.296990666911   777.986376466962   777.986376466962
+  Force two-norm initial, final = 19.729112 0.3203844
+  Force max component initial, final = 0.69709017 0.01371843
+  Final line search alpha, max atom move = 9.2252709e-08 1.2655623e-09
+  Iterations, force evaluations = 31 105
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.29232    | 0.3237     | 0.34089    |   3.9 | 48.38
+Bond    | 0.0095067  | 0.010456   | 0.011457   |   0.7 |  1.56
+Kspace  | 0.2972     | 0.30829    | 0.32939    |   2.3 | 46.08
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.013239   | 0.022278   | 0.040525   |   7.2 |  3.33
+Output  | 0.00053201 | 0.00056233 | 0.0006564  |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003775   |            |       |  0.56
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6452.67 ave        6696 max        6322 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148629.0 ave      156797 max      132390 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 891775
+Ave neighs/atom = 403.88361
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 34.009671 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 34.009671 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25557608
+  estimated absolute RMS force accuracy = 0.00034608991
+  estimated relative force accuracy = 1.0422395e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.38 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.30516   -541.46105   -319.65935   -980.40207   -324.32174   -42.948257   -29.552986    -22.86949    33.961377    34.003373     33.96471    39222.493 
+       2            0    778.21986   -414.13289   -274.10157   -680.41973   -287.87737    -40.31207   -31.904907   -22.414332    33.961377    34.003373     33.96471    39222.493 
+       3            0    778.16447   -252.63668   -139.86883   -475.50016   -142.54106   -37.666795    -33.83107   -23.236891    33.961377    34.003373     33.96471    39222.493 
+       4            0     778.1328   -191.15149   -112.61303   -342.08506   -118.75637   -35.200145   -30.564052   -29.049082    33.961377    34.003373     33.96471    39222.493 
+       5            0    778.11766   -182.81103   -123.38678   -295.68736   -129.35894   -35.201709   -30.252479   -29.200985    33.961377    34.003373     33.96471    39222.493 
+       6            0    778.10868    -180.3714   -135.42727   -266.60045   -139.08649   -35.386916   -31.462236   -27.798755    33.961377    34.003373     33.96471    39222.493 
+       7            0    778.10179   -181.29081    -148.1708   -243.33225   -152.36939   -34.076994   -31.239694   -29.094054    33.961377    34.003373     33.96471    39222.493 
+       8            0    778.09879   -172.43623   -143.19938   -226.88578   -147.22352   -33.360736   -30.410049   -30.518083    33.961377    34.003373     33.96471    39222.493 
+       9            0    778.09756   -167.57995   -140.80341   -216.92259   -145.01384   -33.423264   -30.334896    -30.42779    33.961377    34.003373     33.96471    39222.493 
+      10            0    778.09615   -166.36699   -141.89044    -211.3629   -145.84762   -32.763504   -30.718064   -30.300455    33.961377    34.003373     33.96471    39222.493 
+      11            0    778.09519   -159.42454   -132.26201   -209.28052    -136.7311   -32.199919   -30.042047   -31.294449    33.961377    34.003373     33.96471    39222.493 
+      12            0    778.09488   -154.03768    -125.3513    -206.8177   -129.94404   -32.205026   -29.957402   -31.290856    33.961377    34.003373     33.96471    39222.493 
+      13            0    778.09441   -151.66356   -123.57086   -203.42245   -127.99737   -32.334631   -30.561472   -30.544185    33.961377    34.003373     33.96471    39222.493 
+      14            0    778.09156   -158.08586   -138.15818   -193.03404   -143.06534   -30.277804   -30.880417   -32.066098    33.961377    34.003373     33.96471    39222.493 
+      15            0    778.09105   -161.15596   -142.30117   -194.51911   -146.64762   -31.835693   -30.585004   -31.089118    33.961377    34.003373     33.96471    39222.493 
+      16            0    778.09032   -166.03208   -150.06954   -193.29219   -154.73451    -31.98874   -29.154432   -32.344219    33.961377    34.003373     33.96471    39222.493 
+      17            0    778.08959   -163.29873   -147.83108   -189.36567   -152.69945   -30.610773   -31.189473   -32.018379    33.961377    34.003373     33.96471    39222.493 
+      18            0    778.08932   -160.48226   -143.29411   -190.21807   -147.93459   -30.995673   -30.605004   -32.071123    33.961377    34.003373     33.96471    39222.493 
+      19            0    778.08913   -158.48649   -142.13019   -186.20264   -147.12666     -31.6539   -30.072707    -31.75577    33.961377    34.003373     33.96471    39222.493 
+      20            0    778.08888   -159.56876   -144.18126   -185.53658   -148.98844   -31.430168   -30.875298   -31.173493    33.961377    34.003373     33.96471    39222.493 
+      21            0     778.0888   -162.74992   -148.76478   -185.86438   -153.62059   -31.457944     -31.1942   -31.045853    33.961377    34.003373     33.96471    39222.493 
+      22            0    778.08869   -163.89666   -150.63385   -185.58961    -155.4665   -31.434016   -31.039457    -31.24494    33.961377    34.003373     33.96471    39222.493 
+      23            0     778.0885    -161.9183   -148.94764   -182.99652   -153.81074   -31.223156   -31.321487   -31.131277    33.961377    34.003373     33.96471    39222.493 
+      24            0    778.08838   -162.61553   -149.50641   -184.00678    -154.3334   -31.081193   -31.382342   -31.151717    33.961377    34.003373     33.96471    39222.493 
+      25            0    778.08831   -161.46221   -148.81944   -181.82514   -153.74207   -31.283482   -31.000312   -31.403004    33.961377    34.003373     33.96471    39222.493 
+      26            0    778.08808   -159.32353     -146.486    -180.0999   -151.38469   -31.331882   -30.917149   -31.375692    33.961377    34.003373     33.96471    39222.493 
+      27            0    778.08779    -159.1623   -145.70822   -181.12534   -150.65335   -31.399241   -30.664533   -31.385304    33.961377    34.003373     33.96471    39222.493 
+      28            0    778.08779    -159.1623   -145.70822   -181.12534   -150.65335   -31.399241   -30.664533   -31.385304    33.961377    34.003373     33.96471    39222.493 
+Loop time of 0.620473 on 6 procs for 27 steps with 2208 atoms
+
+99.3% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+       778.30516371123   778.087793890426   778.087793890426
+  Force two-norm initial, final = 16.762473 0.46912338
+  Force max component initial, final = 0.61287697 0.025863571
+  Final line search alpha, max atom move = 3.2616910e-08 8.4358976e-10
+  Iterations, force evaluations = 27 97
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.26672    | 0.2986     | 0.31476    |   4.0 | 48.12
+Bond    | 0.0087911  | 0.0095371  | 0.0099523  |   0.5 |  1.54
+Kspace  | 0.27797    | 0.28917    | 0.31406    |   2.6 | 46.60
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012348   | 0.01945    | 0.038919   |   7.0 |  3.13
+Output  | 0.000453   | 0.00047892 | 0.0005574  |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003242   |            |       |  0.52
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6442.00 ave        6696 max        6310 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148349.0 ave      156475 max      132128 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890093
+Ave neighs/atom = 403.12183
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.939390) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558967
+  estimated absolute RMS force accuracy = 0.00034575559
+  estimated relative force accuracy = 1.0412327e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.29732    550.40009    331.37916    332.66291    987.15819   -30.588217   -39.252185   -18.782892    33.961377    33.969404    33.930745    39144.127 
+       2            0    778.18255    380.34579    263.89719    245.99123    631.14894   -28.157597   -38.474918   -20.876926    33.961377    33.969404    33.930745    39144.127 
+       3            0    778.10583    175.28416    68.142401    66.812636    390.89743   -26.699244   -38.061385   -23.472995    33.961377    33.969404    33.930745    39144.127 
+       4            0    778.06967    112.35713    37.563657    28.891081    270.61667   -30.514757   -32.114703   -25.861847    33.961377    33.969404    33.930745    39144.127 
+       5            0    778.04162    76.457842    29.735054    21.658983    177.97949   -31.050883    -31.50973   -26.472932    33.961377    33.969404    33.930745    39144.127 
+       6            0    778.02962     62.19034    31.608857    27.374969    127.58719   -29.242275   -33.617763   -26.543019    33.961377    33.969404    33.930745    39144.127 
+       7            0    778.01638    55.946075    40.128091    35.018699    92.691434   -29.167912   -32.457696   -28.204037    33.961377    33.969404    33.930745    39144.127 
+       8            0    778.01304    48.423918     31.28499    25.865117    88.121647   -30.263684   -31.283076   -28.455243    33.961377    33.969404    33.930745    39144.127 
+       9            0    778.01131    41.772288     23.94026    17.479485    83.897119    -31.05152   -31.250444   -28.095252    33.961377    33.969404    33.930745    39144.127 
+      10            0    778.00885    37.848764    19.791528    13.900927    79.853837   -30.606351   -31.477235   -28.918372    33.961377    33.969404    33.930745    39144.127 
+      11            0     778.0079    28.954293    8.7788833    2.2560454    75.827951   -30.888836   -30.474204   -29.870814    33.961377    33.969404    33.930745    39144.127 
+      12            0    778.00686    20.841314   -2.8197501   -9.4431431    74.786836   -31.112556   -30.532312   -29.758381    33.961377    33.969404    33.930745    39144.127 
+      13            0    778.00558    19.007905   -4.7643163   -11.329317    73.117348   -30.373492   -32.159798   -29.083161    33.961377    33.969404    33.930745    39144.127 
+      14            0      777.999    25.649962    15.564781    8.1212732    53.263831   -30.489514   -29.834848   -32.835136    33.961377    33.969404    33.930745    39144.127 
+      15            0    777.99787    26.249174    17.876707    10.655881    50.214933   -30.763486    -31.34691   -30.855133    33.961377    33.969404    33.930745    39144.127 
+      16            0    777.99644    28.809424    24.854509    17.351536    44.222227   -32.874756    -29.72005   -29.901081    33.961377    33.969404    33.930745    39144.127 
+      17            0     777.9952    24.275962     19.80869    12.289344    40.729853   -30.370832   -30.072106    -31.94329    33.961377    33.969404    33.930745    39144.127 
+      18            0    777.99471    20.771787    16.101989    8.0842224    38.129151   -30.908998   -30.414971   -31.783039    33.961377    33.969404    33.930745    39144.127 
+      19            0    777.99457    19.416871    13.403325    5.6939929    39.153294   -31.679989    -30.66081   -31.036215    33.961377    33.969404    33.930745    39144.127 
+      20            0     777.9943    21.895227    18.539478    10.446078    36.700126   -30.712625   -31.774253   -30.960179    33.961377    33.969404    33.930745    39144.127 
+      21            0    777.99408    23.252235    19.532124    12.079771    38.144809   -30.369317   -31.841955   -31.106302    33.961377    33.969404    33.930745    39144.127 
+      22            0    777.99377     24.17838    22.533963    14.537628    35.463549   -30.557951   -31.398957   -31.150471    33.961377    33.969404    33.930745    39144.127 
+      23            0    777.99307    21.814241    18.324371    10.626603    36.491749   -30.201418    -31.75384     -31.5127    33.961377    33.969404    33.930745    39144.127 
+      24            0    777.99288    20.584178    17.872085    9.7408425    34.139606   -30.669735   -31.362146   -31.698327    33.961377    33.969404    33.930745    39144.127 
+      25            0    777.99254    18.934881    14.474298    6.7604834    35.569861   -30.835672   -31.773044   -30.773576    33.961377    33.969404    33.930745    39144.127 
+      26            0    777.99235     18.04032    13.437418    5.5729935     35.11055   -30.884984   -31.302818   -31.533255    33.961377    33.969404    33.930745    39144.127 
+      27            0    777.99205     15.15403    9.9972262    2.0723981    33.392465   -31.054423   -31.752025   -31.349917    33.961377    33.969404    33.930745    39144.127 
+      28            0    777.99186    14.702497    9.2733648    1.4447895    33.389336   -31.155036   -31.480202   -31.568723    33.961377    33.969404    33.930745    39144.127 
+      29            0    777.99186    14.702497    9.2733648    1.4447895    33.389336   -31.155036   -31.480202   -31.568723    33.961377    33.969404    33.930745    39144.127 
+Loop time of 0.653121 on 6 procs for 28 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.297320001584    777.99186119272    777.99186119272
+  Force two-norm initial, final = 19.258296 0.31711888
+  Force max component initial, final = 0.70802196 0.014376932
+  Final line search alpha, max atom move = 8.8994507e-08 1.2794680e-09
+  Iterations, force evaluations = 28 99
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.27209    | 0.30599    | 0.32394    |   4.2 | 46.85
+Bond    | 0.0090105  | 0.0099     | 0.010863   |   0.7 |  1.52
+Kspace  | 0.29305    | 0.30711    | 0.33551    |   2.8 | 47.02
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012265   | 0.026071   | 0.046752   |   6.8 |  3.99
+Output  | 0.00046888 | 0.00049986 | 0.00058647 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003553   |            |       |  0.54
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6464.33 ave        6712 max        6336 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148630.0 ave      156784 max      132391 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 891778
+Ave neighs/atom = 403.88496
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 34.007320) with tilt (0.0000000 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25557608
+  estimated absolute RMS force accuracy = 0.00034608892
+  estimated relative force accuracy = 1.0422365e-06
+  KSpace vectors: actual max1d max3d = 1535 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.38 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.30921   -541.39184   -319.66001   -318.25218   -986.26332   -29.091366    -21.68378   -44.393077    33.961377    33.969404    33.998675    39222.493 
+       2            0    778.22231   -420.34934   -276.33269   -292.77779   -691.93755   -31.817009    -21.69905   -40.881175    33.961377    33.969404    33.998675    39222.493 
+       3            0    778.16484   -251.57528    -140.6484   -141.10827   -472.96917   -33.465052   -22.819846   -38.088641    33.961377    33.969404    33.998675    39222.493 
+       4            0    778.13309   -191.14318   -112.15209   -119.19578   -342.08166    -30.16842   -28.281296   -36.340667    33.961377    33.969404    33.998675    39222.493 
+       5            0    778.11775   -182.89219   -123.00427   -130.62955   -295.04274   -29.786518    -28.59085   -36.262676    33.961377    33.969404    33.998675    39222.493 
+       6            0    778.10847   -179.91286   -135.28789   -139.81327   -264.63741   -31.176728   -27.263933   -36.085493    33.961377    33.969404    33.998675    39222.493 
+       7            0    778.10166   -180.89355   -147.80121   -153.41521   -241.46422   -30.825159   -28.549301   -34.950198    33.961377    33.969404    33.998675    39222.493 
+       8            0    778.09843   -172.69051   -143.51129   -149.35608   -225.20416    -29.99056   -29.985954   -34.350377    33.961377    33.969404    33.998675    39222.493 
+       9            0     778.0971   -167.42636   -140.66772   -146.72574   -214.88562   -29.932829   -29.898032   -34.378647    33.961377    33.969404    33.998675    39222.493 
+      10            0    778.09531   -166.12546   -141.84464   -147.56365    -208.9681   -30.421928   -29.822076   -33.523263    33.961377    33.969404    33.998675    39222.493 
+      11            0    778.09468   -159.30346   -132.16067   -138.66196   -207.08776   -29.673368   -30.743113   -33.170993    33.961377    33.969404    33.998675    39222.493 
+      12            0     778.0944   -153.67829   -124.91325   -131.58634   -204.53528   -29.580677   -30.793437   -33.139345    33.961377    33.969404    33.998675    39222.493 
+      13            0    778.09391   -151.15582   -123.11816   -129.49613   -200.85317   -30.215555   -30.003863     -33.2355    33.961377    33.969404    33.998675    39222.493 
+      14            0    778.09078   -158.04163   -138.32856   -145.94184   -189.85451   -30.576599   -31.701156    -30.95902    33.961377    33.969404    33.998675    39222.493 
+      15            0    778.09019   -161.05806   -142.29811   -149.00586   -191.87022   -30.124793   -30.573516   -32.817846    33.961377    33.969404    33.998675    39222.493 
+      16            0     778.0894   -166.16742   -150.48206   -157.79006   -190.23015   -29.035673   -31.616981   -32.997215    33.961377    33.969404    33.998675    39222.493 
+      17            0    778.08858   -163.54317   -147.90377   -155.56821   -187.15754   -30.760021   -31.617842   -31.453631    33.961377    33.969404    33.998675    39222.493 
+      18            0    778.08836   -160.51834   -143.39547    -150.7712   -187.38836   -30.300289    -31.54959   -31.902512    33.961377    33.969404    33.998675    39222.493 
+      19            0    778.08825    -158.3395    -141.8946   -149.69226   -183.43163   -29.825174   -31.090895   -32.611517    33.961377    33.969404    33.998675    39222.493 
+      20            0    778.08805   -159.49735   -144.17883   -151.75604   -182.55719   -30.612622    -30.61216   -32.261233    33.961377    33.969404    33.998675    39222.493 
+      21            0    778.08796   -162.72203   -148.78544   -156.49929   -182.88135   -30.881885   -30.467819   -32.311013    33.961377    33.969404    33.998675    39222.493 
+      22            0    778.08778   -163.99769   -150.73885    -158.4254   -182.82882   -30.726044   -30.636127   -32.362364    33.961377    33.969404    33.998675    39222.493 
+      23            0    778.08716   -162.09326    -149.1216   -156.92189   -180.23629    -31.08346   -30.559149   -32.027848    33.961377    33.969404    33.998675    39222.493 
+      24            0    778.08704   -162.43298   -149.24719   -156.91005   -181.14171    -31.06823   -30.555006   -31.949607    33.961377    33.969404    33.998675    39222.493 
+      25            0    778.08694   -161.34382   -148.72621   -156.66188   -178.64337   -30.608427   -30.908849    -32.17128    33.961377    33.969404    33.998675    39222.493 
+      26            0    778.08681   -159.12035   -146.28341   -154.10191   -176.97572   -30.655357    -30.71115   -32.244129    33.961377    33.969404    33.998675    39222.493 
+      27            0    778.08663   -158.87705   -145.45532   -153.37801   -177.79783   -30.435406   -30.870777   -32.170987    33.961377    33.969404    33.998675    39222.493 
+      28            0    778.08656   -158.93109   -145.40803   -153.34876   -178.03648    -30.67883   -30.714665   -31.981557    33.961377    33.969404    33.998675    39222.493 
+      29            0    778.08645   -158.48338   -145.08953   -152.99094   -177.36968   -30.708599   -31.307161   -31.652082    33.961377    33.969404    33.998675    39222.493 
+      30            0    778.08638   -159.45952   -146.57414   -154.51205   -177.29237   -31.097546   -31.011139   -31.738496    33.961377    33.969404    33.998675    39222.493 
+      31            0     778.0863   -160.61672   -147.96758   -155.90176   -177.98083   -31.088007   -31.071338    -31.63145    33.961377    33.969404    33.998675    39222.493 
+      32            0    778.08629   -161.23455   -148.88069   -156.81814   -178.00481   -30.933634   -30.904368    -31.74586    33.961377    33.969404    33.998675    39222.493 
+      33            0    778.08629   -161.23455   -148.88069   -156.81814   -178.00481   -30.933634   -30.904368    -31.74586    33.961377    33.969404    33.998675    39222.493 
+Loop time of 0.69282 on 6 procs for 32 steps with 2208 atoms
+
+99.4% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.309207714589   778.086287714341   778.086287714341
+  Force two-norm initial, final = 17.292104 0.15856528
+  Force max component initial, final = 0.59652009 0.0093331223
+  Final line search alpha, max atom move = 4.1826915e-07 3.9037572e-09
+  Iterations, force evaluations = 32 105
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.29295    | 0.32459    | 0.34198    |   3.8 | 46.85
+Bond    | 0.0095147  | 0.010341   | 0.010787   |   0.6 |  1.49
+Kspace  | 0.30588    | 0.32122    | 0.33811    |   2.3 | 46.36
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.013073   | 0.032391   | 0.050307   |   7.2 |  4.68
+Output  | 0.00054541 | 0.00057988 | 0.00069056 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0037     |            |       |  0.53
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6444.33 ave        6692 max        6316 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148346.0 ave      156492 max      132120 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890076
+Ave neighs/atom = 403.11413
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 -0.03396471)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1515 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.15556    5.1322163    4.6153364   -2.6808775     13.46219   -29.944653   -30.420077    496.94152    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.09845   -10.184329   -1.3279515   -25.124037   -4.1009971   -28.954206   -29.011972    316.99251    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.06283   -37.658963   -33.094953   -46.588535   -33.293401   -28.142474   -28.462657    202.77506    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.04167   -55.432534   -51.911431   -61.200742   -53.185428   -28.750569   -29.195526    124.39309    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.03092   -54.407204   -51.757027   -59.412588   -52.051997   -29.256152   -29.720308    89.491376    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.02415   -46.138835   -43.114347   -52.099629   -43.202529   -29.311177   -29.590022    62.298458    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.02063   -49.140527   -46.483146   -53.869746   -47.068689   -29.137264   -29.606907    52.443723    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.01778   -58.454652   -55.892855   -62.387503   -57.083599   -30.077202   -30.545087    48.365727    33.961377    33.969404     33.96471     39183.31 
+       9            0     778.0152   -66.857948   -64.511863   -70.781726   -65.280255   -30.389869   -30.758007    38.787222    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.01332   -66.040332   -63.366571   -69.255022   -65.499405   -30.589242   -30.959003    32.755265    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.01244     -64.0453   -61.506928   -66.760039   -63.868933   -31.212427   -31.593306    29.714348    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.01027    -67.53492   -65.391663   -69.547675   -67.665422   -31.784329   -32.037197    23.872405    33.961377    33.969404     33.96471     39183.31 
+      13            0     778.0084   -73.420215   -69.513065   -77.001442   -73.746138   -31.404889   -31.783735     18.59193    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00389   -74.671152   -71.501914   -76.186174   -76.325367   -30.668302    -30.93375    5.8100254    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00264    -71.11331   -66.785555   -75.752366   -70.802009   -30.882157   -31.372368    2.4268061    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.00114   -63.032644   -60.993346   -65.571643   -62.532942   -31.782375   -31.846474   -3.8925335    33.961377    33.969404     33.96471     39183.31 
+      17            0    777.99974   -59.866018   -56.064619   -62.690718   -60.842718   -30.968879   -31.384707   -8.3896996    33.961377    33.969404     33.96471     39183.31 
+      18            0    777.99918   -65.126894   -60.825024   -69.016525   -65.539132   -30.842715   -31.204386   -8.5959637    33.961377    33.969404     33.96471     39183.31 
+      19            0      777.999   -68.736172   -65.868768    -71.74616   -68.593588   -31.814056   -32.028217   -7.8378578    33.961377    33.969404     33.96471     39183.31 
+      20            0      777.999   -68.736172   -65.868768    -71.74616   -68.593588   -31.814056   -32.028217   -7.8378578    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.542836 on 6 procs for 19 steps with 2208 atoms
+
+98.9% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.155561194999   777.998999783051   777.998999783051
+  Force two-norm initial, final = 15.395328 0.50578977
+  Force max component initial, final = 0.5571388 0.022454663
+  Final line search alpha, max atom move = 4.0999811e-08 9.2063693e-10
+  Iterations, force evaluations = 19 83
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.22936    | 0.25635    | 0.27058    |   3.6 | 47.22
+Bond    | 0.007553   | 0.0082093  | 0.0085692  |   0.5 |  1.51
+Kspace  | 0.24351    | 0.25328    | 0.26695    |   1.9 | 46.66
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010102   | 0.021895   | 0.037894   |   7.0 |  4.03
+Output  | 0.00031897 | 0.00034134 | 0.00040023 |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002761   |            |       |  0.51
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148482.0 ave      156631 max      132255 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890894
+Ave neighs/atom = 403.48460
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.03396471)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1515 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.18862    2.8111831     5.998641    14.622089    -12.18718   -29.741603   -30.395907   -560.15897    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.13021   -12.533094   -4.0969136   -8.3644827   -25.137885   -31.127312   -31.199127   -379.26789    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.09415   -39.532108   -39.680222   -31.197687   -47.718416   -32.027372   -32.220008   -266.24122    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.07241   -57.576759   -51.915917   -57.878166   -62.936195   -31.206795   -31.610645   -186.81834    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.06184   -56.429427     -50.8584   -57.084176   -61.345706   -30.808536   -31.255275   -151.96151    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.05512   -48.013661   -45.139227   -46.328484   -52.573272    -31.24073   -31.461897   -125.06226    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.05195   -50.781239   -47.321954    -50.48281   -54.538953   -31.210241   -31.610179   -115.07672    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.04938   -59.772501   -54.985204   -61.600104   -62.732195   -30.270135   -30.728949   -111.05654    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.04662    -67.99905   -63.663574   -69.351063   -70.982513   -30.230316   -30.596589   -101.57331    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.04473   -66.852863   -62.665432   -69.114117   -68.779042   -30.180855    -30.54535   -95.604228    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.04375   -64.660178    -59.53074   -68.099877   -66.349916   -29.443217   -29.869176   -92.480126    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.04166   -67.745813   -62.784693   -71.368014   -69.084732   -29.074341   -29.428291   -86.681518    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.04033   -73.476084   -69.578969   -76.225911   -74.623371   -29.445431   -29.881029   -81.747237    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.03598   -74.694089   -71.616997   -78.353785   -74.111484   -30.738108   -30.990062   -68.711256    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.03511   -71.226549   -65.728113   -74.361373    -73.59016    -29.99099   -30.561495   -65.936669    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.03373   -63.374509    -57.78974   -67.206442   -65.127346   -29.600502   -29.767876   -59.373916    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.03251    -60.41375   -56.741978   -63.562115   -60.937158   -30.162931   -30.610124   -55.397113    33.961377    33.969404     33.96471     39183.31 
+      18            0    778.03213   -65.650916   -60.096189   -70.042703   -66.813855   -30.416792   -30.771414   -54.853017    33.961377    33.969404     33.96471     39183.31 
+      19            0    778.03177   -69.067618   -64.397066   -72.228139   -70.577651   -29.522382   -29.832173   -55.710969    33.961377    33.969404     33.96471     39183.31 
+      20            0    778.03155   -69.886927   -65.220999   -73.282299   -71.157482   -30.484795   -30.835496   -54.420723    33.961377    33.969404     33.96471     39183.31 
+      21            0    778.03122   -67.823632   -64.715104   -69.777076   -68.978716   -29.953747   -30.288125   -54.888762    33.961377    33.969404     33.96471     39183.31 
+      22            0    778.03099   -66.528273   -62.028026   -69.453711   -68.103084   -30.161851   -30.484681   -52.328128    33.961377    33.969404     33.96471     39183.31 
+      23            0    778.03039   -72.487916   -68.921412    -75.25565   -73.286685   -30.028381   -30.354425   -53.031494    33.961377    33.969404     33.96471     39183.31 
+      24            0    778.03013   -72.182472   -67.654557   -75.853397   -73.039461   -30.091904    -30.45752   -52.204004    33.961377    33.969404     33.96471     39183.31 
+      25            0       778.03   -72.657137   -68.549636   -75.835635   -73.586139   -30.309948   -30.614477   -50.457347    33.961377    33.969404     33.96471     39183.31 
+      26            0    778.02946   -73.012419   -68.696939   -76.799881   -73.540436   -30.213855   -30.569628   -51.801784    33.961377    33.969404     33.96471     39183.31 
+      27            0    778.02899   -71.977041   -66.956791   -75.993586   -72.980745   -30.657144   -30.959416   -48.876041    33.961377    33.969404     33.96471     39183.31 
+      28            0     778.0288   -73.113873   -68.620206   -77.290141   -73.431271   -30.620302   -30.926987   -49.100226    33.961377    33.969404     33.96471     39183.31 
+      29            0    778.02879   -74.641467   -69.542686   -78.795842   -75.585875   -30.414812   -30.753514   -47.129451    33.961377    33.969404     33.96471     39183.31 
+      30            0    778.02862     -71.5219   -68.448584   -74.588149   -71.528967   -31.045855   -31.298808   -46.075782    33.961377    33.969404     33.96471     39183.31 
+      31            0    778.02856   -70.877718   -66.321473    -74.79865   -71.513033    -30.43051   -30.747795   -47.163418    33.961377    33.969404     33.96471     39183.31 
+      32            0     778.0284   -71.969527   -67.850691   -75.801753   -72.256137   -30.847705   -31.133301   -45.425727    33.961377    33.969404     33.96471     39183.31 
+      33            0     778.0284   -71.969527   -67.850691   -75.801753   -72.256137   -30.847705   -31.133301   -45.425727    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.711712 on 6 procs for 32 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.188620012006   778.028400897098   778.028400897098
+  Force two-norm initial, final = 15.496269 0.27130225
+  Force max component initial, final = 0.54262366 0.014206244
+  Final line search alpha, max atom move = 1.1819969e-07 1.6791736e-09
+  Iterations, force evaluations = 32 111
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.30621    | 0.34143    | 0.35965    |   4.1 | 47.97
+Bond    | 0.010061   | 0.010949   | 0.01145    |   0.6 |  1.54
+Kspace  | 0.31609    | 0.33286    | 0.36979    |   3.4 | 46.77
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.014871   | 0.021969   | 0.040868   |   5.8 |  3.09
+Output  | 0.00054985 | 0.00059424 | 0.00070415 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003906   |            |       |  0.55
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148470.0 ave      156604 max      132232 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890820
+Ave neighs/atom = 403.45109
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 -0.03396471 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1517 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.15535    5.1330449    17.693518    5.8487577   -8.1431413   -29.809732    498.04972   -31.595713    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.09779   -10.191478    7.5330063   -14.991562   -23.115877   -28.900543    317.61566   -29.825503    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.06188   -37.504379   -29.284721   -35.069244   -48.159173   -28.147199    204.05358   -28.863113    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.04105   -55.432774   -47.093861   -59.436744   -59.767718   -28.737647    124.98858   -30.015481    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.03033    -54.39335   -46.639816    -58.59806   -57.942176   -29.247111    90.151192   -30.490324    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.02352   -46.131688   -39.435314   -48.074106   -50.885645   -29.318025    63.040739   -30.116803    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.02006   -49.142271   -43.149351   -51.690677   -52.586785   -29.134249    53.050234   -30.183626    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.01763   -58.390469   -52.501025   -62.398163   -60.272219   -30.052335    48.887392   -31.150392    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.01514   -66.835909   -61.189467   -70.407484   -68.910774   -30.384529    39.336371   -31.323863    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.01325   -66.038851   -61.347379   -69.486404   -67.282768   -30.576216    33.464805   -31.440161    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.01254   -64.004433   -59.186038   -68.364876   -64.462384   -31.197699    30.228244   -32.218686    33.961377    33.969404     33.96471     39183.31 
+      12            0     778.0104   -67.508166   -63.250465   -71.756252   -67.517781   -31.746265      24.3746    -32.66156    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00861   -73.422933   -69.120481   -76.483724   -74.664594   -31.395895     19.15884   -32.284357    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.00388   -74.600676   -72.295349   -77.393464   -74.113214   -30.648489    7.0098545   -31.303332    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.00272   -70.971227   -64.894068   -75.184185   -72.835428   -30.920688    2.4984877   -31.977751    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.00159   -62.927081   -57.719951   -68.035406   -63.025886   -31.787747   -3.4896299   -32.514935    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.00006    -59.96747    -56.54747   -62.734468   -60.620471   -30.927795   -7.7881593   -31.819292    33.961377    33.969404     33.96471     39183.31 
+      18            0    777.99963   -65.168761   -59.786851   -69.964367   -65.755066   -30.862314   -7.9265287   -31.734585    33.961377    33.969404     33.96471     39183.31 
+      19            0    777.99943   -68.726585   -64.030727   -72.692816   -69.456211    -31.79414   -7.3830967   -32.666486    33.961377    33.969404     33.96471     39183.31 
+      20            0    777.99934   -69.568758   -64.385364   -73.461641   -70.859268   -30.830042   -8.5753819   -31.694653    33.961377    33.969404     33.96471     39183.31 
+      21            0    777.99921   -67.616918   -63.618404   -70.094768   -69.137582   -31.350364   -8.3655573   -32.201008    33.961377    33.969404     33.96471     39183.31 
+      22            0    777.99909   -66.271234   -60.793537   -70.010022   -68.010144   -31.222674   -10.684233   -32.093984    33.961377    33.969404     33.96471     39183.31 
+      23            0    777.99876   -72.465056   -68.117906   -75.400925   -73.876337   -31.407168   -9.9569817   -32.217828    33.961377    33.969404     33.96471     39183.31 
+      24            0    777.99872   -72.455442   -67.666116    -75.98834   -73.711869   -31.616865    -10.53864   -32.521937    33.961377    33.969404     33.96471     39183.31 
+      25            0    777.99843   -72.495901   -68.015689   -76.341173   -73.130841   -31.129286   -12.718277   -31.957554    33.961377    33.969404     33.96471     39183.31 
+      26            0      777.998   -73.274267   -69.114388    -76.26128   -74.447134   -31.424803   -12.444195   -32.209474    33.961377    33.969404     33.96471     39183.31 
+      27            0    777.99727   -72.465467   -67.890151   -76.889464   -72.616785   -31.005874   -13.880169   -31.839684    33.961377    33.969404     33.96471     39183.31 
+      28            0    777.99698   -73.500286   -69.474742   -77.486021   -73.540094   -31.035222   -15.161713   -31.896816    33.961377    33.969404     33.96471     39183.31 
+      29            0    777.99635   -74.904162    -70.39518   -78.946773   -75.370533   -31.568819   -15.585634   -32.444608    33.961377    33.969404     33.96471     39183.31 
+      30            0    777.99577   -71.608196   -68.113947   -74.269794   -72.440846   -30.688466     -18.3994   -31.490672    33.961377    33.969404     33.96471     39183.31 
+      31            0    777.99563   -70.975835   -66.816474   -74.238296   -71.872736    -31.42378   -16.500586   -32.245008    33.961377    33.969404     33.96471     39183.31 
+      32            0    777.99547   -72.596428   -68.511884   -76.181134   -73.096267    -31.10048   -18.258024   -31.950326    33.961377    33.969404     33.96471     39183.31 
+      33            0    777.99546   -72.936511   -68.932952   -76.001155   -73.875425   -31.106469   -18.183768   -31.905544    33.961377    33.969404     33.96471     39183.31 
+      34            0    777.99543   -73.473371   -69.039802   -76.668878   -74.711431   -31.086174    -17.77657   -31.886879    33.961377    33.969404     33.96471     39183.31 
+      35            0    777.99538   -74.142101   -69.269423   -77.573165   -75.583714   -31.052849   -18.209147   -31.881811    33.961377    33.969404     33.96471     39183.31 
+      36            0    777.99524   -73.861137   -68.775875   -77.808521   -74.999015   -31.056483   -18.484161   -31.890412    33.961377    33.969404     33.96471     39183.31 
+      37            0    777.99519   -74.072242   -69.566723   -77.229036   -75.420968   -30.880609    -18.98438   -31.694196    33.961377    33.969404     33.96471     39183.31 
+      38            0    777.99488   -75.739069   -70.929542   -78.699567   -77.588099   -30.961237   -19.660285   -31.703647    33.961377    33.969404     33.96471     39183.31 
+      39            0    777.99443   -75.367726   -70.018628   -79.338517   -76.746032   -31.338878   -19.088902   -32.252147    33.961377    33.969404     33.96471     39183.31 
+      40            0    777.99396   -75.673289   -71.425788   -79.581539    -76.01254   -31.419393   -22.086063   -32.214782    33.961377    33.969404     33.96471     39183.31 
+      41            0     777.9939   -76.173569   -72.121078    -79.69147    -76.70816   -31.607257   -21.343013   -32.382614    33.961377    33.969404     33.96471     39183.31 
+      42            0    777.99378   -75.890459   -71.960578   -79.709694   -76.001104   -31.666524   -23.084899   -32.422901    33.961377    33.969404     33.96471     39183.31 
+      43            0    777.99349   -74.749139    -69.70064   -79.355212   -75.191566   -31.912313    -22.55571    -32.74975    33.961377    33.969404     33.96471     39183.31 
+      44            0    777.99342   -73.995783   -69.370304   -78.258313   -74.358733   -31.789405   -23.889043   -32.566344    33.961377    33.969404     33.96471     39183.31 
+      45            0    777.99342   -73.995783   -69.370304   -78.258313   -74.358733   -31.789405   -23.889043   -32.566344    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.860636 on 6 procs for 44 steps with 2208 atoms
+
+99.6% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.155350513258     777.9934154653     777.9934154653
+  Force two-norm initial, final = 15.420910 0.2475953
+  Force max component initial, final = 0.57037242 0.0099022096
+  Final line search alpha, max atom move = 1.3769484e-07 1.3634832e-09
+  Iterations, force evaluations = 44 135
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.37364    | 0.41644    | 0.44152    |   4.6 | 48.39
+Bond    | 0.012227   | 0.013312   | 0.013908   |   0.6 |  1.55
+Kspace  | 0.38183    | 0.3958     | 0.41806    |   2.4 | 45.99
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.017204   | 0.029475   | 0.052545   |   9.1 |  3.42
+Output  | 0.00074884 | 0.00080399 | 0.00095252 |   0.0 |  0.09
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.004805   |            |       |  0.56
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148498.0 ave      156653 max      132264 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890988
+Ave neighs/atom = 403.52717
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.03396471 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1517 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.19028    2.8128097   -8.4415818    7.4682479     9.411763     -29.8556   -558.91751   -31.564973    33.961377    33.969404     33.96471     39183.31 
+       2            0     778.1321   -12.527104   -13.805447   -17.648777   -6.1270874   -31.156726   -378.56295   -32.010246    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.09595   -39.665116    -44.09789   -42.094753   -32.802704   -32.022508   -264.99528   -32.618323    33.961377    33.969404     33.96471     39183.31 
+       4            0     778.0744   -57.562614   -57.029439   -59.341144   -56.317257   -31.190081   -186.36003   -32.417809    33.961377    33.969404     33.96471     39183.31 
+       5            0     778.0636   -56.416373   -56.152299    -57.65788   -55.438941   -30.792117   -151.50236   -32.015702    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.05676   -47.998333     -48.9717   -50.138693   -44.884605   -31.231076    -124.5132   -31.985688    33.961377    33.969404     33.96471     39183.31 
+       7            0     778.0533   -50.790066    -50.81542   -52.540462   -49.014316   -31.201376   -114.55494   -32.181047    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.05067   -59.851117   -58.474926   -61.549462   -59.528962   -30.277878   -110.52503   -31.330664    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.04806   -68.024474   -67.106735   -69.591543   -67.375142   -30.236159   -101.03301   -31.164214    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.04627   -66.835995   -64.795236   -68.747532   -66.965217   -30.192906    -95.04643   -31.023265    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.04527   -64.679639    -61.93496   -66.391433   -65.712524   -29.461072   -91.982085   -30.492769    33.961377    33.969404     33.96471     39183.31 
+      12            0      778.043   -67.779043   -64.878648   -69.208247   -69.250234   -29.074955     -86.2854   -30.067745    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.04176   -73.510604   -70.184588   -76.610587   -73.736637   -29.479371   -81.075565   -30.377999    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.03721   -74.670514   -70.279598   -77.584955   -76.146989   -30.754546   -68.559417    -31.37952    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.03626   -71.295751   -68.091204   -74.390798   -71.405251   -30.016925   -65.000795   -31.149442    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.03511   -63.462205   -60.653928    -64.99267   -64.740017   -29.585219   -59.128377   -30.476199    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.03397   -60.468817   -56.800566   -63.327037   -61.278849    -30.22143   -54.561262   -31.042391    33.961377    33.969404     33.96471     39183.31 
+      18            0    778.03344   -65.689423   -61.196911   -69.273557   -66.597802   -30.448371   -54.416459    -31.33757    33.961377    33.969404     33.96471     39183.31 
+      19            0    778.03334   -69.051724   -66.271657   -71.103629   -69.779885   -29.552334   -55.172175   -30.481232    33.961377    33.969404     33.96471     39183.31 
+      20            0    778.03328   -69.845159   -65.899899   -73.636066   -69.999512   -30.518027   -53.858235   -31.362548    33.961377    33.969404     33.96471     39183.31 
+      21            0    778.03328   -69.845159   -65.899899   -73.636066   -69.999512   -30.518027   -53.858235   -31.362548    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.571346 on 6 procs for 20 steps with 2208 atoms
+
+99.3% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+       778.19027939765   778.033275320679   778.033275320679
+  Force two-norm initial, final = 15.466777 0.49731563
+  Force max component initial, final = 0.60455245 0.021395632
+  Final line search alpha, max atom move = 3.8309073e-08 8.1964682e-10
+  Iterations, force evaluations = 20 85
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.23752    | 0.26437    | 0.28226    |   3.6 | 46.27
+Bond    | 0.0077371  | 0.0084885  | 0.009015   |   0.5 |  1.49
+Kspace  | 0.25932    | 0.26826    | 0.28117    |   1.6 | 46.95
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.010421   | 0.027047   | 0.042873   |   7.1 |  4.73
+Output  | 0.00032966 | 0.0003516  | 0.0004085  |   0.0 |  0.06
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.002825   |            |       |  0.49
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148472.0 ave      156624 max      132251 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890832
+Ave neighs/atom = 403.45652
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (-0.033969404 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1517 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.15276    5.0998812   -4.3854132    19.804141  -0.11908402    498.62914   -30.397118   -31.691966    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.09483   -10.205225   -11.854102   -5.4639016    -13.29767    318.07263   -28.991342   -29.841482    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.05922   -37.513087   -44.540034   -30.944875   -37.054351    204.57031   -28.414288    -28.81855    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.03746   -55.514001   -53.971997   -54.430861   -58.139147    125.41834   -29.167785    -29.99484    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.02673   -54.480312   -52.788753   -53.431694   -57.220489    90.506791   -29.704536   -30.490935    33.961377    33.969404     33.96471     39183.31 
+       6            0     778.0202   -46.226595   -47.345966    -44.32527   -47.008547    63.516959   -29.572572   -30.111603    33.961377    33.969404     33.96471     39183.31 
+       7            0     778.0168   -49.198252   -48.857062   -48.272344   -50.465351    53.362604   -29.572238   -30.161036    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.01397   -58.432768   -55.936872   -58.992984   -60.368448    49.230382   -30.510472   -31.159187    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.01128   -66.962327   -65.056163   -67.158069   -68.672749    39.730787   -30.746252   -31.350234    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.00946   -66.094855   -63.275804   -67.446199   -67.562561    33.806345   -30.941151   -31.455051    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.00857   -64.053626   -59.948192   -66.126465   -66.086222    30.564649   -31.586493   -32.275464    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.00639   -67.607539   -63.291645   -69.767326   -69.763645    24.744514    -32.04292   -32.751987    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.00475   -73.537241   -70.180956   -76.214426   -74.216343    19.472442   -31.781528   -32.344432    33.961377    33.969404     33.96471     39183.31 
+      14            0          778   -74.649643   -70.310831   -78.171804   -75.466293    7.2426283   -30.929445   -31.304316    33.961377    33.969404     33.96471     39183.31 
+      15            0     777.9988   -71.066459    -67.26655   -73.684613   -72.248213    2.7957103   -31.396699   -32.037643    33.961377    33.969404     33.96471     39183.31 
+      16            0    777.99765   -63.116969   -58.530841   -65.100478   -65.719588   -2.9053997   -31.879041   -32.631602    33.961377    33.969404     33.96471     39183.31 
+      17            0    777.99648   -59.929699    -56.23019   -63.106194   -60.452714   -7.6097952   -31.372811   -31.841962    33.961377    33.969404     33.96471     39183.31 
+      18            0    777.99598   -65.320783   -60.158519   -69.016505   -66.787325   -7.6581178   -31.161714   -31.795453    33.961377    33.969404     33.96471     39183.31 
+      19            0    777.99574   -68.773915   -65.040095    -70.99514   -70.286511   -7.0363108   -32.054472   -32.751637    33.961377    33.969404     33.96471     39183.31 
+      20            0    777.99557   -69.644032   -65.554765   -72.929179   -70.448152   -8.3258455   -31.112442   -31.699836    33.961377    33.969404     33.96471     39183.31 
+      21            0    777.99553   -67.559011   -65.209117   -69.570893   -67.897022   -7.9640698   -31.764023   -32.372984    33.961377    33.969404     33.96471     39183.31 
+      22            0     777.9954   -66.310543      -62.679   -69.219963   -67.032666   -10.458658   -31.438053   -32.102777    33.961377    33.969404     33.96471     39183.31 
+      23            0     777.9953   -72.518295   -69.138526   -75.760371    -72.65599   -9.6331059     -31.7037   -32.310197    33.961377    33.969404     33.96471     39183.31 
+      24            0    777.99499   -72.455125   -68.270116   -76.033809    -73.06145   -10.511055    -31.82611   -32.553808    33.961377    33.969404     33.96471     39183.31 
+      25            0    777.99481      -72.609   -68.495263   -75.723528   -73.608208   -12.393319    -31.42822   -32.016199    33.961377    33.969404     33.96471     39183.31 
+      26            0    777.99473   -73.486753   -69.714107   -77.135987   -73.610167   -11.936661   -31.680381   -32.315074    33.961377    33.969404     33.96471     39183.31 
+      27            0    777.99401   -72.543913    -67.61156    -76.18658     -73.8336   -13.723507    -31.30712   -31.830723    33.961377    33.969404     33.96471     39183.31 
+      28            0    777.99384   -73.605905   -69.096246    -76.97811   -74.743358   -14.670726   -31.321312   -32.034592    33.961377    33.969404     33.96471     39183.31 
+      29            0    777.99343   -74.754971   -69.594529   -78.905152   -75.765233   -15.732138   -31.781433   -32.370373    33.961377    33.969404     33.96471     39183.31 
+      30            0    777.99343   -74.754971   -69.594529   -78.905152   -75.765233   -15.732138   -31.781433   -32.370373    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.717392 on 6 procs for 29 steps with 2208 atoms
+
+99.4% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.152761215817     777.9934311536     777.9934311536
+  Force two-norm initial, final = 15.459720 0.81292267
+  Force max component initial, final = 0.57701719 0.037511442
+  Final line search alpha, max atom move = 1.6151278e-08 6.0585772e-10
+  Iterations, force evaluations = 29 101
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.28072    | 0.31964    | 0.3529     |   4.9 | 44.56
+Bond    | 0.0092292  | 0.010239   | 0.011229   |   0.8 |  1.43
+Kspace  | 0.32917    | 0.34424    | 0.37073    |   2.8 | 47.99
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.020361   | 0.039131   | 0.056255   |   6.7 |  5.45
+Output  | 0.00050943 | 0.00054001 | 0.00063569 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003598   |            |       |  0.50
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148484.0 ave      156627 max      132259 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890904
+Ave neighs/atom = 403.48913
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:94)
+  using 1 OpenMP thread(s) per MPI task
+Reading restart file ...
+  restart file = 29 Oct 2020, LAMMPS = 29 Oct 2020
+  restoring atom style full from restart
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.0000000 0.0000000 0.0000000)
+  1 by 3 by 2 MPI processor grid
+  restoring pair style lj/cut/coul/long from restart
+  restoring bond style harmonic from restart
+  restoring angle style harmonic from restart
+  restoring dihedral style charmm from restart
+  restoring improper style cvff from restart
+  2208 atoms
+  2496 bonds
+  4608 angles
+  5760 dihedrals
+  576 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0.0      0.0      0.5     
+  special bond factors coul:  0.0      0.0      0.5     
+     4 = max # of 1-2 neighbors
+     8 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    28 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_restart CPU = 0.002 seconds
+Changing box ...
+  triclinic box = (0.010311727 0.0062980289 0.0086450446) to (33.971688 33.975702 33.973355) with tilt (0.033969404 0.0000000 0.0000000)
+Ewald initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:328)
+  G vector (1/distance) = 0.25558287
+  estimated absolute RMS force accuracy = 0.00034591908
+  estimated relative force accuracy = 1.041725e-06
+  KSpace vectors: actual max1d max3d = 1517 9 3429
+                  kxmax kymax kzmax  = 9 9 9
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 15
+  ghost atom cutoff = 15
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up cg style minimization ...
+  Unit style    : real
+  Current step  : 1
+WARNING: Inconsistent image flags (src/domain.cpp:812)
+Per MPI rank memory allocation (min/avg/max) = 34.39 | 34.39 | 34.41 Mbytes
+Step Temp PotEng Press Pxx Pyy Pzz Pxy Pxz Pyz Lx Ly Lz Volume 
+       1            0    778.18661    2.7862641    13.538289   -6.4705141    1.2910174   -558.33073   -30.449272   -31.422151    33.961377    33.969404     33.96471     39183.31 
+       2            0    778.12883   -12.572126    5.4926494   -27.135271   -16.073758   -378.07683    -31.25886   -31.952466    33.961377    33.969404     33.96471     39183.31 
+       3            0    778.09297   -39.712427   -28.939005   -46.253871   -43.944403   -264.43184   -32.311957   -32.643558    33.961377    33.969404     33.96471     39183.31 
+       4            0    778.07172    -57.54099   -50.261331   -64.329774   -58.031864   -185.85873   -31.643821   -32.414917    33.961377    33.969404     33.96471     39183.31 
+       5            0    778.06107   -56.391585   -50.115953   -62.799008   -56.259795   -151.05946    -31.27551   -32.007502    33.961377    33.969404     33.96471     39183.31 
+       6            0    778.05431   -47.965714   -41.136635   -53.829978   -48.930528   -123.96628   -31.520624   -31.998559    33.961377    33.969404     33.96471     39183.31 
+       7            0    778.05083   -50.777942   -45.177536   -55.906605   -51.249685   -114.21449   -31.665666   -32.198315    33.961377    33.969404     33.96471     39183.31 
+       8            0    778.04823   -59.852532    -55.12326   -64.872931   -59.561405   -110.19266   -30.761434   -31.313577    33.961377    33.969404     33.96471     39183.31 
+       9            0    778.04574   -67.951991   -63.312467   -72.823052   -67.720454   -100.63362   -30.628367   -31.148906    33.961377    33.969404     33.96471     39183.31 
+      10            0    778.04366   -66.845508   -62.938152   -70.758579   -66.839793   -94.640276   -30.583667   -31.007643    33.961377    33.969404     33.96471     39183.31 
+      11            0    778.04297   -64.698036   -61.255198   -68.648016   -64.190893   -91.637456   -29.880304   -30.460221    33.961377    33.969404     33.96471     39183.31 
+      12            0    778.04107   -67.736005   -64.923436   -71.121208   -67.163369   -85.870055   -29.406274   -30.004414    33.961377    33.969404     33.96471     39183.31 
+      13            0    778.03944   -73.442651   -69.191566   -76.950759   -74.185627    -80.80372   -29.903118   -30.341041    33.961377    33.969404     33.96471     39183.31 
+      14            0    778.03547   -74.714518   -72.324313   -76.134712   -75.684529   -67.883783   -31.065633   -31.328702    33.961377    33.969404     33.96471     39183.31 
+      15            0    778.03473   -71.262942   -65.848557   -76.574204   -71.366065   -65.041589   -30.547585   -31.129785    33.961377    33.969404     33.96471     39183.31 
+      16            0    778.03355   -63.346287    -59.96821   -67.577244   -62.493407   -58.448989   -29.727206   -30.390142    33.961377    33.969404     33.96471     39183.31 
+      17            0    778.03239   -60.490526   -57.049582   -63.297642   -61.124356    -54.45751   -30.695973   -31.026664    33.961377    33.969404     33.96471     39183.31 
+      18            0    778.03192   -65.560169   -60.881826   -69.978827   -65.819854   -53.989641   -30.804561   -31.321677    33.961377    33.969404     33.96471     39183.31 
+      19            0    778.03169   -69.059136   -65.371575   -73.025714   -68.780119   -54.824699   -29.864703   -30.429642    33.961377    33.969404     33.96471     39183.31 
+      20            0    778.03148   -69.852934   -64.867414   -74.161235   -70.530153   -53.546907   -30.853678   -31.316898    33.961377    33.969404     33.96471     39183.31 
+      21            0    778.03135   -67.890783   -63.621142   -71.329956   -68.721251    -53.86898   -30.424989    -30.89183    33.961377    33.969404     33.96471     39183.31 
+      22            0    778.03118    -66.53421   -61.183232   -71.121645   -67.297752   -51.542151   -30.465833   -31.002342    33.961377    33.969404     33.96471     39183.31 
+      23            0    778.03074   -72.488907    -67.70596   -76.104967   -73.655793    -52.11703   -30.424942   -30.884157    33.961377    33.969404     33.96471     39183.31 
+      24            0    778.03052   -72.186737   -67.335272   -76.224549   -73.000389   -51.776195   -30.309097   -30.888122    33.961377    33.969404     33.96471     39183.31 
+      25            0    778.03034   -72.502743   -68.480826   -76.128867   -72.898536   -49.368007   -30.756426   -31.213961    33.961377    33.969404     33.96471     39183.31 
+      26            0    778.02999   -73.130037   -68.375449    -76.75409    -74.26057    -50.98832   -30.449084   -31.017756    33.961377    33.969404     33.96471     39183.31 
+      27            0    778.02939   -72.140071   -68.456111   -75.980038   -71.984064   -48.221854   -31.109261   -31.504311    33.961377    33.969404     33.96471     39183.31 
+      28            0    778.02922   -73.042879   -69.575883    -76.42363   -73.129125   -48.055656   -30.845129   -31.517421    33.961377    33.969404     33.96471     39183.31 
+      29            0    778.02912   -74.438329   -70.284224   -78.228181   -74.802583   -46.670953   -30.761812   -31.199369    33.961377    33.969404     33.96471     39183.31 
+      30            0    778.02891   -71.431485   -67.310375   -74.217558   -72.766522   -44.946067   -31.399574   -31.945178    33.961377    33.969404     33.96471     39183.31 
+      31            0    778.02884   -70.802974   -66.221407   -74.287416   -71.900098   -46.371326    -30.78999    -31.25431    33.961377    33.969404     33.96471     39183.31 
+      32            0    778.02882   -72.277328   -68.238542   -75.602562   -72.990878   -44.743837   -31.084501   -31.657249    33.961377    33.969404     33.96471     39183.31 
+      33            0    778.02882   -72.277328   -68.238542   -75.602562   -72.990878   -44.743837   -31.084501   -31.657249    33.961377    33.969404     33.96471     39183.31 
+Loop time of 0.723903 on 6 procs for 32 steps with 2208 atoms
+
+99.2% CPU use with 6 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      778.186608560822   778.028817460696   778.028817460696
+  Force two-norm initial, final = 15.429380 0.25246968
+  Force max component initial, final = 0.54955722 0.014473039
+  Final line search alpha, max atom move = 1.3150889e-07 1.9033333e-09
+  Iterations, force evaluations = 32 107
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.29782    | 0.33322    | 0.35775    |   4.4 | 46.03
+Bond    | 0.0097725  | 0.010676   | 0.011312   |   0.6 |  1.47
+Kspace  | 0.32858    | 0.34284    | 0.36467    |   2.3 | 47.36
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.019011   | 0.032889   | 0.054484   |   7.2 |  4.54
+Output  | 0.00055966 | 0.00059231 | 0.00070305 |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.003688   |            |       |  0.51
+
+Nlocal:        368.000 ave         388 max         328 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+Nghost:        6447.67 ave        6696 max        6318 min
+Histogram: 4 0 0 0 0 0 0 0 0 2
+Neighs:       148470.0 ave      156616 max      132229 min
+Histogram: 2 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 890817
+Ave neighs/atom = 403.44973
+Ave special neighs/atom = 12.173913
+Neighbor list builds = 0
+Dangerous builds = 0
+=========================================
+Components of the Elastic Constant Tensor
+=========================================
+Elastic Constant C11all = 10.8259855780782 GPa
+Elastic Constant C22all = 10.6658542896882 GPa
+Elastic Constant C33all = 10.7097561101261 GPa
+Elastic Constant C12all = 8.04999205658286 GPa
+Elastic Constant C13all = 8.02483517821404 GPa
+Elastic Constant C23all = 8.03739070749704 GPa
+Elastic Constant C44all = 1.90429542396961 GPa
+Elastic Constant C55all = 1.51831422784003 GPa
+Elastic Constant C66all = 1.46980522690615 GPa
+Elastic Constant C14all = 0.0495032948342978 GPa
+Elastic Constant C15all = -0.0766693141396646 GPa
+Elastic Constant C16all = -0.0586630818540358 GPa
+Elastic Constant C24all = 0.0895215557635589 GPa
+Elastic Constant C25all = -0.117335421233001 GPa
+Elastic Constant C26all = -0.0762722642698335 GPa
+Elastic Constant C34all = 0.097264045218998 GPa
+Elastic Constant C35all = -0.125011083306605 GPa
+Elastic Constant C36all = -0.075886259764239 GPa
+Elastic Constant C45all = -0.0531629811602319 GPa
+Elastic Constant C46all = -0.0425432182518266 GPa
+Elastic Constant C56all = -0.0498597530684971 GPa
+=========================================
+Average properties for a cubic crystal
+=========================================
+Bulk Modulus = 8.93622576249783 GPa
+Shear Modulus 1 = 1.63080495957193 GPa
+Shear Modulus 2 = 1.34822967259977 GPa
+Poisson Ratio = 0.428175899726276
+Total wall time: 0:00:08

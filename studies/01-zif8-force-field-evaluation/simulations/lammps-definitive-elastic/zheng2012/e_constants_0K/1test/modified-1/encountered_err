@@ -1,0 +1,18 @@
+The first one was about atom_style full not being defined.
+
+The second one was regarding the definition of the parameters (via reading the topology file) before
+having defined the interaction styles. To solve this I moved the definition of the interaction styles
+from potential.mod to init.
+
+The third one was the following:
+ERROR: Cannot change box tilt factors for orthogonal box (src/change_box.cpp:260)
+Last command: change_box all x delta 0 ${delta} xy delta ${deltaxy} xz delta ${deltaxz} remap units box
+
+To solve this I included the tilt factors inside the topology file:
+
+0.0 0.0 0.0 xy xz yz
+
+The fourth one was the following:
+ERROR: Pair style requires a KSpace style (src/KSPACE/pair_lj_cut_coul_long.cpp:684)
+
+I originally included the KSpace style before the read_data command... I will try to include it after
