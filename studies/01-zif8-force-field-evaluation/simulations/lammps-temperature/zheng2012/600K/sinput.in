@@ -1,0 +1,44 @@
+# Lammps input script for 0-cycle sims.
+
+# 1. Initialization
+units real				# The default is lj units.
+boundary p p p				# Check viability of shrink-wrapping option.
+atom_style full				# Molecular + charge. Default is atomic.
+
+pair_style lj/cut/coul/long 14.0 12.0   # Truncated LJ / long range Coulomb.
+
+bond_style harmonic
+angle_style harmonic
+dihedral_style fourier
+improper_style harmonic 
+kspace_style ewald 0.0001		# for long range Coulomb.
+
+special_bonds amber
+#special_bonds lj 0.0 0.0 0.0 coul 0.0 0.0 0.0 #angle yes dihedral yes	# Keyword for 2-4VdW = 0.5 / 1-4Coul = 0.8333.
+pair_modify shift yes mix arithmetic #pair_modify tail yes mix arithmetic #Tail correction for LJ / using arithmetic mixing rule (L-B).
+
+# 2. System Definition
+
+read_data data.zheng_supercell
+
+# 3. Simulation Settings
+
+timestep 1.0
+fix 1 all npt temp 600.0 600.0 100.0 iso 1.0 1.0 200.0
+
+# 4. Output / Run
+
+thermo 100000
+thermo_style custom step time lx temp press pe ke etotal ebond eangle edihed eimp
+
+run 1000000
+unfix 1
+
+reset_timestep 0
+
+fix 1 all npt temp 600.0 600.0 100.0 iso 1.0 1.0 200.0
+
+thermo 2500
+thermo_style custom step time lx temp press pe ke etotal ebond eangle edihed eimp
+
+run 1000000
