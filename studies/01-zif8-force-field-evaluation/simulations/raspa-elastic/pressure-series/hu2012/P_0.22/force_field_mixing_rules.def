@@ -1,0 +1,18 @@
+# general rule for shifted vs truncated
+shifted
+# general rule tailcorrections
+no
+# number of defined interactions
+9
+# type interaction
+Zn1            LENNARD_JONES     6.290244     1.960
+N1             LENNARD_JONES    85.549726     3.250
+C1             LENNARD_JONES    43.273993     3.400
+C2             LENNARD_JONES    43.273993     3.400
+C3             LENNARD_JONES    55.046569     3.400
+H2             LENNARD_JONES     7.553104     2.421
+H3A            LENNARD_JONES     7.901894     2.650
+H3B            LENNARD_JONES     7.901894     2.650
+H3C            LENNARD_JONES     7.901894     2.650
+# general mixing rule for Lennard-Jones
+Lorentz-Berthelot

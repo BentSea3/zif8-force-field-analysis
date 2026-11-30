@@ -1,0 +1,12 @@
+#number of pseudo atoms
+9
+#type      print   as    chem  oxidation   mass        charge   polarization B-factor radii  connectivity anisotropic anisotropic-type   tinker-type
+Zn1        yes     Zn    Zn    0           65.38       0.6894    0.0          1.0      1.22    0            0           relative           0
+N1         yes     N     N     0           14.0067    -0.2800      0.0          1.0      0.71   0            0           relative           0
+C1         yes     C     C     0           12.0107     0.4184    0.0          1.0      0.730  0            0           relative           0
+C2         yes     C     C     0           12.0107    -0.1910    0.0          1.0      0.730  0            0           relative           0
+C3         yes     C     C     0           12.0107    -0.5726     0.0          1.0      0.760  0            0           relative           0
+H2         yes     H     H     0           1.00784     0.1536     0.0          1.0      0.320  0            0           relative           0
+H3A         yes     H     H     0           1.00784     0.1481     0.0          1.0      0.320  0            0           relative           0
+H3B         yes     H     H     0           1.00784     0.1481     0.0          1.0      0.320  0            0           relative           0
+H3C         yes     H     H     0           1.00784     0.1481     0.0          1.0      0.320  0            0           relative           0
